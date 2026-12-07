@@ -53,6 +53,19 @@ page into the components above (styles in `tools/assets/inner.css`, behaviour in
 writes the finished site, which is then copied into `nitrkl/`. `tools/a11y.py` runs axe-core over pages and
 `tools/shots.py` takes screenshots for review.
 
+## Making changes
+
+The repository is connected to Vercel, so the live site follows `main`:
+
+- **Push to `main`** and https://nitrkl-redesign.vercel.app updates by itself, usually within a minute or two.
+- **Push another branch or open a pull request** and Vercel builds a preview of it, linked from the pull request,
+  so the change can be checked before it is merged.
+
+There is no build step on Vercel: it serves `nitrkl/` exactly as committed. Small fixes (a typo, a link, a style)
+can be made straight in the HTML and CSS under `nitrkl/`. Changes to the generator in `tools/` only reach the site
+after a rebuild (see above) and copying the new `site/` into `nitrkl/`; a rebuild overwrites hand edits to generated
+pages, so make lasting content changes in `tools/build.py` or its assets.
+
 ## Run it locally
 
 ```bash

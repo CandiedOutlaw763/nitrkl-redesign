@@ -30,3 +30,6 @@ dist/
 /cache/
 /site/
 __pycache__/
+
+# Vercel link (local only)
+.vercel
