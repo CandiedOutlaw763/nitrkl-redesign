@@ -66,6 +66,19 @@ can be made straight in the HTML and CSS under `nitrkl/`. Changes to the generat
 after a rebuild (see above) and copying the new `site/` into `nitrkl/`; a rebuild overwrites hand edits to generated
 pages, so make lasting content changes in `tools/build.py` or its assets.
 
+## Redesigned inner pages
+
+Inner pages are being redesigned one at a time so that each one carries the home page's design (diamond eyebrows,
+gradient-underlined titles, square Cinnamon panels, large condensed figures) while following DBIM 3.0 and GIGW 3.0.
+
+- Pages done so far are listed in [`tools/redesigned.txt`](tools/redesigned.txt); `build.py` skips them, so a
+  rebuild keeps the hand-made page.
+- Their section components are in `nitrkl/assets/site/inner-sections.css` and `inner-sections.js` (service cards,
+  figure tiles, step timeline, notes, contact card, stage tracker); online forms use `inner-forms.js` as well.
+- Forms on these pages (Apply Transcript, Transcript Status) check every box in the browser but send nothing until
+  the Institute's application system is connected: set the form's `data-endpoint` to its address. Fees for
+  certificates other than transcripts go in each row's `data-fee` (rupees per copy) once they are known.
+
 ## Run it locally
 
 ```bash

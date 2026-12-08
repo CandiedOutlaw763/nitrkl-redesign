@@ -33,3 +33,6 @@ __pycache__/
 
 # Vercel link (local only)
 .vercel
+
+# Reference recordings kept in the project root, not part of the site
+/*.mp4

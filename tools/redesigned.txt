@@ -3,3 +3,5 @@
 # build.py does not regenerate these: it keeps the copy that is already in the design folder.
 # One official path per line, as the page's address on the site.
 /AIIR/Transcript/
+/AIIR/ApplyTranscript/
+/AIIR/TranscriptStatus/

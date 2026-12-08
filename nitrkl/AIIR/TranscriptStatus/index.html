@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Transcript Application Status | NIT Rourkela</title>
-<meta content="NIT Rourkela, Rourkela, National Institute of Technology Rourkela" name="description"/>
+<meta content="Check the status of a transcript application at NIT Rourkela with your email ID or transcript reference number." name="description"/>
 <meta content="index, follow" name="robots"/>
 <script>window.googleTranslateElementInit = window.googleTranslateElementInit || function () {};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -21,6 +21,7 @@
 <link href="/assets/site/content-page.css" rel="stylesheet"/>
 <link href="/assets/site/guidelines.css" rel="stylesheet"/>
 <link href="/assets/site/inner.css" rel="stylesheet"/>
+<link href="/assets/site/inner-sections.css" rel="stylesheet"/>
 <link rel="canonical" href="https://www.nitrkl.ac.in/AIIR/TranscriptStatus/"/>
 </head>
 <body class="body">
@@ -349,27 +350,83 @@
     <div class="ip-wrap">
       <nav class="ip-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Alumni</li><li aria-current="page">Transcript Application Status</li></ol></nav>
       <h1 id="ipTitle">Transcript Application Status</h1>
+      <p class="ip-lede">Track your transcript application with your email ID or transcript reference number, from submission until the transcripts are dispatched.</p>
     </div>
   </div>
-  <div class="ip-wrap ip-grid ip-grid--solo">
-    
+  <div class="ip-wrap ip-grid">
+    <aside class="ip-side" aria-label="Section navigation"><details class="ip-sec" open><summary class="ip-side-title" id="ipSecH">Alumni</summary><nav aria-labelledby="ipSecH"><ul><li><a href="https://alum.nitrkl.ac.in/" class="outside-link" target="_blank" rel="noopener">Alumni Relations</a></li><li><a href="/AIIR/Transcript/" aria-current="true">Transcripts</a></li></ul></nav></details><nav class="ip-toc" aria-labelledby="ipTocH"><h2 class="ip-side-title" id="ipTocH">On this page</h2><ol><li><a href="#transcript-application-status">Check your status</a></li><li><a href="#after-you-apply">What happens next</a></li><li><a href="#contact">Contact details</a></li></ol></nav></aside>
     <div class="ip-body" id="ipBody">
-<p>
-<a href="/AIIR/Transcript/">Go Back</a>
-</p>
-<p>
-                    Email Id :
-                </p>
-<p>
-                    [ OR ]
-                </p>
-<p>
-                    Transcript Reference No. :
-                </p>
+
+<ol class="ix-stages" aria-label="Transcript service">
+<li><a class="outside-link" href="https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=1509159" rel="noopener" target="_blank"><span class="ix-stage-n" aria-hidden="true">01</span><span class="ix-stage-t">Pay Transcript Fee</span><span class="ix-stage-s">SB Collect, State Bank of India</span></a></li>
+<li><a href="/AIIR/ApplyTranscript/"><span class="ix-stage-n" aria-hidden="true">02</span><span class="ix-stage-t">Apply for Transcript</span><span class="ix-stage-s">The application form</span></a></li>
+<li><span class="ix-stage-now" aria-current="step"><span class="ix-stage-n" aria-hidden="true">03</span><span class="ix-stage-t">View Application Status</span><span class="ix-stage-s">You are here</span></span></li>
+</ol>
+
+<div class="ix-errsum" id="formErrors" tabindex="-1" role="alert" hidden></div>
+<div class="ix-notice" id="formNotice" tabindex="-1" role="status" hidden></div>
+
+<form class="ix-form" id="statusForm" action="#" method="post" data-official="https://www.nitrkl.ac.in/AIIR/TranscriptStatus/" data-official-t="open the status page" data-endpoint="" aria-describedby="statusReq">
+<fieldset class="ix-fs" id="transcript-application-status">
+<legend>Transcript Application Status</legend>
+<p class="ix-form-req" id="statusReq">Enter your Email Id <strong>or</strong> your Transcript Reference No.: either one is enough.</p>
+<div class="ix-lookup">
+<div class="ix-field">
+<label for="s-email">Email Id</label>
+<input id="s-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="s-email-h" data-label="Email Id" data-either=""/>
+<p class="ix-hint" id="s-email-h">The email ID given in the application</p>
+</div>
+<span class="ix-or" aria-hidden="true">or</span>
+<div class="ix-field">
+<label for="s-ref">Transcript Reference No.</label>
+<input id="s-ref" name="reference" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="s-ref-h" data-label="Transcript Reference No." data-either=""/>
+<p class="ix-hint" id="s-ref-h">The application ID generated when you submitted</p>
+</div>
+</div>
+<div class="ix-actions">
+<button type="submit" class="ix-btn">View Status <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+<a class="ix-btn ix-btn--line" href="/AIIR/Transcript/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Go Back</a>
+</div>
+</fieldset>
+</form>
+
+<section class="ix-sec ix-sec--after" id="after-you-apply" aria-label="What happens next">
+<p class="ix-eyebrow">After you apply</p>
+<h2 class="ix-title">What happens next</h2>
+<ol class="ix-steps">
+<li><div class="ix-step-body">
+<h3>Status within the Institute</h3>
+<p>The status of application can be viewed in the portal itself under “View Application status”.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Dispatch and tracking</h3>
+<p>Once the transcripts are dispatched, the Tracking Id shall be updated in the portal “Track Application” and applicants can view it online. Tracking number will also be sent to the given email address of the applicant after dispatching the transcript.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Transcripts sent abroad</h3>
+<p>For transcripts to be sent abroad, dealing assistant will enter the place, date and time duration during which Courier person will collect transcripts.</p>
+</div></li>
+</ol>
+<p class="ix-intro ix-after">If required, the dealing staff will communicate through given email address of the applicant.</p>
+</section>
+
+<section class="ix-sec" id="contact" aria-label="Contact details">
+<p class="ix-eyebrow">Help</p>
+<h2 class="ix-title">Contact details</h2>
+<div class="ix-contact">
+<span class="ix-contact-ic"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+<div>
+<p class="ix-contact-l">Email</p>
+<p class="ix-contact-v">transcript[at]nitrkl.ac.in</p>
+</div>
+<a class="ix-btn ix-btn--line" href="/AIIR/Transcript/"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Transcripts</a>
+</div>
+</section>
+
     </div>
   </div>
   <div class="ip-wrap ip-foot">
-    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/AIIR/TranscriptStatus/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-11-13">13 Nov 2026</time></p>
+    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/AIIR/TranscriptStatus/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-12-08">8 Dec 2026</time></p>
     <p class="ip-actions"><button type="button" class="ip-print" data-print><i class="bi bi-printer" aria-hidden="true"></i> Print this page</button></p>
   </div>
 </main>
@@ -472,6 +529,8 @@
 <script src="/assets/js/layout.js"></script>
 <script src="/assets/js/nitrkl-accessibility.js"></script>
 <script src="/assets/site/inner.js" defer></script>
+<script src="/assets/site/inner-sections.js" defer></script>
+<script src="/assets/site/inner-forms.js" defer></script>
 <!-- Third-party: async so a slow or blocked Google never holds up the page (DBIM 10.4.1) -->
 <script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>

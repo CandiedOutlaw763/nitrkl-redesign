@@ -19,6 +19,9 @@
    #main h2 as a section title, which outranks inner.css's own rule ---------- */
 #main .ip-side .ip-side-title { font-size: var(--t-p1) !important; line-height: 1.4; }
 
+/* The section a page belongs to (aria-current="true"), marked like the current page */
+.ip-sec li a[aria-current="true"] { background: var(--cin-5); color: var(--cin-d); font-weight: 700; }
+
 /* ---------- Section head: eyebrow label and title, as on the home page ---------- */
 .ix-sec { margin: 0 0 clamp(48px, 6vw, 72px); scroll-margin-top: calc(var(--nav-h) + 16px); }
 .ix-sec:last-child { margin-bottom: 0; }
@@ -295,6 +298,144 @@
 .ix-contact-l { font-size: var(--t-p2); color: var(--grey-3); }
 .ix-contact-v { font-size: var(--t-h3); font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 
+/* =========================================================================
+   Pages in front of an online form that runs on the Institute's servers (Apply Transcript,
+   Transcript Status): where the reader is in the service, what to keep ready, and the way in.
+   ========================================================================= */
+
+/* ---------- Stage tracker: the stages of a service, the current one marked ---------- */
+.ix-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 clamp(32px, 4vw, 48px) !important; padding: 0 !important; list-style: none; border: 1px solid var(--linen); }
+.ip-body .ix-stages > li { position: relative; max-width: none; margin: 0; }
+.ip-body .ix-stages > li + li { border-left: 1px solid var(--linen); }
+.ix-stages a, .ix-stages .ix-stage-now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  height: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  text-decoration: none !important;
+  color: var(--ink-2) !important;
+  transition: background-color .2s;
+}
+.ix-stages a:hover { background: var(--cin-6); }
+.ix-stage-n { grid-row: 1 / span 2; font-size: var(--t-h3); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin-2); font-variant-numeric: tabular-nums; }
+.ix-stage-t { font-size: var(--t-p2); font-weight: 700; line-height: 1.3; }
+.ix-stage-s { font-size: var(--t-sm); line-height: 1.3; color: var(--grey-3); }
+.ix-stages .ix-stage-now { background: var(--cin); color: #fff !important; }
+.ix-stages .ix-stage-now .ix-stage-n { color: var(--cin-4); }
+.ix-stages .ix-stage-now .ix-stage-s { color: #f6dede; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ix-stages .ix-stage-now::after {
+  /* a notch under the current stage, pointing at the content below */
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--cin);
+  transform: rotate(45deg);
+}
+
+/* ---------- Way in: a Cinnamon panel with the main action ---------- */
+.ix-launch {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 32px;
+  align-items: center;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--cin-d);
+  color: #fff;
+}
+.ix-launch::before {
+  /* a large faint diamond, the eyebrow's mark, at the panel's edge */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  border: 40px solid rgba(255, 255, 255, .05);
+  transform: translateY(-50%) rotate(45deg);
+}
+.ip-body .ix-launch .ix-eyebrow { color: var(--cin-4); }
+.ip-body .ix-launch h2 { margin: 0 0 8px; padding: 0; border: 0; font-weight: 800; font-stretch: 87.5%; line-height: 1.2; color: #fff; }
+.ip-body .ix-launch p { margin: 0; max-width: 60ch; color: rgba(255, 255, 255, .88); }
+.ip-body .ix-launch p + p { margin-top: 8px; }
+.ip-body .ix-launch a:not(.ix-btn) { color: #fff; text-decoration-color: var(--cin-4); }
+.ix-launch-go { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.ip-body .ix-launch .ix-btn { justify-content: center; background: #fff; border-color: #fff; color: var(--cin-d); }
+.ip-body .ix-launch .ix-btn:hover { background: var(--cin-5); border-color: var(--cin-5); color: var(--cin-d); }
+#main .ix-launch a:focus-visible { outline: 3px solid #fff !important; outline-offset: 3px; }
+.ix-launch-note { font-size: var(--t-sm); color: #f6dede; text-align: center; }
+
+/* ---------- Checklist cards: what a form asks for, section by section ---------- */
+.ix-check { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.ix-check > section { display: flex; flex-direction: column; padding: 20px 22px 22px; border: 1px solid var(--linen); border-top: 4px solid var(--cin); background: #fff; transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.ix-check > section:hover { box-shadow: 0 14px 30px -18px rgba(74, 15, 15, .45); transform: translateY(-2px); }
+.ix-check-n { font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin-3); font-variant-numeric: tabular-nums; }
+.ip-body .ix-check h3 { margin: 8px 0 12px; line-height: 1.3; color: var(--cin-d); }
+.ix-ticks { margin: 0 !important; padding: 0 !important; list-style: none; }
+.ip-body .ix-ticks li { position: relative; margin: 0; padding: 7px 0 7px 28px; border-top: 1px solid var(--linen); font-size: var(--t-p2); line-height: 1.45; color: var(--ink-2); max-width: none; }
+.ix-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 18px;
+  height: 18px;
+  background: var(--cin-2);
+  -webkit-mask: url("icons/check2.svg") center / 16px no-repeat;
+  mask: url("icons/check2.svg") center / 16px no-repeat;
+}
+.ix-ticks .ix-opt { color: var(--grey-3); font-weight: 400; }
+.ix-check-foot { margin: auto 0 0 !important; padding-top: 12px; font-size: var(--t-sm); color: var(--grey-3); }
+
+/* ---------- Files to upload: format and size limit set large ---------- */
+.ix-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 !important; padding: 0 !important; list-style: none; border: 1px solid var(--linen); }
+.ip-body .ix-files > li { display: flex; flex-direction: column; gap: 6px; max-width: none; margin: 0; padding: 20px 22px; background: #fff; }
+.ip-body .ix-files > li + li { border-left: 1px solid var(--linen); }
+.ix-file-lim { display: flex; align-items: baseline; gap: 8px; }
+.ix-file-lim strong { font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin); }
+.ix-file-lim span { font-size: var(--t-p2); font-weight: 700; color: var(--grey-3); }
+.ix-file-t { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: var(--t-p1); font-weight: 700; line-height: 1.35; color: var(--ink); }
+.ix-file-t::before {
+  content: "";
+  flex: 0 0 20px;
+  height: 20px;
+  background: url("icons/file-earmark-pdf.svg") center / 18px no-repeat;
+}
+.ix-file-d { font-size: var(--t-p2); line-height: 1.5; color: var(--ink-2); }
+
+@media (max-width: 991px) {
+  .ix-check { grid-template-columns: minmax(0, 1fr); }
+  .ix-launch { grid-template-columns: minmax(0, 1fr); }
+  .ix-launch-go { align-items: flex-start; }
+}
+@media (max-width: 767px) {
+  .ix-stages { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .ix-stages > li + li { border-left: 0; border-top: 1px solid var(--linen); }
+  .ix-stages .ix-stage-now::after { display: none; }
+  .ix-files { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .ix-files > li + li { border-left: 0; border-top: 1px solid var(--linen); }
+  .ix-launch-go { align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ix-check > section, .ix-check > section:hover { transition: none; transform: none; }
+}
+@media print {
+  .ix-launch { background: none; color: #000; border: 1px solid #999; }
+  .ip-body .ix-launch h2, .ip-body .ix-launch p, .ip-body .ix-launch .ix-eyebrow { color: #000; }
+  .ix-launch::before, .ix-stages .ix-stage-now::after { display: none; }
+  .ix-stages .ix-stage-now { background: none; color: #000 !important; outline: 2px solid #000; }
+  .ix-check > section, .ix-files > li { break-inside: avoid; }
+}
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 991px) {
   .ix-flow { grid-template-columns: minmax(0, 1fr); }
@@ -333,3 +474,203 @@
   .ix-steps.is-live > li > .ix-step-body { transform: none !important; }
   .ix-steps > li, .ix-notes > li, .ix-figs > div { break-inside: avoid; }
 }
+
+/* A closing line under a section */
+.ip-body .ix-after { margin: 20px 0 0; }
+
+/* =========================================================================
+   Online forms (Apply Transcript, Transcript Status). Numbered sections on square cards, labels
+   above their boxes, the error for a box right under it and a list of all errors at the top on
+   submit (GIGW 3.0 / WCAG 3.3.1, 3.3.2, 3.3.3), 48px boxes, visible focus. Behaviour: inner-forms.js.
+   ========================================================================= */
+.ix-form { margin: 0; }
+.ix-form-req { margin: 0 0 20px; font-size: var(--t-p2); color: var(--grey-3); }
+.ix-req { color: var(--cin-2); font-weight: 700; }
+
+/* A numbered section of the form */
+.ix-fs { position: relative; min-width: 0; scroll-margin-top: calc(var(--nav-h) + 16px); margin: 0 0 24px; padding: 0 24px 24px; border: 1px solid var(--linen); border-top: 4px solid var(--cin); background: #fff; }
+.ix-fs > legend {
+  float: left;
+  width: calc(100% + 48px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -24px 20px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--linen);
+  background: var(--cin-6);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cin-d);
+}
+.ix-fs > legend + * { clear: both; }
+.ix-fs-n { font-size: var(--t-h2); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin-2); font-variant-numeric: tabular-nums; }
+.ix-fs-ok { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1d6b3a; }
+.ix-fs-ok::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("icons/check2.svg") center / 16px no-repeat; mask: url("icons/check2.svg") center / 16px no-repeat; }
+.ix-fs-ok[hidden] { display: none; }
+
+/* Fields: two columns on wide screens */
+.ix-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.ix-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ix-field--wide { grid-column: 1 / -1; }
+.ix-field--span { grid-row: span 3; }
+.ix-field label, .ix-label { font-size: var(--t-p2); font-weight: 700; line-height: 1.4; color: var(--ink); }
+.ix-field .ix-note { font-weight: 400; color: var(--grey-3); }
+.ix-form input[type="text"], .ix-form input[type="email"], .ix-form input[type="tel"], .ix-form input[type="number"],
+.ix-form input[type="date"], .ix-form select, .ix-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #8a7c7c; /* 3.6:1 on white: the box's edge is visible (WCAG 1.4.11) */
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: var(--t-p1);
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.ix-form textarea { min-height: 120px; height: 100%; resize: vertical; }
+.ix-form select {
+  appearance: none;
+  padding-right: 44px;
+  background: #fff url("icons/chevron-down.svg") no-repeat right 14px center / 16px;
+  cursor: pointer;
+}
+.ix-form input:hover, .ix-form select:hover, .ix-form textarea:hover { border-color: var(--cin-2); }
+#main .ix-form input:focus-visible, #main .ix-form select:focus-visible, #main .ix-form textarea:focus-visible {
+  outline: 3px solid var(--gg-amber, #d75151) !important;
+  outline-offset: 0;
+  border-color: var(--cin);
+}
+.ix-form input[readonly] { background: var(--cin-6); border-color: var(--linen); color: var(--ink-2); }
+.ix-form input:disabled { background: #f4f2f2; border-color: var(--linen); color: var(--grey-3); cursor: not-allowed; }
+.ix-form [aria-invalid="true"] { border-color: #b3261e !important; box-shadow: inset 4px 0 0 #b3261e; }
+.ix-hint { margin: 0 !important; font-size: var(--t-sm); line-height: 1.45; color: var(--grey-3); max-width: none !important; }
+.ix-err {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 !important;
+  font-size: var(--t-p2);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #b3261e; /* 6.3:1 on white */
+  max-width: none !important;
+}
+.ix-err[hidden] { display: none; }
+.ix-err::before { content: "!"; flex: 0 0 18px; height: 18px; display: grid; place-items: center; margin-top: 1px; background: #b3261e; color: #fff; font-size: 12px; font-weight: 800; }
+
+/* Email with its verification */
+.ix-verify { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.ix-verify-s { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-p2); color: var(--grey-3); }
+.ix-verify-s::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: var(--cin-3); }
+.ix-verify-s.is-ok { color: #1d6b3a; font-weight: 700; }
+.ix-verify-s.is-ok::before { background: #1d6b3a; }
+.ix-link-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0;
+  border: 0; background: none; font: inherit; font-size: var(--t-p2); font-weight: 700;
+  color: var(--cin-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.ix-link-btn::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("icons/check2.svg") center / 16px no-repeat; mask: url("icons/check2.svg") center / 16px no-repeat; }
+.ix-link-btn:hover { color: var(--cin); }
+
+/* Certificates: a row per certificate, ticked to order it */
+.ix-certs { margin: 0; border: 1px solid var(--linen); }
+.ix-cert-h, .ix-cert { display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px; gap: 12px 20px; align-items: center; padding: 12px 16px; }
+.ix-cert-h { background: var(--cin); color: #fff; font-size: var(--t-p2); font-weight: 700; }
+.ix-cert + .ix-cert { border-top: 1px solid var(--linen); }
+.ix-cert:nth-child(odd) { background: var(--cin-6); }
+.ix-cert.is-on { background: #fff; box-shadow: inset 4px 0 0 var(--cin); }
+.ix-cert-name { display: flex; align-items: center; gap: 12px; margin: 0; font-size: var(--t-p1); font-weight: 600; color: var(--ink); cursor: pointer; }
+.ix-form input[type="checkbox"] { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--cin); cursor: pointer; }
+.ix-cert-q label, .ix-cert-a label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ix-cert .ix-err { grid-column: 1 / -1; }
+.ix-total {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+  margin: 16px 0 0; padding: 18px 22px; background: var(--cin-d); color: #fff;
+}
+.ix-total-l { font-size: var(--t-p1); font-weight: 700; }
+.ix-total output { font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.ix-total-n { flex-basis: 100%; font-size: var(--t-sm); color: #f6dede; }
+
+/* File boxes: the browser's own control, restyled; the limit stays beside the name */
+.ix-form input[type="file"] {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px;
+  border: 1px dashed #8a7c7c;
+  background: var(--cin-6);
+  font: inherit;
+  font-size: var(--t-p2);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.ix-form input[type="file"]::file-selector-button {
+  min-height: 38px;
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 2px solid var(--cin);
+  border-radius: 0;
+  background: #fff;
+  color: var(--cin);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.ix-form input[type="file"]:hover::file-selector-button { background: var(--cin); color: #fff; }
+.ix-lim { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--cin-4); font-size: var(--t-sm); font-weight: 700; color: var(--cin-d); vertical-align: 1px; }
+
+/* Declaration and submit */
+.ix-decl { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 18px 20px; border: 1px solid var(--linen); background: var(--cin-6); font-size: var(--t-p1); line-height: 1.5; color: var(--ink); cursor: pointer; }
+.ix-decl input[type="checkbox"] { margin-top: 2px; }
+.ix-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0 0; }
+.ip-body .ix-btn[type="submit"], .ip-body button.ix-btn { font-family: inherit; cursor: pointer; }
+.ix-actions .ix-hint { font-size: var(--t-p2); }
+
+/* Errors on submit: one list at the top, each linking to its box */
+.ix-errsum { margin: 0 0 24px; padding: 18px 22px; border: 2px solid #b3261e; border-left-width: 8px; background: #fdf3f2; }
+.ix-errsum:focus { outline: 3px solid var(--gg-amber, #d75151); outline-offset: 2px; }
+.ip-body .ix-errsum h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: var(--t-h3) !important; color: #b3261e; }
+.ix-errsum ul { margin: 0 !important; padding-left: 1.2em !important; }
+.ip-body .ix-errsum li { margin: 4px 0; }
+.ip-body .ix-errsum a { color: #b3261e; font-weight: 700; }
+
+/* Message after submit */
+.ix-notice { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; margin: 0 0 24px; padding: 18px 22px; border-left: 4px solid var(--cin); background: var(--cin-6); }
+.ix-notice:focus { outline: 3px solid var(--gg-amber, #d75151); outline-offset: 2px; }
+.ix-notice[hidden] { display: none; }
+.ix-notice i.bi { color: var(--cin); }
+.ip-body .ix-notice p { margin: 0 0 6px; max-width: none; }
+.ip-body .ix-notice p:last-child { margin: 0; }
+
+/* Status look-up: two boxes, either of them */
+.ix-lookup { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px 20px; align-items: end; }
+.ix-lookup .ix-or { align-self: center; padding-top: 22px; font-size: var(--t-p2); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cin-2); }
+
+@media (max-width: 767px) {
+  .ix-fs { padding: 0 16px 18px; }
+  .ix-fs > legend { width: calc(100% + 32px); margin: 0 -16px 16px; padding: 14px 16px; }
+  .ix-fields { grid-template-columns: minmax(0, 1fr); }
+  .ix-field--span { grid-row: auto; }
+  .ix-cert-h { display: none; }
+  .ix-cert { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ix-cert-name { grid-column: 1 / -1; }
+  /* the column heads are hidden on phones: each box gets a short visible caption (its full name stays in the hidden label) */
+  .ix-cert-q::before, .ix-cert-a::before { display: block; margin-bottom: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--grey-3); }
+  .ix-cert-q::before { content: "Quantity"; content: "Quantity" / ""; }
+  .ix-cert-a::before { content: "Amount (₹)"; content: "Amount (₹)" / ""; }
+  .ix-lookup { grid-template-columns: minmax(0, 1fr); }
+  .ix-lookup .ix-or { padding: 0; }
+  .ix-actions .ix-btn { width: 100%; justify-content: center; }
+}
+@media print {
+  .ix-actions, .ix-errsum, .ix-notice { display: none !important; }
+  .ix-total { background: none; color: #000; border: 1px solid #999; }
+  .ix-total output { color: #000; }
+}
+.ip-body .ix-hint--gap { margin-top: 12px !important; font-size: var(--t-p2); }
+.ix-sec--after { margin-top: clamp(48px, 6vw, 72px); }
+.ix-alert + .ix-errsum, .ix-alert.ix-sec { margin-bottom: 24px; }
+.ix-certs[aria-invalid="true"] { box-shadow: none; border-width: 2px; }

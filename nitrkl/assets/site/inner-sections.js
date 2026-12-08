@@ -66,3 +66,37 @@
     });
   }
 })();
+
+/* "On this page" for pages whose parts are not all h2 headings (form sections, sections named by
+   aria-label): inner.js follows h2 headings only, so this marks the part being read the same way,
+   with is-active and aria-current="location". */
+(function () {
+  'use strict';
+  var links = [].slice.call(document.querySelectorAll('.ip-toc a[href^="#"]'));
+  if (!links.length) return;
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  if (targets.every(function (t) { return !t || t.tagName === 'H2'; })) return; // inner.js has these
+
+  var current = null;
+  var update = function () {
+    var line = window.innerHeight * 0.35;
+    var active = null;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < line) active = i; });
+    if (active === current) return;
+    current = active;
+    links.forEach(function (a, i) {
+      var on = i === active;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  };
+  var queued = false;
+  var onScroll = function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; update(); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
