@@ -240,6 +240,12 @@
       el.focus();
     });
 
+    // Scrolling the page with the pointer over a focused number box would change its value
+    // (a quantity or the amount paid) without the user noticing; scroll the page instead
+    form.addEventListener('wheel', function (e) {
+      if (e.target.type === 'number' && e.target === doc.activeElement) e.target.blur();
+    }, { passive: true });
+
     // A long form: ask before leaving the page with details typed in and not sent
     var dirty = false;
     form.addEventListener('input', function () { dirty = true; });
