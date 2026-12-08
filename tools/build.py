@@ -1200,7 +1200,21 @@ def render_page(pk, url, data, local, viewer=None):
 # ----------------------------------------------------------------------------------------------
 # Build
 # ----------------------------------------------------------------------------------------------
+def _redesigned():
+    """Pages redesigned by hand (tools/redesigned.txt): the build keeps them as they are."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "redesigned.txt")
+    if not os.path.exists(f):
+        return set()
+    with open(f, encoding="utf-8") as fh:
+        return {"/" + ln.strip().strip("/") + "/" for ln in fh if ln.strip() and not ln.lstrip().startswith("#")}
+
+
+REDESIGNED = _redesigned()
+
+
 def write(path_local, content):
+    if "/" + path_local.strip("/") + "/" in REDESIGNED:
+        return
     p = os.path.join(OUT, *[x for x in path_local.strip("/").split("/") if x], "index.html")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:

@@ -1,0 +1,335 @@
+/* NIT Rourkela: section components for redesigned inner pages.
+   Loaded after inner.css on pages that have been redesigned one by one. They carry the home page's
+   design language into the inner pages: the diamond eyebrow and gradient-underlined section titles
+   (about.css), square corners, Cinnamon Red panels and large condensed figures (NIRF tiles).
+   DBIM 3.0: Cinnamon Red shades, Noto Sans, the six-size type scale (--t-*), left-aligned text.
+   GIGW 3.0 / WCAG 2.1 AA: 4.5:1 text contrast, visible focus, 44px targets, reduced motion respected,
+   nothing hidden when scripts do not run. Behaviour: inner-sections.js. */
+
+/* ---------- Page band: a short summary under the title ---------- */
+.ip-hero .ip-lede {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  font-size: var(--t-p1);
+  line-height: 1.55;
+  color: #f6dede;
+}
+
+/* ---------- Side column titles ("Alumni", "On this page") stay at P1: guidelines.css sizes every
+   #main h2 as a section title, which outranks inner.css's own rule ---------- */
+#main .ip-side .ip-side-title { font-size: var(--t-p1) !important; line-height: 1.4; }
+
+/* ---------- Section head: eyebrow label and title, as on the home page ---------- */
+.ix-sec { margin: 0 0 clamp(48px, 6vw, 72px); scroll-margin-top: calc(var(--nav-h) + 16px); }
+.ix-sec:last-child { margin-bottom: 0; }
+.ix-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: var(--t-sm);
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cin-2);
+}
+.ix-eyebrow::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; }
+.ip-body h2.ix-title {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 0 0 10px;
+  border: 0;
+  font-weight: 800;
+  font-stretch: 87.5%;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.ip-body h2.ix-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cin-2) 0%, var(--cin-3) 65%, transparent 100%);
+}
+.ix-intro { margin: -4px 0 20px; color: var(--ink-2); }
+
+/* ---------- Service strip: the stages of an online service on a Cinnamon panel ---------- */
+.ix-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--cin-d);
+  counter-reset: flow;
+}
+.ip-body .ix-flow > li { margin: 0; max-width: none; position: relative; }
+.ip-body .ix-flow > li + li { border-left: 1px solid rgba(255, 255, 255, .16); }
+.ip-body .ix-flow a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 220px;
+  padding: 24px 24px 22px;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color .3s var(--ease);
+}
+.ip-body .ix-flow a::before {
+  /* the Cinnamon wash that rises on hover */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cin);
+  transform: translateY(101%);
+  transition: transform .45s var(--ease);
+}
+.ip-body .ix-flow a:hover::before, .ip-body .ix-flow a:focus-visible::before { transform: none; }
+/* white ring inside the card: the site's Cinnamon focus colour is too close to this dark panel */
+#main .ix-flow a:focus-visible { outline: 3px solid #fff !important; outline-offset: -6px; border-radius: 0; }
+.ix-flow-n {
+  font-size: var(--t-h1);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+  color: var(--cin-4);
+  font-variant-numeric: tabular-nums;
+}
+.ix-flow-t { display: flex; align-items: center; gap: 10px; font-size: var(--t-h3); font-weight: 700; line-height: 1.3; }
+.ix-flow-t i.bi { width: 24px; height: 24px; color: var(--cin-4); }
+.ix-flow-d { font-size: var(--t-p2); line-height: 1.5; color: rgba(255, 255, 255, .86); }
+.ix-flow-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: var(--t-sm);
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ix-flow-go i.bi { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+.ip-body .ix-flow a:hover .ix-flow-go i.bi { transform: translateX(4px); }
+
+/* ---------- Figures: large condensed numbers on square tiles (the home page's NIRF tiles) ---------- */
+.ix-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 20px;
+  border: 1px solid var(--linen);
+}
+.ix-figs > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 20px 22px; background: #fff; }
+.ix-figs > div + div { border-left: 1px solid var(--linen); }
+.ix-figs > div:first-child { background: var(--cin-6); box-shadow: inset 0 4px 0 var(--cin); }
+.ix-figs dt { font-size: var(--t-p2); font-weight: 500; line-height: 1.4; color: var(--grey-3); }
+.ix-figs dd { margin: 0; font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin); font-variant-numeric: tabular-nums; }
+
+/* A menu path in an outside portal, shown as the choices to make one after another */
+.ix-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 16px !important; padding: 0 !important; list-style: none; }
+.ip-body .ix-path li { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--t-p2); font-weight: 700; }
+.ix-path li span { padding: 6px 10px; border: 1px solid var(--cin-4); background: #fff; color: var(--cin-d); letter-spacing: .04em; text-transform: uppercase; }
+.ix-path li + li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--cin-2);
+  -webkit-mask: url("icons/chevron-right.svg") center / 14px no-repeat;
+  mask: url("icons/chevron-right.svg") center / 14px no-repeat;
+}
+
+/* Buttons in the content: square, as on the home page */
+.ip-body .ix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 2px solid var(--cin);
+  background: var(--cin);
+  color: #fff;
+  font-size: var(--t-p2);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.ip-body .ix-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ip-body .ix-btn:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 2px; border-radius: 0; }
+.ip-body .ix-btn i.bi { width: 20px; height: 20px; }
+.ip-body .ix-btn--line { background: #fff; color: var(--cin); }
+.ip-body .ix-btn--line:hover { background: var(--cin); border-color: var(--cin); color: #fff; }
+.ix-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+
+/* ---------- Steps: a numbered line from the first step to the last ---------- */
+.ix-steps { position: relative; margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: step; }
+.ix-steps::before {
+  /* the line that joins the numbers */
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: var(--linen);
+}
+.ix-steps::after {
+  /* the part of the line already travelled; inner-sections.js sets --ix-done as the reader scrolls */
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  width: 2px;
+  height: calc((100% - 48px) * var(--ix-done, 1));
+  background: linear-gradient(180deg, var(--cin) 0%, var(--cin-3) 100%);
+}
+.ip-body .ix-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 20px;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 28px;
+  counter-increment: step;
+}
+.ip-body .ix-steps > li:last-child { padding-bottom: 0; }
+.ix-steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--cin);
+  color: #fff;
+  font-size: var(--t-p1);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px #fff;
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+.ix-step-body { padding: 2px 0 0; }
+.ip-body .ix-step-body h3 { margin: 10px 0 6px; line-height: 1.3; color: var(--ink); }
+.ip-body .ix-step-body p { margin: 0 0 8px; color: var(--ink-2); }
+.ip-body .ix-step-body p:last-child { margin-bottom: 0; }
+.ix-step-body .ix-path { margin-top: 10px !important; }
+
+/* Steps not reached yet: an outlined number, filled in once the step comes into view. Only once the
+   script has run, and the text itself is never faded, so it keeps its full contrast at all times. */
+.ix-steps.is-live > li:not(.is-in)::before { background: #fff; color: var(--cin); box-shadow: 0 0 0 6px #fff, inset 0 0 0 2px var(--cin-3); }
+.ix-steps.is-live > li > .ix-step-body { transition: transform .6s var(--ease); }
+.ix-steps.is-live > li:not(.is-in) > .ix-step-body { transform: translateX(10px); }
+
+/* ---------- Notes: points to keep in mind, the one that matters most set apart ---------- */
+.ix-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0 0 20px !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--linen); }
+.ip-body .ix-notes > li {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 16px 20px 16px 44px;
+  border-bottom: 1px solid var(--linen);
+  font-size: var(--t-p2);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ip-body .ix-notes > li:nth-child(odd) { border-right: 1px solid var(--linen); }
+.ix-notes > li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  width: 18px;
+  height: 18px;
+  background: var(--cin-2);
+  -webkit-mask: url("icons/bullseye.svg") center / 16px no-repeat;
+  mask: url("icons/bullseye.svg") center / 16px no-repeat;
+}
+.ix-alert {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin: 0;
+  padding: 18px 22px;
+  border-left: 4px solid var(--cin);
+  background: var(--cin-6);
+}
+.ix-alert i.bi { color: var(--cin); }
+.ip-body .ix-alert p { margin: 0; max-width: none; color: var(--ink); }
+.ip-body .ix-alert strong { color: var(--cin-d); }
+.bi-receipt { --gg-icon: url("icons/receipt.svg"); }
+.bi-file-earmark-text { --gg-icon: url("icons/file-earmark-text.svg"); }
+.bi-search { --gg-icon: url("icons/search.svg"); }
+.bi-lightning-charge { --gg-icon: url("icons/lightning-charge.svg"); }
+.bi-envelope { --gg-icon: url("icons/envelope.svg"); }
+
+/* ---------- Contact: one card, the address set large ---------- */
+.ix-contact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--linen);
+  border-top: 4px solid var(--cin);
+  background: #fff;
+}
+.ix-contact-ic { display: grid; place-items: center; width: 56px; height: 56px; background: var(--cin-5); color: var(--cin); }
+.ix-contact-ic i.bi { width: 28px; height: 28px; }
+.ix-contact-ic i.bi::before { -webkit-mask-size: 24px 24px; mask-size: 24px 24px; }
+.ip-body .ix-contact p { margin: 0; max-width: none; }
+.ix-contact-l { font-size: var(--t-p2); color: var(--grey-3); }
+.ix-contact-v { font-size: var(--t-h3); font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 991px) {
+  .ix-flow { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .ix-flow > li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+  .ip-body .ix-flow a { min-height: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; }
+  .ix-flow-n { grid-row: 1 / span 3; }
+  .ix-flow-go { margin-top: 4px; padding-top: 4px; }
+}
+@media (max-width: 767px) {
+  .ix-figs { grid-template-columns: minmax(0, 1fr); }
+  .ix-figs > div + div { border-left: 0; border-top: 1px solid var(--linen); }
+  .ix-notes { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .ix-notes > li:nth-child(odd) { border-right: 0; }
+  .ix-contact { grid-template-columns: auto minmax(0, 1fr); }
+  .ix-contact .ix-btn { grid-column: 1 / -1; justify-content: center; }
+  .ip-body .ix-steps > li { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+  .ix-steps > li::before { width: 40px; height: 40px; }
+  .ix-steps::before, .ix-steps::after { left: 19px; top: 20px; }
+  .ix-steps::before { bottom: 20px; }
+  .ix-steps::after { height: calc((100% - 40px) * var(--ix-done, 1)); }
+  .ip-body .ix-step-body h3 { margin-top: 7px; }
+}
+
+/* ---------- Less motion: everything shown at once, no sliding ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ip-body .ix-flow a::before, .ix-flow-go i.bi, .ix-steps > li::before { transition: none; }
+  .ix-steps.is-live > li > .ix-step-body { transition: none; transform: none !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .ix-flow { background: none; border: 1px solid #999; }
+  .ip-body .ix-flow a { min-height: 0; color: #000; }
+  .ix-flow-n, .ix-flow-t i.bi, .ix-flow-d { color: #000; }
+  .ix-steps::after { display: none; }
+  .ix-steps.is-live > li > .ix-step-body { transform: none !important; }
+  .ix-steps > li, .ix-notes > li, .ix-figs > div { break-inside: avoid; }
+}

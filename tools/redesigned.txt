@@ -1,0 +1,5 @@
+# Pages redesigned by hand, one at a time, with the section components in
+# nitrkl/assets/site/inner-sections.css and inner-sections.js.
+# build.py does not regenerate these: it keeps the copy that is already in the design folder.
+# One official path per line, as the page's address on the site.
+/AIIR/Transcript/
