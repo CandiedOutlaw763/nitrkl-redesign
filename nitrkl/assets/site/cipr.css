@@ -112,3 +112,27 @@
 .ip-body .ipr-sub li { display: list-item; margin: 6px 0; padding: 0; border: 0; background: none; font-size: var(--t-p2); color: var(--ink-2); max-width: 70ch; }
 .ip-body .ipr-sub li::before { content: none; }
 .ip-body .ipr-sub .ipr-sub { list-style: circle; }
+
+/* ---------- Website for Patent Search: one card a database ---------- */
+.ip-body .ipr-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0 !important; padding: 0 !important; list-style: none; max-width: none; }
+.ip-body .ipr-site { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; margin: 0; padding: 20px; border: 1px solid var(--linen); border-top: 4px solid var(--cin); background: #fff; max-width: none; overflow: hidden; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.ip-body .ipr-site:hover { border-color: var(--cin-4); border-top-color: var(--cin); box-shadow: 0 10px 28px rgba(21, 2, 2, .1); transform: translateY(-2px); }
+.ipr-site-ab { display: grid; place-items: center; width: 64px; height: 64px; background: var(--cin); color: #fff; font-size: 20px; font-weight: 800; font-stretch: 75%; letter-spacing: .04em; }
+#open-access ~ .ipr-sites .ipr-site-ab { background: var(--cin-5); color: var(--cin); box-shadow: inset 0 0 0 2px var(--cin-4); }
+.ipr-site-b { min-width: 0; }
+.ip-body .ipr-site p { margin: 0 !important; max-width: none; }
+.ip-body .ipr-site-n { padding-right: 36px; font-size: var(--t-p1); font-weight: 700; line-height: 1.35; color: var(--ink); }
+.ip-body .ipr-site-o { margin-top: 4px !important; font-size: var(--t-p2); color: var(--ink-2); }
+.ip-body .ipr-site-r { display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 10px !important; padding: 2px 10px; background: var(--cin-6); font-size: var(--t-sm); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--cin-2); }
+.ipr-site-r i.bi { width: 14px; height: 14px; }
+.ipr-site-go { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px; border: 1px solid var(--cin-4); color: var(--cin); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; transition: background .2s, color .2s; }
+.ipr-site-go i.bi { flex: none; width: 14px; height: 14px; }
+.ipr-site-go:hover { background: var(--cin); color: #fff; }
+.ipr-site-go:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 2px; }
+.ipr-site-no { position: absolute; top: 14px; right: 16px; font-size: 22px; font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin); opacity: .9; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .ip-body .ipr-sites { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .ipr-site { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 16px; }
+  .ipr-site-ab { width: 52px; height: 52px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .ip-body .ipr-site, .ipr-site-go { transition: none; } .ip-body .ipr-site:hover { transform: none; } }
