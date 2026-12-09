@@ -166,6 +166,15 @@ def media_src(abs_url):
     return off
 
 
+# Checked against the official site on 9 Dec 2026
+MOVED = {
+    "/resources/central_research_facility/": "https://crf.nitrkl.ac.in/",  # redirects there
+    "/crf/": "https://crf.nitrkl.ac.in/",                                  # 404 on the official site
+    "/resources/ftbi/": "https://www.ftbi-nitrkl.org/",                    # redirects there
+    "/sitemap/": "/Sitemap/",                                              # we build our own sitemap
+}
+
+
 def rewrite_href(href, base):
     """Returns (new_href, kind) where kind in {local, official, doc, external, anchor, mail, none}."""
     if href is None:
@@ -190,6 +199,11 @@ def rewrite_href(href, base):
     if not is_official_host(p.netloc):
         return absu, "external"
     path = re.sub(r"/{2,}", "/", p.path)
+    # Official pages that only redirect elsewhere (or 404): link to where they really go
+    moved = MOVED.get(path.lower().rstrip("/") + "/")
+    if moved:
+        # crf.nitrkl.ac.in is the Institute's own site; FTBI's is not (GIGW: warn before leaving)
+        return moved, ("local" if moved.startswith("/") else "official" if moved.endswith(".nitrkl.ac.in/") else "external")
     official = urlunsplit(("https", HOST, quote(unquote(path), safe="/~-_.()!*'@:+,;=&$"), p.query, ""))
     ext = path.rsplit(".", 1)[-1].lower() if "." in path.rsplit("/", 1)[-1] else ""
     if ext and ext not in ("html", "htm", "aspx", "php"):
@@ -290,6 +304,8 @@ def rewrite_tpl_links(s):
             new, kind = rewrite_href(href, OFFICIAL + "/")
             if new and kind in ("local", "official", "doc"):
                 return f'{m.group(1)}="{htmlmod.escape(new, quote=True)}"'
+            if new and kind == "external":
+                return f'class="outside-link" {m.group(1)}="{htmlmod.escape(new, quote=True)}"'
         return m.group(0)
     return re.sub(r'(href)="([^"]*)"', rep, s)
 
