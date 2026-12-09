@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Job Scripts | NIT Rourkela</title>
-<meta content="NIT Rourkela, Rourkela, National Institute of Technology Rourkela" name="description"/>
+<meta content="HPC job scripts at NIT Rourkela: PBS Pro scripts for GAUSSIAN, MATLAB, ANSYS Fluent, GROMACS, Quantum ESPRESSO, LAMMPS and AMBER." name="description"/>
 <meta content="index, follow" name="robots"/>
 <script>window.googleTranslateElementInit = window.googleTranslateElementInit || function () {};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -21,6 +21,7 @@
 <link href="/assets/site/content-page.css" rel="stylesheet"/>
 <link href="/assets/site/guidelines.css" rel="stylesheet"/>
 <link href="/assets/site/inner.css" rel="stylesheet"/>
+<link href="/assets/site/inner-sections.css" rel="stylesheet"/>
 <link rel="canonical" href="https://www.nitrkl.ac.in/HPCRkl/JobScripts/"/>
 </head>
 <body class="body">
@@ -347,46 +348,225 @@
 <main id="main" class="cp ip" tabindex="-1" data-chapter="white">
   <div class="ip-hero" style="--ip-hero:url('/assets/images/gallery6-hd.webp')">
     <div class="ip-wrap">
-      <nav class="ip-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Academic</li><li>High Performance Computing</li><li aria-current="page">Job Scripts</li></ol></nav>
+      <nav class="ip-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Academics</li><li><a href="/HPCRkl/">High Performance Computing</a></li><li aria-current="page">Job Scripts</li></ol></nav>
       <h1 id="ipTitle">Job Scripts</h1>
+      <p class="ip-lede">Sample PBS Pro scripts to submit jobs on Jamuna and Sankha, ready to copy and adapt.</p>
     </div>
   </div>
   <div class="ip-wrap ip-grid">
-    <aside class="ip-side" aria-label="Section navigation"><details class="ip-sec" open><summary class="ip-side-title" id="ipSecH">In this section</summary><nav aria-labelledby="ipSecH"><ul><li><a href="/HPCRkl/">About</a></li><li><a href="/HPCRkl/Account/">Account and Log-in</a></li><li><a href="/HPCRkl/JobScripts/" aria-current="page">Job Scripts</a></li><li><a href="/HPCRkl/FAQs/">FAQs</a></li></ul></nav></details></aside>
+    <aside class="ip-side" aria-label="Section navigation"><details class="ip-sec" open><summary class="ip-side-title" id="ipSecH">High Performance Computing</summary><nav aria-labelledby="ipSecH"><ul><li><a href="/HPCRkl/">About</a></li><li><a href="/HPCRkl/Account/">Account and Log-in</a></li><li><a href="/HPCRkl/JobScripts/" aria-current="page">Job Scripts</a></li><li><a href="/HPCRkl/FAQs/">FAQs</a></li></ul></nav></details><nav class="ip-toc" aria-labelledby="ipTocH"><h2 class="ip-side-title" id="ipTocH">On this page</h2><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#jamuna">Jamuna</a></li><li><a href="#sankha">Sankha</a></li></ol></nav></aside>
     <div class="ip-body" id="ipBody">
-<h2 id="jamuna">JAMUNA</h2>
-<p>
-        Job submission scripts for GAUSSIAN application.
-    </p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc11.png.webp"/>
-</p><p>Job submission scripts for Matlab application </p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc12.png.webp"/>
-</p><p>Job submission scripts for ANSYS fluent application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc13.png.webp"/>
-</p><p>Job submission scripts for GROMACS application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc14.png.webp"/>
-</p><p>Job submission scripts for Quantum Espresso application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc15.png.webp"/>
-</p><p>Job submission scripts for AMBER application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc16.png.webp"/>
-</p><h2 id="sankha">SANKHA</h2>
-<p>Job submission scripts for GAUSSIAN  application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc17.png.webp"/>
-</p><p>Job submission scripts for Matlab application </p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc18.png.webp"/>
-</p><p>Job submission scripts for ANSYS fluent application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc19.png.webp"/>
-</p><p>Job submission scripts for LAMPPS application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc20.png.webp"/>
-</p><p>Job submission scripts for GROMACS application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc21.png.webp"/>
-</p><p>Job submission scripts for AMBER application.</p><p>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc22.png.webp"/>
-</p>
+<section class="ix-sec" aria-labelledby="before-you-start">
+<p class="ix-eyebrow">PBS Pro job scripts</p>
+<h2 class="ix-title" id="before-you-start">Before you start</h2>
+<p class="ix-lead">Sample job submission scripts for the applications on each cluster. Copy a script, then change the <mark class="ix-ph">highlighted</mark> parts to your own user ID, files and queue.</p>
+<div class="cp-table ix-queues" tabindex="0" role="region" aria-labelledby="queue-cap">
+<table>
+<caption id="queue-cap">Queues, set with <code>#PBS -q</code></caption>
+<thead><tr><th scope="col">If you are</th><th scope="col">Use the queue</th></tr></thead>
+<tbody>
+<tr><th scope="row">Faculty</th><td><code>facq</code></td></tr>
+<tr><th scope="row">PhD scholar</th><td><code>phdq</code></td></tr>
+<tr><th scope="row">M.Tech student</th><td><code>mtq</code></td></tr>
+<tr><th scope="row">B.Tech student</th><td><code>btq</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="ix-hint">The GAUSSIAN scripts run on a single CPU and use the <code>onecpuq</code> queue.</p>
+</section>
+
+<section class="ix-sec" aria-labelledby="jamuna">
+<p class="ix-eyebrow">Cluster 2 · Intel Xeon Skylake</p>
+<h2 class="ix-title" id="jamuna">Jamuna</h2>
+<ul class="ix-chips" aria-label="Scripts for Jamuna"><li><a href="#jamuna-gaussian">GAUSSIAN</a></li><li><a href="#jamuna-matlab">MATLAB</a></li><li><a href="#jamuna-ansys-fluent">ANSYS Fluent</a></li><li><a href="#jamuna-gromacs">GROMACS</a></li><li><a href="#jamuna-quantum-espresso">Quantum ESPRESSO</a></li><li><a href="#jamuna-amber">AMBER</a></li></ul>
+<figure class="ix-code" id="jamuna-gaussian">
+<figcaption class="ix-code-h"><h3>GAUSSIAN <small>1 CPU, queue onecpuq</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-gaussian-code" data-what="GAUSSIAN script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> GAUSSIAN script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-gaussian-code">#!/bin/sh
+#PBS -N GAUSSIAN
+#PBS -l ncpus=1
+#PBS -e g.log
+#PBS -o g.out
+#PBS -q onecpuq
+export GAUSS_EXEDIR=/opt/apps/GAUSSIAN
+. $g16root/g16/bsd/g16.profile
+export GAUSS_SCRDIR=/home/<mark>YOUR USER ID</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/GAUSSIAN/g16/g16 &lt; <mark>input-file.com</mark> &gt; <mark>output-file.log</mark></code></pre>
+</figure>
+<figure class="ix-code" id="jamuna-matlab">
+<figcaption class="ix-code-h"><h3>MATLAB <small>36 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-matlab-code" data-what="MATLAB script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> MATLAB script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-matlab-code">#!/bin/sh
+#PBS -N Matlab
+#PBS -l select=1:ncpus=36
+#PBS -e Matlab.log
+#PBS -o Matlab.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/MATLAB/2018b/bin/matlab -nodisplay -nosplash &lt; <mark>input-file.m</mark></code></pre>
+</figure>
+<figure class="ix-code" id="jamuna-ansys-fluent">
+<figcaption class="ix-code-h"><h3>ANSYS Fluent <small>36 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-ansys-fluent-code" data-what="ANSYS Fluent script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> ANSYS Fluent script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-ansys-fluent-code">#!/bin/sh
+#PBS -N Ansys-3d
+#PBS -l select=1:ncpus=36
+#PBS -e ansys.log
+#PBS -o ansys.out
+#PBS -q <mark>Your queue</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE | sort &gt; pbsnodes
+export ncpus=`cat pbsnodes | wc -l`
+/opt/apps/ANSYS/Ansys22r2/ansys_inc/v222/fluent/bin/fluent 3d -t16 -pethernet -mpi=intel -i input-3d -g -ssh -cnf=pbsnodes</code></pre>
+</figure>
+<figure class="ix-code" id="jamuna-gromacs">
+<figcaption class="ix-code-h"><h3>GROMACS <small>32 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-gromacs-code" data-what="GROMACS script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> GROMACS script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-gromacs-code">#!/bin/sh
+#PBS -N gromas-test
+#PBS -l select=1:ncpus=32
+#PBS -e gromas.log
+#PBS -o gromas.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/psxe2018u3/impi/2018.3.222/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 32 /opt/apps/GROMACS/gromacs-5.1.5/bin/gmx_mpi -s test.tpr -e test.edr -o test.trr -g test.log -c test.gro</code></pre>
+</figure>
+<figure class="ix-code" id="jamuna-quantum-espresso">
+<figcaption class="ix-code-h"><h3>Quantum ESPRESSO <small>32 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-quantum-espresso-code" data-what="Quantum ESPRESSO script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> Quantum ESPRESSO script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-quantum-espresso-code">#!/bin/sh
+#PBS -N qe-test
+#PBS -l select=1:ncpus=32
+#PBS -e qe.log
+#PBS -o qe.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/psxe2018u3/impi/2018.3.222/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 6 /opt/apps/QE/qe-6.5/bin/pw.x -i test.in &gt; test.out</code></pre>
+</figure>
+<figure class="ix-code" id="jamuna-amber">
+<figcaption class="ix-code-h"><h3>AMBER <small>32 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="jamuna-amber-code" data-what="AMBER script for Jamuna" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> AMBER script for Jamuna</span></button></figcaption>
+<pre><code id="jamuna-amber-code">#!/bin/sh
+#PBS -N amber-test
+#PBS -l select=1:ncpus=32
+#PBS -e amber.log
+#PBS -o amber.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/psxe2018u3/impi/2018.3.222/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 32 /opt/apps/AMBER/amber12/bin/sander -O -i <mark>test</mark>.in -o <mark>test</mark>.out -p <mark>test</mark>.top -c <mark>test</mark>.crd -r <mark>test</mark>.rst -ref <mark>test</mark>.crd</code></pre>
+</figure>
+</section>
+
+<section class="ix-sec" aria-labelledby="sankha">
+<p class="ix-eyebrow">Cluster 1 · Intel Xeon Sandy Bridge</p>
+<h2 class="ix-title" id="sankha">Sankha</h2>
+<ul class="ix-chips" aria-label="Scripts for Sankha"><li><a href="#sankha-gaussian">GAUSSIAN</a></li><li><a href="#sankha-matlab">MATLAB</a></li><li><a href="#sankha-ansys-fluent">ANSYS Fluent</a></li><li><a href="#sankha-lammps">LAMMPS</a></li><li><a href="#sankha-gromacs">GROMACS</a></li><li><a href="#sankha-amber">AMBER</a></li></ul>
+<figure class="ix-code" id="sankha-gaussian">
+<figcaption class="ix-code-h"><h3>GAUSSIAN <small>1 CPU, queue onecpuq</small></h3><button type="button" class="ix-copy" aria-controls="sankha-gaussian-code" data-what="GAUSSIAN script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> GAUSSIAN script for Sankha</span></button></figcaption>
+<pre><code id="sankha-gaussian-code">#!/bin/sh
+#PBS -N GAUSSIAN
+#PBS -l ncpus=1
+#PBS -e g.log
+#PBS -o g.out
+#PBS -q onecpuq
+export GAUSS_EXEDIR=/opt/apps/GAUSSIAN09/ROOT/g09
+export GAUSS_SCRDIR=/home/<mark>YOUR USER ID</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/GAUSSIAN09/ROOT/g09/g09 &lt; <mark>input-file.com</mark> &gt; <mark>output-file.log</mark></code></pre>
+</figure>
+<figure class="ix-code" id="sankha-matlab">
+<figcaption class="ix-code-h"><h3>MATLAB <small>16 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="sankha-matlab-code" data-what="MATLAB script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> MATLAB script for Sankha</span></button></figcaption>
+<pre><code id="sankha-matlab-code">#!/bin/sh
+#PBS -N Matlab
+#PBS -l select=1:ncpus=16
+#PBS -e Matlab.log
+#PBS -o Matlab.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/apps/MATLAB/R2017a/bin/matlab -nodisplay -nosplash &lt; <mark>input-file.m</mark></code></pre>
+</figure>
+<figure class="ix-code" id="sankha-ansys-fluent">
+<figcaption class="ix-code-h"><h3>ANSYS Fluent <small>16 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="sankha-ansys-fluent-code" data-what="ANSYS Fluent script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> ANSYS Fluent script for Sankha</span></button></figcaption>
+<pre><code id="sankha-ansys-fluent-code">#!/bin/sh
+#PBS -N Ansys-3d
+#PBS -l select=1:ncpus=16
+#PBS -e g.log
+#PBS -o g.out
+#PBS -q <mark>Your queue</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE | sort &gt; pbsnodes
+export ncpus=`cat pbsnodes | wc -l`
+/opt/apps/Ansys/ROOT/Ansys181/ansys_inc/v181/fluent/bin/fluent 3d -t16 -pethernet -mpi=intel -i input-3d -g -ssh -cnf=pbsnodes</code></pre>
+</figure>
+<figure class="ix-code" id="sankha-lammps">
+<figcaption class="ix-code-h"><h3>LAMMPS <small>16 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="sankha-lammps-code" data-what="LAMMPS script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> LAMMPS script for Sankha</span></button></figcaption>
+<pre><code id="sankha-lammps-code">#!/bin/sh
+#PBS -N lammps-test
+#PBS -l select=1:ncpus=16
+#PBS -e lammps.log
+#PBS -o lammps.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/intel/impi/4.1.0.024/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 16 /opt/apps/LAMMPS/ROOT/lammps-31Mar17/src/lmp_mpi &lt; <mark>input-file.m</mark></code></pre>
+</figure>
+<figure class="ix-code" id="sankha-gromacs">
+<figcaption class="ix-code-h"><h3>GROMACS <small>16 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="sankha-gromacs-code" data-what="GROMACS script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> GROMACS script for Sankha</span></button></figcaption>
+<pre><code id="sankha-gromacs-code">#!/bin/sh
+#PBS -N gromas-test
+#PBS -l select=1:ncpus=16
+#PBS -e gromas.log
+#PBS -o gromas.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/intel/impi/4.1.0.024/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 16 /opt/apps/GROMACS/GROMACS-ROOT/gromacs/bin/mdrun_mpi_d -s test.tpr -e test.edr -o test.trr -g test.log -c test.gro</code></pre>
+</figure>
+<figure class="ix-code" id="sankha-amber">
+<figcaption class="ix-code-h"><h3>AMBER <small>16 CPUs</small></h3><button type="button" class="ix-copy" aria-controls="sankha-amber-code" data-what="AMBER script for Sankha" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> AMBER script for Sankha</span></button></figcaption>
+<pre><code id="sankha-amber-code">#!/bin/sh
+#PBS -N amber-test
+#PBS -l select=1:ncpus=16
+#PBS -e amber.log
+#PBS -o amber.out
+#PBS -q <mark>facq</mark>
+cd $PBS_O_WORKDIR &gt; pwd
+cat $PBS_NODEFILE &gt; pbsnodes
+/opt/intel/impi/4.1.0.024/intel64/bin/mpirun -machinefile $PBS_NODEFILE -np 16 /opt/apps/AMBER/ROOT/amber12/bin/sander -O -i <mark>test</mark>.in -o <mark>test</mark>.out -p <mark>test</mark>.top -c <mark>test</mark>.crd -r <mark>test</mark>.rst -ref <mark>test</mark>.crd</code></pre>
+</figure>
+</section>
+
+<section class="ix-sec" aria-label="More about HPC">
+<p class="ix-eyebrow">Explore HPC</p>
+<h2 class="ix-title">More about HPC</h2>
+<ol class="ix-flow">
+<li><a href="/HPCRkl/">
+<span class="ix-flow-n" aria-hidden="true">01</span>
+<span class="ix-flow-t"><i class="bi bi-hdd-stack" aria-hidden="true"></i>About HPC</span>
+<span class="ix-flow-d">The two clusters, Sankha and Jamuna: processors, nodes, memory and network.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+<li><a href="/HPCRkl/Account/">
+<span class="ix-flow-n" aria-hidden="true">02</span>
+<span class="ix-flow-t"><i class="bi bi-key" aria-hidden="true"></i>Account and Log-in</span>
+<span class="ix-flow-d">Get an account, log in with SSH and move your files to the cluster.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+<li><a href="/HPCRkl/FAQs/">
+<span class="ix-flow-n" aria-hidden="true">03</span>
+<span class="ix-flow-t"><i class="bi bi-question-circle" aria-hidden="true"></i>FAQs</span>
+<span class="ix-flow-d">Who can get an account, sharing, passwords and changed IP addresses.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+</ol>
+</section>
+
     </div>
   </div>
   <div class="ip-wrap ip-foot">
-    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/HPCRkl/JobScripts/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-11-13">13 Nov 2026</time></p>
+    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/HPCRkl/JobScripts/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-12-09">9 Dec 2026</time></p>
     <p class="ip-actions"><button type="button" class="ip-print" data-print><i class="bi bi-printer" aria-hidden="true"></i> Print this page</button></p>
   </div>
 </main>
@@ -489,6 +669,7 @@
 <script src="/assets/js/layout.js"></script>
 <script src="/assets/js/nitrkl-accessibility.js"></script>
 <script src="/assets/site/inner.js" defer></script>
+<script src="/assets/site/inner-sections.js" defer></script>
 <!-- Third-party: async so a slow or blocked Google never holds up the page (DBIM 10.4.1) -->
 <script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>

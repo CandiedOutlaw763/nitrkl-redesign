@@ -121,7 +121,8 @@
     acc.parentNode.insertBefore(bar, acc);
     function sync() {
       var allOpen = items.every(function (d) { return d.open; });
-      btn.innerHTML = '<i class="bi bi-list-ul" aria-hidden="true"></i>' + (allOpen ? 'Close all chapters' : 'Open all chapters');
+      var noun = acc.getAttribute('data-noun') || 'chapters';
+      btn.innerHTML = '<i class="bi bi-list-ul" aria-hidden="true"></i>' + (allOpen ? 'Close all ' : 'Open all ') + noun;
       btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
     }
     btn.addEventListener('click', function () {
@@ -161,4 +162,49 @@
     closed.forEach(function (d) { d.open = true; });
   });
   window.addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+})();
+
+/* 4. HPC: copy buttons on scripts, and the cluster racks that fill in on view */
+(function () {
+  var doc = document;
+  var live = null;
+  function say(t) {
+    if (!live) { live = doc.createElement('p'); live.className = 'ix-sr'; live.setAttribute('aria-live', 'polite'); doc.body.appendChild(live); }
+    live.textContent = '';
+    setTimeout(function () { live.textContent = t; }, 50);
+  }
+  if (navigator.clipboard && window.isSecureContext !== false) {
+    doc.querySelectorAll('.ix-copy[hidden]').forEach(function (b) {
+      b.hidden = false;
+      var label = b.querySelector('span');
+      var orig = label.textContent;
+      var timer;
+      b.addEventListener('click', function () {
+        var code = doc.getElementById(b.getAttribute('aria-controls'));
+        if (!code) return;
+        navigator.clipboard.writeText(code.textContent.replace(/\s+$/, '') + '\n').then(function () {
+          b.classList.add('is-done'); label.textContent = 'Copied';
+          say((b.getAttribute('data-what') || 'Script') + ' copied to the clipboard');
+          clearTimeout(timer);
+          timer = setTimeout(function () { b.classList.remove('is-done'); label.textContent = orig; }, 2000);
+        }, function () { say('Could not copy. Select the text and copy it instead.'); });
+      });
+    });
+  }
+  var racks = doc.querySelectorAll('.ix-rack');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!racks.length || reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.35 });
+  racks.forEach(function (r) {
+    var box = r.getBoundingClientRect();
+    if (box.top < innerHeight && box.bottom > 0) return;
+    r.classList.add('is-wait');
+    io.observe(r);
+  });
 })();

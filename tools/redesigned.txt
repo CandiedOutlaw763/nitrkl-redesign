@@ -10,3 +10,7 @@
 /TIIR/Facilities/
 /TIIR/Units/
 /TIIR/IncubationPolicy/
+/HPCRkl/
+/HPCRkl/Account/
+/HPCRkl/JobScripts/
+/HPCRkl/FAQs/

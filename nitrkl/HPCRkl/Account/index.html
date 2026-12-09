@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Account and Log-in | NIT Rourkela</title>
-<meta content="NIT Rourkela, Rourkela, National Institute of Technology Rourkela" name="description"/>
+<meta content="HPC account and log-in at NIT Rourkela: the account request, SSH with PuTTY or the terminal, and file transfer with WinSCP." name="description"/>
 <meta content="index, follow" name="robots"/>
 <script>window.googleTranslateElementInit = window.googleTranslateElementInit || function () {};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -21,6 +21,7 @@
 <link href="/assets/site/content-page.css" rel="stylesheet"/>
 <link href="/assets/site/guidelines.css" rel="stylesheet"/>
 <link href="/assets/site/inner.css" rel="stylesheet"/>
+<link href="/assets/site/inner-sections.css" rel="stylesheet"/>
 <link rel="canonical" href="https://www.nitrkl.ac.in/HPCRkl/Account/"/>
 </head>
 <body class="body">
@@ -347,112 +348,160 @@
 <main id="main" class="cp ip" tabindex="-1" data-chapter="white">
   <div class="ip-hero" style="--ip-hero:url('/assets/images/gallery6-hd.webp')">
     <div class="ip-wrap">
-      <nav class="ip-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Academic</li><li>High Performance Computing</li><li aria-current="page">Account and Log-in</li></ol></nav>
+      <nav class="ip-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Academics</li><li><a href="/HPCRkl/">High Performance Computing</a></li><li aria-current="page">Account and Log-in</li></ol></nav>
       <h1 id="ipTitle">Account and Log-in</h1>
+      <p class="ip-lede">How to get an HPC account, log in to Sankha or Jamuna with SSH from Windows, Linux or Mac, and transfer your files.</p>
     </div>
   </div>
   <div class="ip-wrap ip-grid">
-    <aside class="ip-side" aria-label="Section navigation"><details class="ip-sec" open><summary class="ip-side-title" id="ipSecH">In this section</summary><nav aria-labelledby="ipSecH"><ul><li><a href="/HPCRkl/">About</a></li><li><a href="/HPCRkl/Account/" aria-current="page">Account and Log-in</a></li><li><a href="/HPCRkl/JobScripts/">Job Scripts</a></li><li><a href="/HPCRkl/FAQs/">FAQs</a></li></ul></nav></details><nav class="ip-toc" aria-labelledby="ipTocH"><h2 class="ip-side-title" id="ipTocH">On this page</h2><ol><li><a href="#how-to-get-hpc-account">How to get HPC account?</a></li><li><a href="#log-in-information">Log in Information:</a></li><li><a href="#remote-access-from-windows-desktop">Remote access from Windows Desktop</a></li><li><a href="#remote-access-from-linux-desktop">Remote access from Linux Desktop</a></li></ol></nav></aside>
+    <aside class="ip-side" aria-label="Section navigation"><details class="ip-sec" open><summary class="ip-side-title" id="ipSecH">High Performance Computing</summary><nav aria-labelledby="ipSecH"><ul><li><a href="/HPCRkl/">About</a></li><li><a href="/HPCRkl/Account/" aria-current="page">Account and Log-in</a></li><li><a href="/HPCRkl/JobScripts/">Job Scripts</a></li><li><a href="/HPCRkl/FAQs/">FAQs</a></li></ul></nav></details><nav class="ip-toc" aria-labelledby="ipTocH"><h2 class="ip-side-title" id="ipTocH">On this page</h2><ol><li><a href="#how-to-get-hpc-account">How to get an HPC account</a></li><li><a href="#log-in-information">Accessing the system</a></li><li><a href="#remote-access-from-windows-desktop">Log in from Windows</a></li><li><a href="#remote-access-from-linux-desktop">Log in from Linux or Mac</a></li><li><a href="#file-transfer">Transfer files</a></li></ol></nav></aside>
     <div class="ip-body" id="ipBody">
-<h2 id="how-to-get-hpc-account">
-        How to get HPC account?
-    </h2>
-<p>
-        You can download the HPC form from the NIT Rourkela website (<a class="outside-link" href="https://website.nitrkl.ac.in/docs/CC/User%20Account%20request%20form.pdf" rel="noopener" target="_blank">HPC account request form</a>)
-        or collect the form from the DATA Centre server helpdesk team.
-        Please attach a Xerox copy of the employee ID card or student ID card as proof, it is mandatory. After filling out the form, please submit it to the Computer and Information
-        Centre (CIC) Office (LA-119). Once your HPC account is created, you will get an email from the server administrator.
-    </p>
-<h2 id="log-in-information">
-        Log in Information:
-    </h2>
-<p>
-<b>A.Accessing the system</b>
-</p>
-<ul>
-<li>To access Sankha HPC you need to “ssh” the master node.</li>
-<li>To access Jamuna HPC you need to “ssh” the login node.</li>
+<section class="ix-sec" aria-labelledby="how-to-get-hpc-account">
+<p class="ix-eyebrow">Step one</p>
+<h2 class="ix-title" id="how-to-get-hpc-account">How to get an HPC account</h2>
+<ol class="ix-steps">
+<li><div class="ix-step-body">
+<h3>Get the form</h3>
+<p>Download the <a class="outside-link" href="https://website.nitrkl.ac.in/docs/CC/User%20Account%20request%20form.pdf" rel="noopener" target="_blank">HPC account request form</a> from the NIT Rourkela website, or collect the form from the Data Centre server helpdesk team.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Attach your ID proof</h3>
+<p>Attach a Xerox copy of your employee ID card or student ID card as proof. It is mandatory.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Submit it to the CIC Office</h3>
+<p>Submit the filled form to the Computer and Information Centre (CIC) Office, LA-119.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Watch your email</h3>
+<p>Once your HPC account is created, you will get an email from the server administrator.</p>
+</div></li>
+</ol>
+<p class="ix-hint ix-hint--gap">Accounts are for NITR faculty and their research groups, once the request is approved by the HOD or guide and the Head, CIC. <a href="/HPCRkl/FAQs/#who-can-get-an-account">Who can get an account</a></p>
+</section>
+
+<section class="ix-sec" aria-labelledby="log-in-information">
+<p class="ix-eyebrow">Log-in information</p>
+<h2 class="ix-title" id="log-in-information">Accessing the system</h2>
+<ul class="ix-ticks">
+<li>To access Sankha HPC you need to <code>ssh</code> the master node.</li>
+<li>To access Jamuna HPC you need to <code>ssh</code> the login node.</li>
 <li>The master node in Sankha and login node in Jamuna are the primary gateway to the rest of the cluster, which has a job scheduler (called PBS Pro). You may submit jobs to the queue and they will run when the required resources are available.</li>
-<li>Please do not run programs directly on master node in Sankha or login Node in Jamuna. They are used for submit jobs, transfer data.</li>
 </ul>
-<h2 id="remote-access-from-windows-desktop">
-        Remote access from Windows Desktop
-    </h2>
-<p>
-        Putty is the most popular open source “ssh” client application for Windows, you can download it from <a class="outside-link" href="https://www.putty.org" rel="noopener" target="_blank">www.putty.org</a>. Once installed, find the PuTTY application shortcut
-        in your Start Menu, desk-top. On clicking the PuTTY icon the PuTTY Configuration dialog should appear. Locate the “Host Name or IP Address” input Field in the PuTTY Configuration screen.
-        Enter the user name along with IP address or Hostname with which you wish to connect to the HPC. Click Open.
-        <br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc1.png.webp"/>
-<br/>
-        (e.g. [ username]@192.168.X.XXX) -&gt; For Sankha HPC
-        or, ([ username]@192.168.X.XXX) -&gt; For login node of Jamuna HPC.
-    </p>
-<p>
-        Enter your password when prompted, and press Enter. [<b>note-</b> For security reasons the password wont display while typing it.]
-        <br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc3.png.webp"/>
-<br/>
-        Now you are in your home directory on the HPC system.
-        <br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc4.png.webp"/>
-<br/>
-        Similarly you can access HPC (Jamuna) by providing your username and IP address of login Node i.e., 192.168.X.XXX
-    </p>
-<h2 id="remote-access-from-linux-desktop">
-        Remote access from Linux Desktop
-    </h2>
-<p>
-        Both Mac and Linux systems provide a built-in SSH client, so there is no need to install any additional package. Open the terminal, connect to an SSH server by typing the following command:
-        <br/>
-        ssh [username]@[hostname]
-        <br/>
-        For example, to connect to the Sankha Node, with the username<br/>
-        user1: ssh user1@192.168.X.XXX
-        <br/>
-        You will be prompted for a password, and then will be connected to the server
-        <br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc6.png.webp"/>
-<br/>
-        Similarly for HPC (Jamuna), open a terminal and type ssh [your username]@192.168.X.XXX
-    </p>
-<p>
-<b>B. File transfer</b>
-</p>
-<p>
-        Transferring files between local machine and HPC cluster<br/>
-        Users need to have the data and application related to their project/research work on the HPC Clusters.
-        <br/>
-        File Transfer Tools<br/>
-        WinSCP (Windows installable application):<br/>
-        This popular tool is freely available and is used very often to transfer data from Windows machine to Linux machine. This tool is GUI based which makes it very user-friendly.
-        <br/>
-        Link for this tool is :  <a class="outside-link" href="https://winscp.net/eng/download.php" rel="noopener" target="_blank"> https://winscp.net/eng/download.php</a>
-<br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc7.png.webp"/>
-<br/>
-</p>
-<p>
-        Provide IP address of HPC (Sankha) or Login node of HPC (Jamuna) in the Host name: field. Port number leave it at default port 22.
-    </p>
-<p>
-        In User name and password field provide the username and password emailed to you from hpcf@nitrkl.ac.in email account. Press Login button to login to your home directory.
-    </p>
-<p>
-        If you press Login button before providing username and password then you have to provide the same in the next window as shown below.<br/>
-<img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc8.png.webp"/>
-<br/><img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc9.png.webp"/>
-<br/>
-        Press OK<br/>
-        You will get this window where on the left side is your system directories and on the right is your home directory on the HPC server.
-        <br/><img alt="" decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc10.png.webp"/>
-<br/>
-        You can simply drag and drop files and directories from your system directories to HPC and vice versa.
-    </p>
+<div class="ix-alert">
+<i class="bi bi-lightning-charge" aria-hidden="true"></i>
+<p><strong>Please do not run programs directly on the master node in Sankha or the login node in Jamuna.</strong> They are used to submit jobs and transfer data.</p>
+</div>
+</section>
+
+<section class="ix-sec" aria-labelledby="remote-access-from-windows-desktop">
+<p class="ix-eyebrow">Windows</p>
+<h2 class="ix-title" id="remote-access-from-windows-desktop">Log in from Windows with PuTTY</h2>
+<ol class="ix-steps">
+<li><div class="ix-step-body">
+<h3>Install PuTTY</h3>
+<p>PuTTY is the most popular open source <code>ssh</code> client application for Windows. You can download it from <a class="outside-link" href="https://www.putty.org" rel="noopener" target="_blank">www.putty.org</a>.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Open PuTTY</h3>
+<p>Once installed, find the PuTTY shortcut in your Start Menu or on your desktop. Clicking the PuTTY icon opens the PuTTY Configuration dialog.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Enter the host and click Open</h3>
+<p>In the <b>Host Name (or IP address)</b> field, enter your user name along with the IP address or host name of the HPC you wish to connect to, then click <b>Open</b>.</p>
+<figure class="ix-code ix-code--line" id="ex-putty">
+<figcaption class="ix-code-h"><h3>What to type <small>for Sankha, or for the login node of Jamuna</small></h3><button type="button" class="ix-copy" aria-controls="ex-putty-code" data-what="Host example" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> Host example</span></button></figcaption>
+<pre><code id="ex-putty-code"><mark>username</mark>@192.168.X.XXX</code></pre>
+</figure>
+<figure class="ix-shot"><img alt="Two PuTTY Configuration windows, with an IP address typed in the Host Name (or IP address) field of each." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc1.png.webp"/><figcaption>The Host Name field in PuTTY, one window for each cluster.</figcaption></figure>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Enter your password</h3>
+<p>Enter your password when prompted and press Enter. For security reasons, the password will not display while you type it.</p>
+<figure class="ix-shot"><img alt="A PuTTY terminal showing “login as: test” and a password prompt." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc3.png.webp"/></figure>
+</div></li>
+<li><div class="ix-step-body">
+<h3>You are in</h3>
+<p>Now you are in your home directory on the HPC system. You can access HPC (Jamuna) the same way, with your username and the IP address of its login node.</p>
+<figure class="ix-shot"><img alt="A PuTTY terminal after log-in: the pwd command prints /home/test." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc4.png.webp"/></figure>
+</div></li>
+</ol>
+</section>
+
+<section class="ix-sec" aria-labelledby="remote-access-from-linux-desktop">
+<p class="ix-eyebrow">Linux and Mac</p>
+<h2 class="ix-title" id="remote-access-from-linux-desktop">Log in from Linux or Mac</h2>
+<p>Both Mac and Linux systems provide a built-in SSH client, so there is no need to install any additional package. Open the terminal and connect to an SSH server by typing the following command:</p>
+<figure class="ix-code ix-code--line" id="cmd-ssh">
+<figcaption class="ix-code-h"><h3>Command</h3><button type="button" class="ix-copy" aria-controls="cmd-ssh-code" data-what="SSH command" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> SSH command</span></button></figcaption>
+<pre><code id="cmd-ssh-code">ssh <mark>username</mark>@<mark>hostname</mark></code></pre>
+</figure>
+<p>For example, to connect to the Sankha node with the username <code>user1</code>:</p>
+<figure class="ix-code ix-code--line" id="cmd-ssh-example">
+<figcaption class="ix-code-h"><h3>Example</h3><button type="button" class="ix-copy" aria-controls="cmd-ssh-example-code" data-what="SSH example" hidden><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="ix-sr"> SSH example</span></button></figcaption>
+<pre><code id="cmd-ssh-example-code">ssh user1@192.168.X.XXX</code></pre>
+</figure>
+<p>You will be prompted for a password, and then you will be connected to the server. For HPC (Jamuna), type the same command with the IP address of its login node.</p>
+<figure class="ix-shot"><img alt="A Linux terminal with the command ssh test@192.168.8.100 typed in." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc6.png.webp"/></figure>
+</section>
+
+<section class="ix-sec" aria-labelledby="file-transfer">
+<p class="ix-eyebrow">File transfer</p>
+<h2 class="ix-title" id="file-transfer">Transfer files with WinSCP</h2>
+<p>Users need to have the data and applications related to their project or research work on the HPC clusters. WinSCP is a popular, freely available Windows application, used very often to transfer data from a Windows machine to a Linux machine. It is GUI based, which makes it very user-friendly.</p>
+<ol class="ix-steps">
+<li><div class="ix-step-body">
+<h3>Download WinSCP</h3>
+<p>Get it from <a class="outside-link" href="https://winscp.net/eng/download.php" rel="noopener" target="_blank">winscp.net/eng/download.php</a>.</p>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Enter the host</h3>
+<p>In the <b>Host name</b> field, give the IP address of HPC (Sankha) or of the login node of HPC (Jamuna). Leave <b>Port number</b> at the default, 22.</p>
+<figure class="ix-shot"><img alt="The WinSCP Login window: SFTP protocol, empty Host name, User name and Password fields, and port 22." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc7.png.webp"/></figure>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Log in</h3>
+<p>In the <b>User name</b> and <b>Password</b> fields, give the username and password emailed to you from <a href="mailto:hpcf@nitrkl.ac.in">hpcf@nitrkl.ac.in</a>, then press <b>Login</b> to reach your home directory.</p>
+<p>If you press Login before giving them, WinSCP asks for them in the next windows. Enter them and press <b>OK</b>.</p>
+<div class="ix-shots"><figure class="ix-shot"><img alt="WinSCP asking for the username while it connects." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc8.png.webp"/></figure><figure class="ix-shot"><img alt="WinSCP asking for the password while it connects." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc9.png.webp"/></figure></div>
+</div></li>
+<li><div class="ix-step-body">
+<h3>Drag and drop your files</h3>
+<p>On the left are your own system’s directories; on the right is your home directory on the HPC server. Drag and drop files and directories from one side to the other.</p>
+<figure class="ix-shot"><img alt="The WinSCP window: the local computer’s folders on the left and the home directory on the HPC server on the right." decoding="async" loading="lazy" src="/media/assets/images/hpc/hpc10.png.webp"/></figure>
+</div></li>
+</ol>
+</section>
+
+<section class="ix-sec" aria-label="More about HPC">
+<p class="ix-eyebrow">Explore HPC</p>
+<h2 class="ix-title">More about HPC</h2>
+<ol class="ix-flow">
+<li><a href="/HPCRkl/">
+<span class="ix-flow-n" aria-hidden="true">01</span>
+<span class="ix-flow-t"><i class="bi bi-hdd-stack" aria-hidden="true"></i>About HPC</span>
+<span class="ix-flow-d">The two clusters, Sankha and Jamuna: processors, nodes, memory and network.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+<li><a href="/HPCRkl/JobScripts/">
+<span class="ix-flow-n" aria-hidden="true">02</span>
+<span class="ix-flow-t"><i class="bi bi-terminal" aria-hidden="true"></i>Job Scripts</span>
+<span class="ix-flow-d">Sample PBS scripts for GAUSSIAN, MATLAB, ANSYS Fluent and more, ready to copy.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+<li><a href="/HPCRkl/FAQs/">
+<span class="ix-flow-n" aria-hidden="true">03</span>
+<span class="ix-flow-t"><i class="bi bi-question-circle" aria-hidden="true"></i>FAQs</span>
+<span class="ix-flow-d">Who can get an account, sharing, passwords and changed IP addresses.</span>
+<span class="ix-flow-go">Read more <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+</a></li>
+</ol>
+</section>
+
     </div>
   </div>
   <div class="ip-wrap ip-foot">
-    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/HPCRkl/Account/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-11-13">13 Nov 2026</time></p>
+    <p class="ip-updated">Content from <a class="cp-off" href="https://www.nitrkl.ac.in/HPCRkl/Account/" id="ipSource">the official page</a> · Last reviewed <time datetime="2026-12-09">9 Dec 2026</time></p>
     <p class="ip-actions"><button type="button" class="ip-print" data-print><i class="bi bi-printer" aria-hidden="true"></i> Print this page</button></p>
   </div>
 </main>
@@ -555,6 +604,7 @@
 <script src="/assets/js/layout.js"></script>
 <script src="/assets/js/nitrkl-accessibility.js"></script>
 <script src="/assets/site/inner.js" defer></script>
+<script src="/assets/site/inner-sections.js" defer></script>
 <!-- Third-party: async so a slow or blocked Google never holds up the page (DBIM 10.4.1) -->
 <script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
