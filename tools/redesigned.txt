@@ -22,3 +22,6 @@
 /Research/ContinuingEducation/
 /Research/Conferences/
 /Research/Workshops/
+/Research/Seminars/
+/Research/ClosedSeminars/
+/Research/ViewSeminar/

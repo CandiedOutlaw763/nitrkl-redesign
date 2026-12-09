@@ -234,3 +234,50 @@
 .ip-body #ceNone[hidden] { display: none; }
 .pj-item .px-links { margin-top: 12px !important; }
 .pj-item .px-links i.bi-file-earmark-pdf { width: 16px; height: 16px; }
+
+/* ---------- Seminars: the official layout (date block, seminar type, title, speaker, date-time, venue) in slim rows ---------- */
+.bi-geo-alt { --gg-icon: url("icons/geo-alt.svg"); }
+.sm-t0 { --sm: #b03049; } .sm-t1 { --sm: #8c25c4; } .sm-t2 { --sm: #237f28; } .sm-t3 { --sm: #0177b5; } .sm-t4 { --sm: #7a6519; } .sm-t5 { --sm: var(--cin); }
+.sm-switch ul { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 24px !important; padding: 0 !important; list-style: none; border-bottom: 2px solid var(--linen); max-width: none; }
+.sm-switch li { margin: 0; }
+.sm-switch a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; margin-bottom: -2px; border-bottom: 3px solid transparent; color: var(--ink-2); font-weight: 700; text-decoration: none; }
+.sm-switch a b { min-width: 34px; padding: 1px 8px; background: var(--cin-6); color: var(--cin); font-size: var(--t-sm); text-align: center; }
+.sm-switch a:hover { color: var(--cin); }
+.sm-switch a[aria-current] { border-bottom-color: var(--cin); color: var(--cin); }
+.sm-switch a[aria-current] b { background: var(--cin); color: #fff; }
+.sm-switch a:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 2px; }
+.sm-month[hidden] { display: none; }
+.sm-month + .sm-month { margin-top: 28px; }
+#main .sm-month h3 { display: flex; align-items: center; gap: 14px; margin: 24px 0 4px !important; font-size: var(--t-p1) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--cin-2); }
+#main .sm-month h3::after { content: ""; flex: 1; height: 1px; background: var(--linen); }
+.ip-body .sm-list { margin: 0 !important; padding: 0 !important; list-style: none; max-width: none; }
+.ip-body .sm-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: start; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--linen); max-width: none; }
+.ip-body .sm-item[hidden] { display: none; }
+.ip-body .sm-day { display: flex; flex-direction: column; align-items: center; margin: 2px 0 0 !important; padding: 7px 0 8px; background: var(--sm); color: #fff; line-height: 1; text-align: center; }
+.sm-day span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sm-day b { margin-top: 4px; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ip-body .sm-type { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px !important; font-size: var(--t-sm); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.sm-type::before { content: ""; width: 10px; height: 10px; background: var(--sm); }
+#main .sm-item h4 { margin: 0 !important; font-size: var(--t-p1) !important; line-height: 1.4; max-width: 70ch; }
+.sm-item h4 a { color: var(--ink); text-decoration: none; }
+.sm-item h4 a:hover { color: var(--cin); text-decoration: underline; }
+.sm-item h4 a:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 2px; }
+.ip-body .sm-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0 !important; padding: 0 !important; list-style: none; max-width: none; font-size: var(--t-p2); color: var(--ink-2); }
+.ip-body .sm-meta li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.sm-meta i.bi { flex: none; width: 16px; height: 16px; color: var(--cin-2); }
+.sm-item mark { padding: 0 2px; background: var(--cin-5); color: inherit; }
+.ip-body #smNone { margin-top: 20px; }
+.ip-body #smNone[hidden] { display: none; }
+.px-detail .sm-type { margin-bottom: 16px !important; }
+.sm-done { margin-left: 6px; padding: 1px 8px; border: 1px solid var(--linen); color: var(--grey-3); letter-spacing: .04em; }
+.px-row.sm-abs dd { white-space: normal; }
+.px-row.sm-abs dd p { margin: 0 0 12px; max-width: none; }
+.px-row.sm-abs dd p:last-child { margin-bottom: 0; }
+@media (max-width: 767px) {
+  .ip-body .sm-item { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+  .sm-day b { font-size: 22px; }
+  .sm-switch ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .sm-switch a { justify-content: center; flex-wrap: wrap; gap: 4px 8px; padding: 10px 6px; font-size: var(--t-p2); text-align: center; }
+  .ip-body .sm-meta { flex-direction: column; }
+}
+@media print { .sm-switch, #smFind { display: none !important; } .ip-body .sm-item { break-inside: avoid; } }
