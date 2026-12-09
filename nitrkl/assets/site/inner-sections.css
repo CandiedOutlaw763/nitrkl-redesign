@@ -1318,3 +1318,159 @@
   .ix-statement::before, .ix-statement::after { display: none; }
   #main .ix-statement h3, .ip-body .ix-statement p, .ix-statement-k { color: #000; }
 }
+
+/* =========================================================================
+   Administration: the Councils, Board, Senate and Committees, their heads and offices.
+   People cards grouped by role, link tiles, and the section's pages at the foot.
+   ========================================================================= */
+
+/* The section's other pages at the foot, three to a row however many rows */
+@media (min-width: 992px) {
+  .ip-body .ix-flow--rows > li:nth-child(n + 4) { border-top: 1px solid rgba(255, 255, 255, .16); }
+  .ip-body .ix-flow--rows > li:nth-child(3n + 1) { border-left: 0; }
+  .ip-body .ix-flow--rows a { min-height: 180px; }
+}
+
+/* ---------- People: a card per member; the head of a body set large ---------- */
+.ix-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin: 0 0 20px !important; padding: 0 !important; list-style: none; }
+.ip-body .ix-person {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-width: none;
+  border: 1px solid var(--linen);
+  border-top: 3px solid var(--cin-5);
+  background: #fff;
+  transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.ip-body .ix-person:hover { border-top-color: var(--cin); transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(74, 15, 15, .45); }
+.ix-person-ph { aspect-ratio: 1; overflow: hidden; background: var(--cin-6); }
+.ix-person-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.ix-person-in { display: grid; place-items: center; width: 100%; height: 100%; background: linear-gradient(135deg, var(--cin-d) 0%, var(--cin) 100%); color: #fff; font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; letter-spacing: .06em; }
+.ix-person-b { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+#main .ix-person h3 { margin: 0 !important; font-size: var(--t-p1) !important; line-height: 1.35; color: var(--ink); }
+#main .ix-person h3 a { color: inherit; }
+.ip-body .ix-person p { margin: 0; max-width: none; font-size: var(--t-p2); line-height: 1.45; color: var(--ink-2); }
+.ip-body .ix-person .ix-person-r { font-weight: 700; color: var(--cin-2); }
+.ip-body .ix-person .ix-person-o { color: var(--grey-3); }
+.ix-person .ix-tag { align-self: flex-start; }
+.ix-person .ix-meta { flex-direction: column; gap: 4px; margin: auto 0 0 !important; padding-top: 10px !important; }
+.ip-body .ix-person .ix-meta > li { align-items: flex-start; font-weight: 600; }
+.ix-person .ix-meta a { overflow-wrap: anywhere; }
+.ix-person .ix-meta a[href^="tel:"] { overflow-wrap: normal; }
+.ip-body .ix-person--lead { grid-column: 1 / -1; flex-direction: row; border-top-color: var(--cin); background: var(--cin-6); }
+.ix-person--lead .ix-person-ph { flex: 0 0 220px; aspect-ratio: auto; min-height: 240px; }
+.ix-person--lead .ix-person-b { justify-content: center; padding: 22px 26px; }
+#main .ix-person--lead h3 { font-size: var(--t-h2) !important; font-stretch: 87.5%; }
+.ix-person--lead .ix-meta { flex-direction: row; margin-top: 12px !important; }
+.ix-people:has(> .ix-person--lead + .ix-person--lead) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ix-people:has(> .ix-person--lead + .ix-person--lead) .ix-person--lead { grid-column: auto; }
+.ix-people:has(> .ix-person--lead + .ix-person--lead) .ix-person-ph { flex-basis: 140px; min-height: 180px; }
+
+/* ---------- Tiles: links to the pages of a section, each with its icon ---------- */
+.ix-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ip-body .ix-tiles > li { margin: 0; max-width: none; }
+.ip-body .ix-tiles a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  gap: 4px 14px;
+  align-items: center;
+  height: 100%;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 1px solid var(--linen);
+  border-left: 4px solid var(--cin);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.ix-tiles-ic { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; background: var(--cin-5); color: var(--cin); transition: background-color .25s var(--ease), color .25s var(--ease); }
+.ix-tiles-ic i.bi { width: 22px; height: 22px; }
+.ix-tiles-t { font-size: var(--t-p1); font-weight: 700; line-height: 1.3; }
+.ix-tiles-d { grid-column: 2; font-size: var(--t-p2); line-height: 1.4; color: var(--grey-3); }
+.ix-tiles-go { grid-column: 3; grid-row: 1 / span 2; color: var(--cin); transition: transform .3s var(--ease); }
+.ix-tiles-go i.bi { width: 20px; height: 20px; }
+.ip-body .ix-tiles a:hover, .ip-body .ix-tiles a:focus-visible { background: var(--cin); color: #fff; }
+.ip-body .ix-tiles a:hover .ix-tiles-d, .ip-body .ix-tiles a:focus-visible .ix-tiles-d, .ip-body .ix-tiles a:hover .ix-tiles-go { color: #fff; }
+.ip-body .ix-tiles a:hover .ix-tiles-ic, .ip-body .ix-tiles a:focus-visible .ix-tiles-ic { background: #fff; }
+.ip-body .ix-tiles a:hover .ix-tiles-go { transform: translateX(4px); }
+#main .ix-tiles a:focus-visible { outline: 3px solid var(--cin-3) !important; outline-offset: 2px; border-radius: 0; }
+
+/* a role on a numbered card */
+.ix-cards .ix-tag { margin-bottom: 6px; }
+
+@media (max-width: 767px) {
+  .ix-people { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ip-body .ix-person { flex-direction: row; }
+  .ix-person-ph { flex: 0 0 96px; aspect-ratio: auto; min-height: 120px; }
+  .ix-person-b { padding: 12px 14px; }
+  .ix-people--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ix-people--compact .ix-person { flex-direction: column; }
+  .ix-people--compact .ix-person-ph { flex: none; aspect-ratio: 1; min-height: 0; }
+  .ix-people:has(> .ix-person--lead + .ix-person--lead) { grid-template-columns: minmax(0, 1fr); }
+  .ix-person--lead .ix-person-ph, .ix-people:has(> .ix-person--lead + .ix-person--lead) .ix-person-ph { flex-basis: 110px; min-height: 140px; }
+  .ix-person--lead .ix-person-b { padding: 14px 16px; }
+  #main .ix-person--lead h3 { font-size: var(--t-h3) !important; }
+  .ix-person--lead .ix-meta { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-body .ix-person, .ip-body .ix-tiles a, .ix-tiles-go { transition: none; }
+  .ip-body .ix-person:hover { transform: none; }
+}
+@media print {
+  .ix-person, .ix-tiles a { break-inside: avoid; }
+}
+
+/* =========================================================================
+   Key Documents: the Act, minutes of each body by year, rules, annual reports, IT policy.
+   ========================================================================= */
+.bi-file-earmark-pdf { --gg-icon: url("icons/file-earmark-pdf.svg"); }
+.bi-key { --gg-icon: url("icons/key.svg"); }
+
+/* ---------- Documents: one row per file, its number or year set large ---------- */
+.ix-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ip-body .ix-docs > li { margin: 0; max-width: none; }
+.ip-body .ix-docs a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 22px;
+  gap: 4px 14px;
+  align-items: center;
+  height: 100%;
+  min-height: 76px;
+  padding: 14px 16px;
+  border: 1px solid var(--linen);
+  border-left: 4px solid var(--cin);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.ix-docs-n { grid-row: 1 / span 2; min-width: 2.4em; font-size: var(--t-h2); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin); font-variant-numeric: tabular-nums; transition: color .25s var(--ease); }
+.ix-docs-n small { font-size: .5em; vertical-align: super; }
+.ix-docs-ic { grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; background: var(--cin-5); color: var(--cin); }
+.ix-docs-ic i.bi { width: 22px; height: 22px; }
+.ix-docs-t { font-size: var(--t-p1); font-weight: 700; line-height: 1.3; }
+.ix-docs-m { grid-column: 2; font-size: var(--t-p2); line-height: 1.4; color: var(--grey-3); transition: color .25s var(--ease); }
+.ix-docs-go { grid-column: 3; grid-row: 1 / span 2; color: var(--cin); }
+.ix-docs-go i.bi { width: 20px; height: 20px; }
+.ip-body .ix-docs a:hover, .ip-body .ix-docs a:focus-visible { background: var(--cin); color: #fff; }
+.ip-body .ix-docs a:hover .ix-docs-n, .ip-body .ix-docs a:hover .ix-docs-m, .ip-body .ix-docs a:hover .ix-docs-go,
+.ip-body .ix-docs a:focus-visible .ix-docs-n, .ip-body .ix-docs a:focus-visible .ix-docs-m, .ip-body .ix-docs a:focus-visible .ix-docs-go { color: #fff; }
+#main .ix-docs a:focus-visible { outline: 3px solid var(--cin-3) !important; outline-offset: 2px; border-radius: 0; }
+.ix-docs .ix-tag { margin: 0 6px 0 0; padding: 1px 6px; font-size: 11px; vertical-align: 1px; }
+.ip-body .ix-docs a:hover .ix-tag { background: #fff; color: var(--cin); }
+/* the documents in each year, under a year's chapter */
+.ix-acc-body .ix-docs { margin-top: 4px !important; }
+.ix-acc--years .ix-acc-n { font-size: var(--t-p2); }
+.ix-acc--years .ix-acc-body { padding-left: 0; }
+
+/* the policy's rules, one list per chapter */
+.ix-acc-body .ix-ticks { margin-top: 4px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-body .ix-docs a, .ix-docs-n, .ix-docs-m { transition: none; }
+}
+@media print {
+  .ix-docs a { break-inside: avoid; border-left-width: 2px; }
+}

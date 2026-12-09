@@ -60,8 +60,8 @@
 
   /* ---------- Long directories of people get a filter box ---------- */
   function addFilters(scope) {
-    [].forEach.call(scope.querySelectorAll('.cp-people'), function (grid, i) {
-      var cards = grid.querySelectorAll('.cp-person');
+    [].forEach.call(scope.querySelectorAll('.cp-people, .ix-people--compact'), function (grid, i) {
+      var cards = grid.querySelectorAll('.cp-person, .ix-person');
       if (cards.length < 12 || grid.previousElementSibling && grid.previousElementSibling.classList.contains('ip-filter')) return;
       var id = 'ipFilter' + i;
       var box = doc.createElement('div');
