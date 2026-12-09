@@ -15,3 +15,5 @@
 /HPCRkl/JobScripts/
 /HPCRkl/FAQs/
 /Resources/IndustrialConsultancy/
+/Research/PublicationsPatents/
+/Research/ViewPublication/
