@@ -25,3 +25,10 @@
 /Research/Seminars/
 /Research/ClosedSeminars/
 /Research/ViewSeminar/
+/CIPR/
+/CIPR/Members/
+/CIPR/PublishedPaten/
+/CIPR/Patents/
+/CIPR/How-to-File-Patent/
+/CIPR/Forms/
+/CIPR/Patents-Website/
