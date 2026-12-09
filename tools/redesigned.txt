@@ -17,3 +17,5 @@
 /Resources/IndustrialConsultancy/
 /Research/PublicationsPatents/
 /Research/ViewPublication/
+/Research/SponsoredProjects/
+/Research/ConsultancyProjects/
