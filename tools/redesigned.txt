@@ -14,3 +14,4 @@
 /HPCRkl/Account/
 /HPCRkl/JobScripts/
 /HPCRkl/FAQs/
+/Resources/IndustrialConsultancy/

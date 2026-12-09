@@ -1099,3 +1099,17 @@
   .ix-code mark { background: none; text-decoration: underline; }
 }
 .ip-body .ix-queues { max-width: 560px; }
+
+/* Two kinds of work, side by side (Industrial Consultancy) */
+.ix-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 8px 0 0 !important; padding: 0 !important; list-style: none; background: var(--linen); border: 1px solid var(--linen); counter-reset: path; }
+.ip-body .ix-paths > li { display: flex; flex-direction: column; gap: 12px; margin: 0; max-width: none; padding: clamp(22px, 3vw, 32px); background: #fff; counter-increment: path; }
+.ip-body .ix-paths > li:first-child { background: var(--cin-6); box-shadow: inset 0 4px 0 var(--cin); }
+.ix-path-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ix-path-ic { display: grid; place-items: center; width: 52px; height: 52px; background: var(--cin); }
+.ix-path-ic i.bi { width: 26px; height: 26px; color: #fff; }
+.ix-path-n { font-size: var(--t-h1); font-weight: 800; font-stretch: 75%; line-height: 1; color: var(--cin-3); font-variant-numeric: tabular-nums; }
+#main .ix-paths h3 { margin: 4px 0 0 !important; font-size: var(--t-h3) !important; }
+.ip-body .ix-paths p { margin: 0; max-width: none; }
+.ix-paths .ix-ticks { margin: 4px 0 8px !important; font-size: var(--t-p2); }
+.ix-paths .ix-btns { margin-top: auto; padding-top: 8px; }
+@media (max-width: 767px) { .ix-paths { grid-template-columns: minmax(0, 1fr); } }
