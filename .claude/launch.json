@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["-y", "serve", "nitrkl", "-l", "3005"],
       "port": 3005
+    },
+    {
+      "name": "nitrkl-redesign",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "serve", "nitrkl", "-l", "1000"],
+      "port": 1000
     }
   ]
 }
