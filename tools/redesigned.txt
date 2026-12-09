@@ -5,3 +5,8 @@
 /AIIR/Transcript/
 /AIIR/ApplyTranscript/
 /AIIR/TranscriptStatus/
+/TIIR/
+/TIIR/Message/
+/TIIR/Facilities/
+/TIIR/Units/
+/TIIR/IncubationPolicy/

@@ -100,3 +100,65 @@
   window.addEventListener('resize', onScroll, { passive: true });
   update();
 })();
+
+/* Policy chapters (.ix-acc): a button to open or close every chapter at once, a link to a
+   chapter opens it, and every chapter is printed open. Without scripts each chapter still
+   opens on its own (<details>). */
+(function () {
+  'use strict';
+  var accs = [].slice.call(document.querySelectorAll('.ix-acc'));
+  if (!accs.length) return;
+
+  accs.forEach(function (acc) {
+    var items = [].slice.call(acc.querySelectorAll(':scope > details'));
+    if (items.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'ix-acc-bar';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ix-acc-all';
+    bar.appendChild(btn);
+    acc.parentNode.insertBefore(bar, acc);
+    function sync() {
+      var allOpen = items.every(function (d) { return d.open; });
+      btn.innerHTML = '<i class="bi bi-list-ul" aria-hidden="true"></i>' + (allOpen ? 'Close all chapters' : 'Open all chapters');
+      btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var open = !items.every(function (d) { return d.open; });
+      items.forEach(function (d) { d.open = open; });
+      sync();
+    });
+    items.forEach(function (d) { d.addEventListener('toggle', sync); });
+    sync();
+  });
+
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return null;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    var d = el && (el.tagName === 'DETAILS' ? el : el.closest('details'));
+    if (d && d.closest('.ix-acc')) { d.open = true; return d; }
+    return null;
+  }
+  openFor(location.hash);
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var d = openFor(a.getAttribute('href'));
+    if (d) {
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+      d.querySelector('summary').focus({ preventScroll: true });
+    }
+  });
+
+  var closed = [];
+  window.addEventListener('beforeprint', function () {
+    closed = [].slice.call(document.querySelectorAll('.ix-acc details:not([open])'));
+    closed.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () { closed.forEach(function (d) { d.open = false; }); closed = []; });
+})();
