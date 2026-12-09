@@ -139,8 +139,8 @@
         (r[4] ? '<p class="px-in">' + hl(r[4], re) + '</p>' : '') +
         '<p class="px-links"><a class="px-det" href="' + href + '">Details<span class="ix-sr">: ' + esc(r[2]) + '</span>' +
         ' <i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
-        (r[5] ? '<a class="px-doi px-out" href="' + esc(doiUrl(r[5])) + '">DOI ' + esc(r[5]) +
-          ' <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org)</span></a>' : '') +
+        (r[5] ? '<a class="px-doi px-out" href="' + esc(doiUrl(r[5])) + '" target="_blank" rel="noopener">DOI ' + esc(r[5]) +
+          ' <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org in a new tab)</span></a>' : '') +
         '</p></li>';
     }
 
@@ -277,7 +277,12 @@
         return '<div class="px-row' + (k === 'Abstract' ? ' px-row--abs' : '') + '"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>';
       }).join('');
       box.innerHTML = tag(rec.t, rec.y) + '<dl class="px-facts">' + rows + '</dl>' +
-        (rec.doi ? '<p class="ix-btns"><a class="ix-btn px-out" href="' + esc(doiUrl(rec.doi)) + '">Read the publication <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org)</span></a></p>' : '');
+        (rec.doi ? '<p class="ix-btns"><a class="ix-btn px-out" href="' + esc(doiUrl(rec.doi)) + '" target="_blank" rel="noopener">Read the publication <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org in a new tab)</span></a></p>' : '');
+      // Links that leave the site (the DOI value comes from the data) open in a new tab, like the official site
+      Array.prototype.forEach.call(box.querySelectorAll('a[href^="http"]'), function (a) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
       box.removeAttribute('aria-busy');
     }).catch(function () { missing(false); });
   }
