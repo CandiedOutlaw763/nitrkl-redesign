@@ -20,3 +20,5 @@
 /Research/SponsoredProjects/
 /Research/ConsultancyProjects/
 /Research/ContinuingEducation/
+/Research/Conferences/
+/Research/Workshops/

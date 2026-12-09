@@ -1,14 +1,14 @@
 /* Sponsored Projects and Consultancy Projects, following the official pages: one list in the official order,
    10 to a page, a "Search Project" box and Previous/Next. The page names its data file in data-px-src;
    each row is [title, sponsoring agency, department, [people], dates]. Styles: publications.css. */
-/* Continuing Education: the programmes are in the page; "Search CEP" filters them as you type. */
+/* Continuing Education, Conferences, Workshops: the entries are in the page; the search box filters them as you type. */
 (function () {
   'use strict';
   var list = document.getElementById('ceList');
   if (!list) return;
   var form = document.getElementById('ceFind'), q = document.getElementById('ceQ');
   var count = document.getElementById('ceCount'), none = document.getElementById('ceNone'), live = document.getElementById('ceLive');
-  var items = [].slice.call(list.children);
+  var items = [].slice.call(list.children), noun = form.getAttribute('data-noun') || 'programme';
   var fold = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   var text = items.map(function (li) { return fold(li.textContent); });
   function apply(announce) {
@@ -18,9 +18,9 @@
       li.hidden = !ok;
       if (ok) shown++;
     });
-    count.innerHTML = '<b>' + shown + '</b> ' + (terms.length ? 'of ' + items.length + ' ' : '') + 'programme' + (shown === 1 && !terms.length ? '' : 's');
+    count.innerHTML = '<b>' + shown + '</b> ' + (terms.length ? 'of ' + items.length + ' ' : '') + noun + (shown === 1 && !terms.length ? '' : 's');
     none.hidden = shown > 0;
-    if (announce) live.textContent = shown ? shown + ' programmes found.' : 'No programmes found.';
+    if (announce) live.textContent = shown ? shown + ' ' + noun + (shown === 1 ? '' : 's') + ' found.' : 'No ' + noun + 's found.';
     var url = location.pathname + (q.value.trim() ? '?q=' + encodeURIComponent(q.value.trim()) : '');
     history.replaceState(null, '', url);
   }
