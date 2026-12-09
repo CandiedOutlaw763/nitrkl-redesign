@@ -174,17 +174,22 @@
     count.innerHTML = '<span class="px-busy">Search is unavailable right now. Please reload the page.</span>';
   });
 
-  /* Figures count up once when they come into view (same as the publications page). */
-  [].forEach.call(doc.querySelectorAll('[data-px-count]'), function (el) {
+})();
+
+/* Figures count up once when they come into view (same as the publications page). */
+(function () {
+  'use strict';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  [].forEach.call(document.querySelectorAll('[data-px-count]'), function (el) {
     var end = +el.getAttribute('data-px-count');
-    if (still || !('IntersectionObserver' in window) || !end) return;
+    if (!end) return;
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
       var t0 = performance.now();
       (function step(t) {
         var k = Math.min(1, Math.max(0, (t - t0) / 1200));
-        el.textContent = num(Math.round(end * (1 - Math.pow(1 - k, 3))));
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString('en-IN');
         if (k < 1) requestAnimationFrame(step);
       })(t0);
     }, { threshold: 0.6 });
