@@ -19,3 +19,4 @@
 /Research/ViewPublication/
 /Research/SponsoredProjects/
 /Research/ConsultancyProjects/
+/Research/ContinuingEducation/

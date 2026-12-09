@@ -1,6 +1,37 @@
 /* Sponsored Projects and Consultancy Projects, following the official pages: one list in the official order,
    10 to a page, a "Search Project" box and Previous/Next. The page names its data file in data-px-src;
    each row is [title, sponsoring agency, department, [people], dates]. Styles: publications.css. */
+/* Continuing Education: the programmes are in the page; "Search CEP" filters them as you type. */
+(function () {
+  'use strict';
+  var list = document.getElementById('ceList');
+  if (!list) return;
+  var form = document.getElementById('ceFind'), q = document.getElementById('ceQ');
+  var count = document.getElementById('ceCount'), none = document.getElementById('ceNone'), live = document.getElementById('ceLive');
+  var items = [].slice.call(list.children);
+  var fold = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  var text = items.map(function (li) { return fold(li.textContent); });
+  function apply(announce) {
+    var terms = fold(q.value.trim()).split(/\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (li, i) {
+      var ok = terms.every(function (t) { return text[i].indexOf(t) >= 0; });
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    count.innerHTML = '<b>' + shown + '</b> ' + (terms.length ? 'of ' + items.length + ' ' : '') + 'programme' + (shown === 1 && !terms.length ? '' : 's');
+    none.hidden = shown > 0;
+    if (announce) live.textContent = shown ? shown + ' programmes found.' : 'No programmes found.';
+    var url = location.pathname + (q.value.trim() ? '?q=' + encodeURIComponent(q.value.trim()) : '');
+    history.replaceState(null, '', url);
+  }
+  var p = new URLSearchParams(location.search);
+  q.value = (p.get('q') || p.get('Search_Data') || '').trim();
+  if (q.value) apply(false);
+  var timer = 0;
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { apply(true); }, 250); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); apply(true); });
+})();
+
 (function () {
   'use strict';
   var doc = document;
