@@ -59,12 +59,11 @@ Today all three mean clicking through plain tables.
 
 ### Data (built by a scratchpad generator, `scratchpad/cs/`)
 
-- **Fresh crawl:** re-fetch the 89 official programme pages and the 3,644 official syllabi (polite: about 6 at a time), so the characters come out right.
+- **No re-crawl needed:** the saved data is already correct. The "Fick�s" seen earlier was only how the Windows console displayed ’; all 3,644 saved syllabi hold the proper characters. Greek letters that the official site itself shows as "?" stay as given.
 - **Parse into clean data:**
   - `_q/curriculum/programmes.json`: id, slug, name, level, years, department, semesters (courses: code, name, L-T-P, credits, sid), electives, minors, other-department electives, POs, PEOs, PSOs. Each course is stored as given, with nothing merged.
   - `_q/curriculum/courses.json`: a small search index. For each sid: code, name, L-T-P, credits, and where it appears (programme and semester). It's loaded only when the course search is used.
   - `_q/curriculum/syl/<bucket>.json`: syllabi grouped as today (256 buckets). Each holds nature, modules (title, text, hours), outcomes, textbooks and reference books, kept as given.
-- **Courses that won't fetch:** if an official syllabus doesn't answer, keep our saved copy and flag it in the build report.
 
 ### Addresses
 
