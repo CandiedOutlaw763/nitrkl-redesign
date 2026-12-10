@@ -1,4 +1,4 @@
-/* Faculty and Staff directories: every person is in the page; this shows 20 at a time with a search
+/* Faculty and Staff directories: every person is in the page; this shows 24 at a time with a search
    (name, department, designation or email) that filters as you type, and the official A–Z letters.
    State lives in the address (?q=&letter=&page=); the official ?Search_Data=, ?SearchAlpha= and ?pageNumber= work too. */
 (function () {
@@ -6,7 +6,7 @@
   var doc = document;
   var list = doc.getElementById('fsList');
   if (!list) return;
-  var PAGE = 20;
+  var PAGE = 24;
   var form = doc.getElementById('fsFind'), q = doc.getElementById('fsQ'), head = doc.getElementById('fsH');
   var count = doc.getElementById('fsCount'), none = doc.getElementById('fsNone'), pages = doc.getElementById('fsPages');
   var az = doc.getElementById('fsAz');
@@ -252,4 +252,33 @@
     }, { threshold: 0.6 });
     io.observe(el);
   });
+})();
+
+/* Profile pages: open/close all sections, open the one a link points to, and print everything */
+(function () {
+  var accs = document.querySelectorAll('.pf2-acc');
+  if (!accs.length) return;
+  var btn = document.querySelector('[data-pf-all]');
+  function sync() {
+    if (!btn) return;
+    var all = [].every.call(accs, function (d) { return d.open; });
+    btn.textContent = all ? 'Close all sections' : 'Open all sections';
+    btn.setAttribute('aria-pressed', all ? 'true' : 'false');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var open = ![].every.call(accs, function (d) { return d.open; });
+    [].forEach.call(accs, function (d) { d.open = open; });
+    sync();
+  });
+  [].forEach.call(accs, function (d) { d.addEventListener('toggle', sync); });
+  function fromHash() {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && t.classList.contains('pf2-acc')) { t.open = true; t.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  var was = [];
+  window.addEventListener('beforeprint', function () { was = [].map.call(accs, function (d) { return d.open; }); [].forEach.call(accs, function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { [].forEach.call(accs, function (d, i) { d.open = was[i]; }); sync(); });
+  sync();
 })();
