@@ -24,7 +24,33 @@
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
   function fold(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-  function doiUrl(d) { return 'https://doi.org/' + encodeURI(d); }
+  /* The official records often hold the DOI in a broken form: wrapped twice ("https://doi.org/https://doi.org/10..."),
+     with spaces, a leading slash, %2F, or a plain web address in its place. Make a working link where that is certain;
+     otherwise show the text without a link. */
+  function doiLink(d) {
+    var raw = String(d || '').trim(), prev;
+    /* words typed after the DOI ("... This", "... Get rights and content", "... Sadhana(...)") are not part of it */
+    var s = raw.replace(/\s+[A-Z][a-z]{2,}.*$/, '').replace(/\s+/g, '');
+    if (!raw) return null;
+    try { s = decodeURIComponent(s); } catch (e) {}
+    do {
+      prev = s;
+      s = s.replace(/^(?:https?:)?\/*(?:dx\.)?d*oi\.org\/+/i, '').replace(/^(?:https?:\/\/)?doi:/i, '').replace(/^[:\/]+/, '');
+    } while (s !== prev);
+    s = s.replace(/#.*$/, '').replace(/(.)https?:\/\/.*$/i, '$1').replace(/DigitalObjectIdentifier.*$/i, '')
+      .replace(/\.(?:Epub|I\.F\.).*$/i, '').replace(/,(?:19|20)\d\d$/, '').replace(/[.,;]+$/, '');
+    if (/^0\.\d{4,9}\//.test(s)) s = '1' + s;
+    if (/^10\.\d{4,9}\/\S+$/.test(s)) return { href: 'https://doi.org/' + encodeURI(s), doi: s };
+    if (/^https?:\/\/[^\s\/]+\.\S+$/i.test(raw)) return { href: raw, doi: '' };
+    return null;
+  }
+  function doiHtml(d, cls, label) {
+    var l = doiLink(d);
+    if (!l) return '<span class="' + cls.replace(' px-out', '') + ' px-doi-plain">DOI ' + esc(d) + '</span>';
+    return '<a class="' + cls + '" href="' + esc(l.href) + '" target="_blank" rel="noopener">' +
+      (label || (l.doi ? 'DOI ' + esc(l.doi) : 'Online version')) +
+      ' <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens ' + (l.doi ? 'doi.org' : 'the publisher’s page') + ' in a new tab)</span></a>';
+  }
   function tag(t, y) {
     return '<p class="px-tags"><span class="px-type px-t-' + esc(t) + '">' + esc(TYPES[t] || 'Publication') + '</span>' +
       (y ? '<span>' + esc(y) + '</span>' : '') + '</p>';
@@ -139,8 +165,7 @@
         (r[4] ? '<p class="px-in">' + hl(r[4], re) + '</p>' : '') +
         '<p class="px-links"><a class="px-det" href="' + href + '">Details<span class="ix-sr">: ' + esc(r[2]) + '</span>' +
         ' <i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
-        (r[5] ? '<a class="px-doi px-out" href="' + esc(doiUrl(r[5])) + '" target="_blank" rel="noopener">DOI ' + esc(r[5]) +
-          ' <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org in a new tab)</span></a>' : '') +
+        (r[5] ? doiHtml(r[5], 'px-doi px-out') : '') +
         '</p></li>';
     }
 
@@ -277,7 +302,7 @@
         return '<div class="px-row' + (k === 'Abstract' ? ' px-row--abs' : '') + '"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>';
       }).join('');
       box.innerHTML = tag(rec.t, rec.y) + '<dl class="px-facts">' + rows + '</dl>' +
-        (rec.doi ? '<p class="ix-btns"><a class="ix-btn px-out" href="' + esc(doiUrl(rec.doi)) + '" target="_blank" rel="noopener">Read the publication <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="ix-sr"> (opens doi.org in a new tab)</span></a></p>' : '');
+        (rec.doi && doiLink(rec.doi) ? '<p class="ix-btns">' + doiHtml(rec.doi, 'ix-btn px-out', 'Read the publication') + '</p>' : '');
       // Links that leave the site (the DOI value comes from the data) open in a new tab, like the official site
       Array.prototype.forEach.call(box.querySelectorAll('a[href^="http"]'), function (a) {
         a.target = '_blank';
