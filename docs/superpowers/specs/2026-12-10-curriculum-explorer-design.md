@@ -129,11 +129,76 @@ Today all three mean clicking through plain tables.
 
 ### Look and shared parts
 
-- **Same building blocks as the earlier sections:** the `ix-` sections, `pj-meta`, the eyebrow and title style.
+- **Same building blocks as the earlier sections:** the `ix-` sections, `pj-meta`, the eyebrow and title style. Where those use colours outside DBIM, the new stylesheet overrides them for these pages.
 - **One new stylesheet and script:** `assets/site/curriculum.css` and `curriculum.js`.
-- **Department colour:** each department gets a colour accent, used on the cards and the timeline.
-- **Motion:** gentle, and turned off when reduced motion is on.
-- **Phone:** the timeline becomes a scrollable strip of semesters.
+- **One colour group:** every department uses the same Cinnamon Red group. Departments are told apart by name and code, never by colour.
+- **Motion:** nothing moves on its own. Hover and focus changes only, and those are turned off when reduced motion is on.
+- **Phone:** the metro line turns vertical. Each semester is a full-width row you tap to open its courses, so nothing scrolls sideways.
+
+## DBIM v3 (Jan 2025) and GIGW 3.0: binding rules for these pages
+
+These come from the two PDFs in the repo root (`dbim.pdf`, `gigw.pdf`). Where anything else in this document disagrees, these rules win.
+
+**Colour (DBIM 2.1, 2.2, 4.4)**
+- **Cinnamon Red group, exactly five shades:** #771D1D (key), #A72626, #D75151, #FAAAAA, #FCDADA.
+- **Functional palette:** white #FFFFFF, Linen #EBEAEA, Deep Earthy Brown #150202 (text), and greys #C6C6C6, #8E8E8E, #606060. The status colours (#198754, #FFC107, #DC3545) are for status messages only.
+- **Not allowed:** the site's other tones (#4A0F0F, #FDF3F3, #3D2A2A, #5C5050) and any other hue.
+- **Gradients:** only between two shades of the Cinnamon group.
+- **Which text goes where (DBIM Fig. 17):**
+  - White text only on #771D1D and #A72626.
+  - Brown #150202 or key-colour text on white, Linen, #FAAAAA and #FCDADA.
+  - No text on #D75151.
+- **Contrast (GIGW 5.2.14, 5.2.18):** text at least 4.5:1. Chart parts and control edges at least 3:1 against what is next to them.
+- **Not by colour alone (GIGW 5.2.12):** theory and lab are told apart by shape and a "Lab" tag as well as shade, and counts are written out.
+
+**Type (DBIM 4.1, 4.3, 4.5)**
+- **Typeface:** Noto Sans only.
+- **Desktop sizes:** H1 36, H2 24, H3 20, paragraph 16 / 14, small 12 px.
+- **Mobile sizes:** 24, 20, 16, 14 / 12, 10 px.
+- **Line height:** 1.2 to 1.5.
+- **Alignment and case:** body text left-aligned. No capitals for long sentences; short labels only.
+
+**Tables (DBIM 4.1.1, GIGW 5.1.19)**
+- **Real tables:** every course list is a real `<table>` with a caption and `th scope`. The metro rail is drawn on the table's first column.
+- **Alignment:** text left, numbers right, column headings centred.
+
+**Buttons and links (DBIM 4.5)**
+- **Labels:** at most 3 words ("View syllabus", "Search", "Print plan").
+- **Sizing:** one size and padding everywhere.
+- **States:** distinct enabled, hover, focus and disabled styles.
+- **Hover:** a noticeable change on everything clickable.
+
+**Icons (DBIM 3.3, 3.7)**
+- **Style:** one style, line icons, as the site already uses.
+- **Colour:** key colour or white only.
+- **Sizes:** 24, 32, 48 or 64 px. Never stretched.
+- **Labels:** paired with a text label for significant actions.
+
+**Layout and motion (GIGW 5.2.17, 5.2.19, 5.2.20, 5.2.25, 5.2.26)**
+- **Reflow:** no sideways scrolling at 320 px.
+- **Text spacing:** nothing breaks when a user's text spacing is increased.
+- **Tooltips:** dismissible and hoverable.
+- **No motion:** no blinking or auto-moving content.
+
+**Every page (GIGW 5.1.5, 5.1.16 to 5.1.18, 5.1.20, 5.4.4, 5.4.7, 5.4.9)**
+- **Last reviewed date:** shown on the page, day before month ("10 December 2026").
+- **Head tags:** a proper `<title>`, `lang`, meta description and keywords.
+- **Minimum content:** a link home and to the parent section (breadcrumb), ownership, and a Contact us link. The site's header and footer already supply these.
+- **Without styles:** readable with styles switched off. The programme pages are real HTML, so they are.
+- **Print:** prints cleanly on A4.
+- **Off-site links:** marked as leaving the site.
+- **Formats:** no broken links; syllabi are HTML, not scanned PDFs.
+
+**Search (DBIM 9)**
+- **Filters:** level and department.
+- **Spelling:** tolerant of small spelling slips and of codes typed without the letters ("1003").
+- **No results:** suggestions when nothing matches.
+- **Empty search:** a sensible empty state.
+- **Related courses:** shown with results.
+
+**Images (DBIM 6.1)**
+- **Format and size:** WEBP or JPG. Banners under 500 KB, thumbnails under 100 KB.
+- **Alt text:** meaningful and under 140 characters, never "image of".
 
 ### Site search
 

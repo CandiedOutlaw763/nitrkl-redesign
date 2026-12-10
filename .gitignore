@@ -36,3 +36,5 @@ __pycache__/
 
 # Reference recordings kept in the project root, not part of the site
 /*.mp4
+.superpowers/
+/gigw.pdf
