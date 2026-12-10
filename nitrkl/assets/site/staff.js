@@ -282,3 +282,13 @@
   window.addEventListener('afterprint', function () { [].forEach.call(accs, function (d, i) { d.open = was[i]; }); sync(); });
   sync();
 })();
+
+/* Profile pages: a figure tile opens the section it points to (even when the address already has that #) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.pf2-stat[href^="#"]');
+    if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.tagName === 'DETAILS') { t.open = true; }
+  });
+})();

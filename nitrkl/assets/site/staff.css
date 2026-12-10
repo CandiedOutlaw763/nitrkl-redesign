@@ -239,12 +239,34 @@
 .pf2-qr img { display: block; width: 132px; height: 132px; image-rendering: pixelated; }
 .pf2-qr figcaption { margin-top: 6px; max-width: 132px; font-size: 12px; line-height: 1.3; color: var(--grey-3); }
 
-/* figures */
-.ip-body .pf2-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 24px 0 0 !important; }
-.pf2-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px 18px; color: #fff; background: var(--cin); }
-.pf2-stat:nth-child(5n+2) { background: #8c3b2a; } .pf2-stat:nth-child(5n+3) { background: #5b2333; } .pf2-stat:nth-child(5n+4) { background: #a35d1c; } .pf2-stat:nth-child(5n+5) { background: #2f4858; }
-.pf2-stat dd { margin: 0; font-size: 38px; font-weight: 800; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; }
-.pf2-stat dt { margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+/* figures: each tile links to its section; on hover it lifts, a sheen crosses it, the icon turns and a bar fills */
+.ip-body .pf2-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 24px 0 0 !important; padding: 0 !important; list-style: none; }
+.ip-body .pf2-stats li { margin: 0; }
+.pf2-stat { --tile: var(--cin); position: relative; display: flex; flex-direction: column; height: 100%; min-height: 118px; padding: 16px 18px 14px; overflow: hidden; isolation: isolate; color: #fff; background: var(--tile); text-decoration: none;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.pf2-stats li:nth-child(5n+2) .pf2-stat { --tile: #8c3b2a; } .pf2-stats li:nth-child(5n+3) .pf2-stat { --tile: #5b2333; } .pf2-stats li:nth-child(5n+4) .pf2-stat { --tile: #8a4a14; } .pf2-stats li:nth-child(5n+5) .pf2-stat { --tile: #2f4858; }
+.pf2-stat::before { content: ""; position: absolute; inset: 0 auto 0 -60%; z-index: -1; width: 45%; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .22), transparent); transform: skewX(-18deg); transition: left .6s ease; }
+.pf2-stat::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff; opacity: .85; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.pf2-stat-ic { position: absolute; top: 12px; right: 12px; display: flex; opacity: .35; transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.pf2-stat-ic i.bi { width: 26px; height: 26px; }
+.pf2-stat-n { font-size: 38px; font-weight: 800; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.pf2-stat-l { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.35; text-transform: uppercase; opacity: .92; }
+.pf2-stat-go { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.pf2-stat-go i.bi { width: 14px; height: 14px; }
+a.pf2-stat:hover, a.pf2-stat:focus-visible { transform: translateY(-6px); box-shadow: 0 16px 30px -10px var(--tile), 0 6px 14px rgba(21, 2, 2, .18); }
+a.pf2-stat:hover::before, a.pf2-stat:focus-visible::before { left: 120%; }
+a.pf2-stat:hover::after, a.pf2-stat:focus-visible::after { transform: scaleX(1); }
+a.pf2-stat:hover .pf2-stat-ic, a.pf2-stat:focus-visible .pf2-stat-ic { opacity: 1; transform: rotate(-10deg) scale(1.25); }
+a.pf2-stat:hover .pf2-stat-n, a.pf2-stat:focus-visible .pf2-stat-n { transform: translateY(-3px); }
+a.pf2-stat:hover .pf2-stat-go, a.pf2-stat:focus-visible .pf2-stat-go { opacity: 1; transform: none; }
+a.pf2-stat:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 3px; }
+a.pf2-stat:active { transform: translateY(-2px); transition-duration: .1s; }
+@media (hover: none) { .pf2-stat-go { opacity: .85; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf2-stat, .pf2-stat::before, .pf2-stat::after, .pf2-stat-ic, .pf2-stat-n, .pf2-stat-go { transition: none; }
+  a.pf2-stat:hover, a.pf2-stat:focus-visible, a.pf2-stat:hover .pf2-stat-n, a.pf2-stat:hover .pf2-stat-ic { transform: none; }
+  a.pf2-stat:hover::before { left: -60%; }
+}
 
 /* sections */
 .pf2-secs { margin-top: 28px; }
@@ -329,6 +351,7 @@
   .pf2-side { position: static; }
   .pf2-soc, .pf2-tools, .pf2-qr, .pf-mates-sec, .pf-back, .pf2-acc-go { display: none !important; }
   .pf2-stat { color: #000; background: none !important; border: 1px solid #999; }
+  .pf2-stat-go, .pf2-stat-ic { display: none; }
 }
 @media (max-width: 640px) {
   .pf2 { display: flex; flex-direction: column; gap: 20px; }
@@ -382,6 +405,7 @@ a.fs-go:focus-visible { outline: 3px solid var(--cin-3); outline-offset: 2px; }
 @media (max-width: 640px) {
   .pf2-qr { display: none; }
   .ip-body .pf2-stats { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pf2-stat { padding: 12px 14px; }
-  .pf2-stat dd { font-size: 30px; }
+  .pf2-stat { min-height: 0; padding: 12px 14px; }
+  .pf2-stat-n { font-size: 30px; }
 }
+#main .ip-body a.pf2-stat, #main .ip-body a.pf2-stat:hover, #main .ip-body a.pf2-stat:visited { color: #fff; text-decoration: none; }
