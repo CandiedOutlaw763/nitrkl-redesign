@@ -168,7 +168,7 @@ def programme_html(p, programmes, site):
     if not p["semesters"]:
         note = ('<p class="cx-note">The official curriculum of this programme lists its courses by category. '
                 'It has no semester-by-semester table.</p>')
-    others = [q for q in programmes if q["dept_code"] == p["dept_code"] and q["id"] != p["id"]]
+    others = sorted((q for q in programmes if q["dept_code"] == p["dept_code"] and q["id"] != p["id"]), key=level_rank)
     more = ""
     if others:
         more = ('<section class="cx-sec" aria-labelledby="cxMoreH"><h2 class="cx-h2" id="cxMoreH">Other programmes in this department</h2>'
@@ -201,6 +201,11 @@ def level_rank(p):
     return (LEVEL_ORDER.index(p["level"]) if p["level"] in LEVEL_ORDER else len(LEVEL_ORDER), p["name"])
 
 
+def a_to_z(programmes):
+    """Programmes by name, A to Z; the same name at several levels goes B.Tech. first."""
+    return sorted(programmes, key=lambda p: (p["name"].lower(),) + level_rank(p))
+
+
 def pl_item(p):
     group = LEVEL_GROUP.get(p["level"], "other")
     q = " ".join([p["name"], p["level"], level_label(p["level"]), p["dept"], p["dept_code"], initials(p["name"])]).lower()
@@ -212,7 +217,7 @@ def pl_item(p):
 
 def hub_html(programmes, n_courses):
     depts = OrderedDict()
-    for p in sorted(programmes, key=lambda p: (p["dept_code"],) + level_rank(p)):
+    for p in sorted(programmes, key=lambda p: (p["dept"].lower(),) + level_rank(p)):
         depts.setdefault((p["dept_code"], p["dept"]), []).append(p)
     count = lambda lv: sum(p["level"] == lv for p in programmes)
     band = ('<section class="cx-band cx-band--hub" aria-label="Find a programme or course"><div class="cx-main">'
@@ -237,7 +242,7 @@ def hub_html(programmes, n_courses):
     plist = ('<section class="cx-sec" aria-labelledby="cxProgH"><h2 class="cx-h2" id="cxProgH">Programmes</h2>%s'
              '<p class="cx-count" id="cxCount" aria-live="polite">Showing all %d programmes</p>'
              '<ul class="cx-plist" id="cxList">%s</ul><div class="cx-none" id="cxNone" hidden></div></section>'
-             % (chips, len(programmes), "".join(pl_item(p) for p in programmes)))
+             % (chips, len(programmes), "".join(pl_item(p) for p in a_to_z(programmes))))
     courses = ('<section class="cx-sec" id="cxCourses" aria-labelledby="cxCoursesH" hidden><h2 class="cx-h2" id="cxCoursesH">Courses</h2>'
                '<p class="cx-count" id="cxCN" aria-live="polite"></p><div class="cx-tw"><table class="cx-t cx-t--hub"><caption>Matching courses</caption>'
                '<thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">L-T-P</th><th scope="col">Credits</th>'
@@ -258,7 +263,7 @@ def hub_html(programmes, n_courses):
 def forwarder_html(programmes):
     m = ",".join('"%d":"%s"' % (p["id"], p["slug"]) for p in programmes)
     items = "".join('<li><a href="%s"><span class="cx-pl-l">%s · %d years</span><span class="cx-pl-n">%s</span></a></li>'
-                    % (page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"])) for p in programmes)
+                    % (page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"])) for p in a_to_z(programmes))
     body = ('<script>(function(){var m={%s};var id=new URLSearchParams(location.search.replace(/amp;/g,"")).get("id");'
             'if(id&&m[id])location.replace("/Academic/Curriculum/"+m[id]+"/");})();</script>'
             '<section class="cx-sec" aria-labelledby="cxAllH"><h2 class="cx-h2" id="cxAllH">All programmes</h2>'

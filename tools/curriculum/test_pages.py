@@ -74,6 +74,18 @@ class Hub(unittest.TestCase):
         self.assertIn(" ai ", " %s " % ai)
         self.assertIn(" cse ", " %s " % cse)
 
+    def test_programmes_a_to_z(self):
+        lst = re.search(r'<ul class="cx-plist" id="cxList">(.*?)</ul>', HUB, flags=re.S).group(1)
+        names = re.findall(r'<span class="cx-pl-n">([^<]*)</span>', lst)
+        self.assertEqual(len(names), 89)
+        self.assertEqual(names, sorted(names, key=str.lower))
+        self.assertEqual(names[0], "Applied Geology")
+
+    def test_departments_a_to_z(self):
+        depts = re.findall(r'<details class="cx-tile cx-dept"[^>]*><summary><span class="cx-dc">[^<]*</span><span class="cx-tile-t">([^<]*)</span>', HUB)
+        self.assertEqual(len(depts), 20)
+        self.assertEqual(depts, sorted(depts, key=str.lower))
+
     def test_forwarder_map(self):
         m = re.search(r"var m=\{(.*?)\};", FWD).group(1)
         self.assertEqual(len(re.findall(r'"\d+":', m)), 89)
