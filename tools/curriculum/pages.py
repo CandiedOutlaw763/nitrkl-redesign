@@ -15,6 +15,13 @@ LEVEL_GROUP = {"B.Tech.": "btech", "B.Tech. M.Tech Dual Degree": "dual-degree", 
                "M.Tech.": "mtech", "Part-Time M.Tech.": "mtech-part-time", "M.Sc.": "msc"}
 CHIPS = [("all", "All"), ("btech", "B.Tech"), ("dual-degree", "Dual degree"), ("integrated-msc", "Integrated M.Sc"),
          ("mtech", "M.Tech"), ("mtech-part-time", "Part-time M.Tech"), ("msc", "M.Sc"), ("other", "MBA, MA and more")]
+IMG = "/assets/images/"
+LEVEL_PHOTO = {"btech": "gallery3-hd.webp", "mtech": "gallery7-hd.webp", "msc": "gallery5-hd.webp", "integrated-msc": "gallery9-hd.webp",
+               "mtech-part-time": "gallery8-hd.webp", "dual-degree": "gallery4-hd.webp", "other": "gallery2-hd.webp"}
+# hub cards: (chip key, title, years, small photo)
+LEVEL_CARDS = [("btech", "B.Tech.", "4 years", "gallery3.webp"), ("mtech", "M.Tech.", "2 years", "gallery7.webp"),
+               ("msc", "M.Sc.", "2 years", "gallery5.webp"), ("integrated-msc", "Integrated M.Sc.", "5 years", "gallery9.webp"),
+               ("mtech-part-time", "Part-time M.Tech.", "3 years", "gallery8.webp"), ("other", "MBA, MA and more", "2 to 5 years", "gallery2.webp")]
 LEVEL_LABEL = {"B.Tech. M.Tech Dual Degree": "B.Tech. and M.Tech. dual degree", "Part-Time M.Tech.": "Part-time M.Tech."}
 
 
@@ -176,7 +183,8 @@ def programme_html(p, programmes, site):
                     p["name"], p["level"], p["years"], " semester by semester" if p["semesters"] else ""),
                 "The official curriculum: courses, credits and the syllabus of every course.", body, crumb=crumb,
                 source="%s/Academic/Curriculum/?id=%d" % (OFF, p["id"]),
-                keywords="%s, %s, curriculum, syllabus, NIT Rourkela, %s" % (p["name"], p["level"], p["dept"]))
+                keywords="%s, %s, curriculum, syllabus, NIT Rourkela, %s" % (p["name"], p["level"], p["dept"]),
+                photo=IMG + LEVEL_PHOTO[LEVEL_GROUP.get(p["level"], "other")])
 
 
 def pl_item(p):
@@ -207,6 +215,11 @@ def hub_html(programmes, n_courses):
     chips = ('<div class="cx-chips" role="group" aria-label="Programme level">%s</div>'
              % "".join('<button class="cx-chip" type="button" data-level="%s" aria-pressed="%s">%s</button>'
                        % (k, "true" if k == "all" else "false", esc(v)) for k, v in CHIPS))
+    groups = [LEVEL_GROUP.get(p["level"], "other") for p in programmes]
+    lv = ('<section class="cx-sec" aria-labelledby="cxLvH"><h2 class="cx-h2" id="cxLvH">Choose your level</h2><ul class="cx-lvs">%s</ul></section>'
+          % "".join('<li><a class="cx-lv" href="?level=%s#cxProgH" data-level="%s"><span class="cx-lv-img" style="background-image:url(\'%s%s\')"></span>'
+                    '<span class="cx-lv-t"><b>%s</b><span>%d programmes</span><span class="cx-lv-more">%s · Explore</span></span></a></li>'
+                    % (k, k, IMG, img, esc(t), groups.count(k), esc(y)) for k, t, y, img in LEVEL_CARDS))
     plist = ('<section class="cx-sec" aria-labelledby="cxProgH"><h2 class="cx-h2" id="cxProgH">Programmes</h2>%s'
              '<p class="cx-count" id="cxCount" aria-live="polite">Showing all %d programmes</p>'
              '<ul class="cx-plist" id="cxList">%s</ul><div class="cx-none" id="cxNone" hidden></div></section>'
@@ -224,8 +237,8 @@ def hub_html(programmes, n_courses):
     deps = '<section class="cx-sec" id="depts" aria-labelledby="cxDeptH"><h2 class="cx-h2" id="cxDeptH">Browse by department</h2><div class="cx-depts">%s</div></section>' % dtiles
     return wrap(HUB, "Curricula and Syllabi",
                 "Curricula and syllabi of all %d programmes at NIT Rourkela: find a programme or look up any course by code or name." % len(programmes),
-                "Every programme, semester by semester, with the syllabus of every course.", band + plist + courses + deps,
-                keywords="curriculum, syllabus, B.Tech, M.Tech, M.Sc, course, NIT Rourkela")
+                "Every programme, semester by semester, with the syllabus of every course.", band + lv + plist + courses + deps,
+                keywords="curriculum, syllabus, B.Tech, M.Tech, M.Sc, course, NIT Rourkela", photo=IMG + "campus.jpeg")
 
 
 def forwarder_html(programmes):
@@ -239,7 +252,7 @@ def forwarder_html(programmes):
             '<ul class="cx-tiles">%s</ul></section>' % (m, HUB, items))
     crumb = '<li><a href="%s">Curricula and Syllabi</a></li><li aria-current="page">Programme curricula</li>' % HUB
     return wrap("/Academic/Curriculum/", "Programme curricula", "Curricula of all %d programmes at NIT Rourkela, from B.Tech. and M.Tech. to M.Sc., MBA and MA, with the syllabus of every course." % len(programmes),
-                "Every programme's curriculum, with the syllabus of every course.", body, crumb=crumb)
+                "Every programme's curriculum, with the syllabus of every course.", body, crumb=crumb, photo=IMG + "campus.jpeg")
 
 
 def syllabus_html():
@@ -250,7 +263,7 @@ def syllabus_html():
             '<p><a class="cx-btn cx-btn--solid" href="%s">Browse all programmes</a></p></div></template>' % (HUB, HUB))
     crumb = '<li><a href="%s">Curricula and Syllabi</a></li><li aria-current="page">Syllabus</li>' % HUB
     return wrap("/Academic/Syllabus/", "Syllabus", "Course syllabus at NIT Rourkela: modules and hours, course objectives and outcomes, and essential and supplementary reading.",
-                "Modules, hours, outcomes and reading for the course.", body, crumb=crumb)
+                "Modules, hours, outcomes and reading for the course.", body, crumb=crumb, photo=IMG + "academicbg.webp")
 
 
 def all_pages(site):

@@ -22,7 +22,7 @@ def base_page(base):
     return _cache[base]
 
 
-def wrap(base, title, desc, lede, body, crumb=None, source=None, keywords=None):
+def wrap(base, title, desc, lede, body, crumb=None, source=None, keywords=None, photo=None):
     """base: the page whose shell is reused. crumb: html that replaces the current breadcrumb item.
     source: official address for the 'Content from the official page' link."""
     s = base_page(base)
@@ -44,6 +44,9 @@ def wrap(base, title, desc, lede, body, crumb=None, source=None, keywords=None):
         s = re.sub(r'<li aria-current="page">[^<]*</li>', lambda m: crumb, s, count=1)
     if source:
         s = re.sub(r'(<a class="cp-off" href=")[^"]*(" id="ipSource">)', lambda m: m.group(1) + esc(source) + m.group(2), s, count=1)
+    if photo:
+        s, n = re.subn(r"(<div class=\"ip-hero\" style=\"--ip-hero:url\(')[^']*('\)\">)", lambda m: m.group(1) + photo + m.group(2), s, count=1)
+        assert n == 1, base
     s = re.sub(r'Last reviewed <time datetime="[^"]*">[^<]*</time>', REVIEWED, s, count=1)
     a = s.index('<div class="ip-body" id="ipBody">') + len('<div class="ip-body" id="ipBody">')
     b = s.index('<div class="ip-wrap ip-foot">')

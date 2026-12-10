@@ -1,6 +1,7 @@
 """Tests for tools/curriculum/pages.py: the generated HTML, checked as text."""
 import os
 import re
+import subprocess
 import sys
 import unittest
 
@@ -60,6 +61,24 @@ class Hub(unittest.TestCase):
     def test_forwarder_map(self):
         m = re.search(r"var m=\{(.*?)\};", FWD).group(1)
         self.assertEqual(len(re.findall(r'"\d+":', m)), 89)
+
+
+class Photos(unittest.TestCase):
+    def test_hero_photos(self):
+        self.assertIn("--ip-hero:url('/assets/images/campus.jpeg')", HUB)
+        self.assertIn("--ip-hero:url('/assets/images/gallery3-hd.webp')", BIO)  # B.Tech.
+        self.assertIn("--ip-hero:url('/assets/images/gallery8-hd.webp')", PT)   # part-time M.Tech.
+        self.assertIn("--ip-hero:url('/assets/images/academicbg.webp')", PAGES["/Academic/Syllabus/"])
+
+    def test_level_cards(self):
+        self.assertEqual(HUB.count('class="cx-lv"'), 6)
+        self.assertIn('href="?level=btech#cxProgH"', HUB)
+
+    def test_photos_exist_with_exact_case(self):
+        tracked = set(subprocess.run(["git", "-C", SITE, "ls-files", "-z", "assets/images"], capture_output=True).stdout.decode().split("\0"))
+        for rel, html in PAGES.items():
+            for img in re.findall(r"url\('?/(assets/images/[^')]+)", html):
+                self.assertIn(img, tracked, rel)
 
 
 class AllPages(unittest.TestCase):

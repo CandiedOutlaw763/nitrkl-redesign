@@ -16,6 +16,42 @@
     return { "B.Tech. M.Tech Dual Degree": "B.Tech. and M.Tech. dual degree", "Part-Time M.Tech.": "Part-time M.Tech." }[lv] || lv;
   };
 
+  /* ---------- gentle motion: fade-up as things scroll in, numbers that count up once ---------- */
+  var still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var io = !still && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("cx-in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 }) : null;
+  if (io) document.documentElement.classList.add("cx-js");
+  var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
+    ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a";
+  function reveal(root) {
+    if (!io) return;
+    $$(REVEAL, root).forEach(function (el, i) {
+      if (el.classList.contains("cx-rv")) return;
+      el.classList.add("cx-rv");
+      el.style.setProperty("--cx-d", (i % 6) * 0.06 + "s");
+      io.observe(el);
+    });
+  }
+  window.addEventListener("beforeprint", function () { $$(".cx-rv").forEach(function (el) { el.classList.add("cx-in"); }); });
+  // band numbers count up once on load; screen readers get the final value from aria-label meanwhile
+  function countUp(root) {
+    if (still) return;
+    $$(".cx-band .cx-num-n", root).forEach(function (el) {
+      var txt = el.textContent, end = parseInt(txt.replace(/,/g, ""), 10);
+      if (!/^[\d,]+$/.test(txt) || end < 10) return;
+      var t0 = null, comma = txt.indexOf(",") >= 0;
+      el.setAttribute("aria-label", txt);
+      requestAnimationFrame(function step(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 700), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = comma ? v.toLocaleString("en-IN") : String(v);
+        if (k < 1) requestAnimationFrame(step);
+        else { el.textContent = txt; el.setAttribute("aria-label", txt); }
+      });
+    });
+  }
+
   /* ---------- matching ---------- */
   // true when a and b differ by at most one insertion, deletion or substitution
   function within1(a, b) {
@@ -170,6 +206,19 @@
         render();
       });
     });
+    // level photo cards press the matching chip and take you to the list
+    $$(".cx-lv").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var c = $(".cx-chip[data-level='" + a.getAttribute("data-level") + "']");
+        if (!c) return;
+        e.preventDefault();
+        c.click();
+        var h = $("#cxProgH");
+        h.setAttribute("tabindex", "-1");
+        h.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        h.focus({ preventScroll: true });
+      });
+    });
     q.addEventListener("focus", load);
     q.addEventListener("input", render);
     q.form.addEventListener("submit", function (e) { e.preventDefault(); load(); render(); });
@@ -187,10 +236,16 @@
   /* ---------- programme page ---------- */
   function programme() {
     var tabs = $$(".cx-semtab"), links = $$(".cx-sem"), all = $("#cxAll"), showing = $("#cxShowing");
-    var showAll = false;
+    var showAll = false, shown = false;
     function show(n, scroll) {
       var target = $("#sem-" + n) || tabs[0];
-      tabs.forEach(function (t) { t.hidden = !showAll && t !== target; });
+      tabs.forEach(function (t) {
+        var was = t.hidden;
+        t.hidden = !showAll && t !== target;
+        t.classList.toggle("cx-swap", false);
+        if (was && !t.hidden && shown) { void t.offsetWidth; t.classList.add("cx-swap"); }
+      });
+      shown = true;
       links.forEach(function (a) {
         if (!showAll && a.getAttribute("href") === "#" + target.id) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
@@ -355,6 +410,7 @@
       }
       root.innerHTML = h;
       printButton();
+      reveal(root);
 
       var title = s.code + ": " + s.name;
       document.title = title + " | NIT Rourkela";
@@ -372,4 +428,6 @@
   if ($("#cxList")) hub();
   else if ($("#cxSyl")) syllabus();
   else if ($(".cx-band")) programme();
+  reveal(document);
+  if (!$("#cxSyl")) countUp(document);
 })();
