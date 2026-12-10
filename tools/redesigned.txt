@@ -630,3 +630,4 @@
 /Academic/Curriculum/ceramic-and-materials-engineering-mtech-part-time/
 /Academic/Curriculum/food-process-engineering-mtech-part-time/
 /Academic/Curriculum/mining-engineering-mtech-part-time/
+/Academic/Admission/
