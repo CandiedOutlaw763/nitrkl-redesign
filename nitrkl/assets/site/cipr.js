@@ -4,6 +4,7 @@
   'use strict';
   var doc = document;
   var table = doc.getElementById('iprTable');
+  var noun = (table && table.getAttribute('data-noun')) || 'records';
   if (!table) return;
   var PAGE = 10;
   var form = doc.getElementById('iprFind'), q = doc.getElementById('iprQ'), head = doc.getElementById('iprH');
@@ -13,6 +14,7 @@
   var fold = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var cells = rows.map(function (r) { return [].map.call(r.cells, function (c) { return c.textContent; }); });
+  var plain = rows.map(function (r) { return [].map.call(r.cells, function (c) { return !c.children.length; }); }); // cells with links keep their markup
   var text = cells.map(function (c) { return fold(c.join(' ')); });
   var title = head.textContent;
 
@@ -70,12 +72,12 @@
     rows.forEach(function (r) { r.hidden = true; });
     show.forEach(function (i) {
       var r = rows[i];
-      [].forEach.call(r.cells, function (c, k) { c.innerHTML = mark(cells[i][k], k ? terms : []); });
+      [].forEach.call(r.cells, function (c, k) { if (plain[i][k]) c.innerHTML = mark(cells[i][k], k ? terms : []); });
       r.hidden = false;
     });
     head.textContent = s.q ? 'Results for “' + s.q + '”' : title;
-    count.innerHTML = hit.length ? 'Showing <b>' + (from + 1) + '</b> to <b>' + (from + show.length) + '</b> of <b>' + hit.length + '</b> records' +
-      (s.q ? ' (filtered from ' + rows.length + ')' : '') : '<b>0</b> records';
+    count.innerHTML = hit.length ? 'Showing <b>' + (from + 1) + '</b> to <b>' + (from + show.length) + '</b> of <b>' + hit.length + '</b> ' + noun +
+      (s.q ? ' (filtered from ' + rows.length + ')' : '') : '<b>0</b> ' + noun;
     none.hidden = hit.length > 0;
     pager(s, last);
     if (focus) { head.focus({ preventScroll: true }); head.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); }
