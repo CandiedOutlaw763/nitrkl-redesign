@@ -631,3 +631,6 @@
 /Academic/Curriculum/food-process-engineering-mtech-part-time/
 /Academic/Curriculum/mining-engineering-mtech-part-time/
 /Academic/Admission/
+/Academic/UGProgramme/
+/Academic/PGProgramme/
+/Academic/ResearchProgramme/

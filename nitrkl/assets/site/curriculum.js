@@ -23,7 +23,7 @@
   }, { rootMargin: "0px 0px -24px 0px", threshold: 0 }) : null;
   if (io) document.documentElement.classList.add("cx-js");
   var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
-    ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote";
+    ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {
@@ -33,7 +33,10 @@
       io.observe(el);
     });
   }
-  window.addEventListener("beforeprint", function () { $$(".cx-rv").forEach(function (el) { el.classList.add("cx-in"); }); });
+  window.addEventListener("beforeprint", function () {
+    $$(".cx-rv").forEach(function (el) { el.classList.add("cx-in"); });
+    $$("details.cx-prog").forEach(function (d) { d.open = true; });
+  });
   // band numbers count up once on load; screen readers get the final value from aria-label meanwhile
   function countUp(root) {
     if (still) return;
