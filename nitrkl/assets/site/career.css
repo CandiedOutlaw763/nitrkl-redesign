@@ -91,6 +91,17 @@
 .jb-path-l a i.bi { width: 16px; height: 16px; transition: transform .2s ease; }
 .jb-path-l a:hover i.bi { transform: translateX(3px); }
 
+/* photos (the ones from the official Career page) */
+.ip-body .jb-path-pic { position: relative; margin: -24px -22px 20px; aspect-ratio: 37 / 22; overflow: hidden; background: var(--cin-6); }
+.jb-path-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.jb-path-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(74, 15, 15, 0) 55%, rgba(74, 15, 15, .35)); pointer-events: none; }
+.jb-path { overflow: hidden; transition: box-shadow .25s ease, transform .25s ease; }
+.jb-path:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(21, 2, 2, .1); }
+.jb-path:hover .jb-path-pic img { transform: scale(1.06); }
+.jb-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 330px); gap: 28px; align-items: start; }
+.ip-body .jb-intro-pic { margin: 0; padding: 8px; border: 1px solid var(--linen); border-bottom: 4px solid var(--cin); background: #fff; box-shadow: 0 12px 28px rgba(21, 2, 2, .1); }
+.jb-intro-pic img { display: block; width: 100%; height: auto; aspect-ratio: 37 / 27; object-fit: cover; }
+
 /* ---- how recruitment works ---- */
 .ip-body .jb-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 20px !important; padding: 0 !important; list-style: none; max-width: none; counter-reset: none; }
 .ip-body .jb-steps > li { position: relative; margin: 0; max-width: none; padding: 22px 20px; background: var(--cin-6); border-radius: 6px; }
@@ -138,6 +149,9 @@
 /* ---- smaller screens ---- */
 @media (max-width: 991px) {
   .ip-body .jb-paths { grid-template-columns: 1fr; }
+  .ip-body .jb-path-pic { aspect-ratio: 16 / 7; }
+  .jb-intro { grid-template-columns: 1fr; }
+  .ip-body .jb-intro-pic { max-width: 420px; }
   .ip-body .jb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ip-body .jb-steps > li + li::before { display: none; }
 }
@@ -153,8 +167,8 @@
   #main .ip-body .jb-past a { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jb-card, .jb-tab, .jb-path-l a i.bi { transition: none; }
-  .jb-card:hover { transform: none; }
+  .jb-card, .jb-tab, .jb-path-l a i.bi, .jb-path, .jb-path-pic img { transition: none; }
+  .jb-card:hover, .jb-path:hover, .jb-path:hover .jb-path-pic img { transform: none; }
 }
 @media print {
   .jb-tabs, .jb-find, .jb-acts { display: none !important; }
