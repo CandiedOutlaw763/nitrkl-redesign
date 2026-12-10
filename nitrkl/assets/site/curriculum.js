@@ -23,7 +23,8 @@
   }, { rootMargin: "0px 0px -24px 0px", threshold: 0 }) : null;
   if (io) document.documentElement.classList.add("cx-js");
   var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
-    ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note";
+    ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note, " +
+    ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {
@@ -35,7 +36,7 @@
   }
   window.addEventListener("beforeprint", function () {
     $$(".cx-rv").forEach(function (el) { el.classList.add("cx-in"); });
-    $$("details.cx-prog").forEach(function (d) { d.open = true; });
+    $$("details.cx-prog, details.cx-sch").forEach(function (d) { d.open = true; });
   });
   // band numbers count up once on load; screen readers get the final value from aria-label meanwhile
   function countUp(root) {
@@ -431,6 +432,51 @@
     }
   }
 
+  // Scholarships and Academic Forms: the search box hides what does not match, as you type
+  function finder() {
+    $$("[data-cx-find]").forEach(function (inp) {
+      var items = $$(inp.getAttribute("data-cx-find"));
+      var count = $(inp.getAttribute("data-cx-count")), none = $(inp.getAttribute("data-cx-none"));
+      var noun = (inp.getAttribute("data-cx-noun") || "item|items").split("|");
+      items.forEach(function (el) { el._q = (el.getAttribute("data-q") || el.textContent).toLowerCase(); el._w = words(el._q); });
+      function run() {
+        var ws = words(inp.value), n = 0;
+        items.forEach(function (el) {
+          var ok = ws.every(function (w) { return wordHits(w, el._q, el._w); });
+          el.hidden = !ok;
+          if (ok) n++;
+        });
+        if (count) count.textContent = ws.length ? n + " of " + items.length + " " + noun[1] : items.length + " " + noun[1];
+        if (none) none.hidden = n > 0;
+      }
+      inp.addEventListener("input", run);
+      if (inp.value) run();
+    });
+  }
+
+  // Holidays: mark the ones that have gone by and name the next one
+  function holidays() {
+    var rows = $$("tr[data-date]"), box = $("#cxNext");
+    if (!rows.length) return;
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()), next = null;
+    rows.forEach(function (tr) {
+      var end = tr.getAttribute("data-end") || tr.getAttribute("data-date");
+      if (end < today) tr.classList.add("cx-past");
+      else if (!next) next = tr;
+    });
+    if (!next || !box) return;
+    next.classList.add("cx-nexttr");
+    var td = next.children, start = next.getAttribute("data-date");
+    var days = Math.round((Date.parse(start) - Date.parse(today)) / 864e5);
+    var when = days <= 0 ? "today" : days === 1 ? "tomorrow" : "in " + days + " days";
+    box.innerHTML = '<span class="cx-next-k">Next holiday</span> <b>' + esc(td[1].textContent) + "</b> <span>" +
+      esc(td[2].textContent) + ", " + esc(td[3].textContent) + " (" + when + ")</span>";
+    box.hidden = false;
+  }
+
+  finder();
+  holidays();
   if ($("#cxList")) hub();
   else if ($("#cxSyl")) syllabus();
   else if ($(".cx-band")) programme();

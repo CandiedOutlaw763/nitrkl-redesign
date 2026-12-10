@@ -634,3 +634,11 @@
 /Academic/UGProgramme/
 /Academic/PGProgramme/
 /Academic/ResearchProgramme/
+/Academic/AcademicRegulations/
+/Academic/AcademicCalendar/
+/Academic/AcademicTimeTable/
+/Academic/Holidays/
+/Academic/Certificate-Courses/
+/Student/Scholarships_Financial_Assistance/
+/Academic/AcademicOffice/
+/Student/Forms/
