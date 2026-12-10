@@ -533,3 +533,8 @@
 /SR/~routs/
 /WS/~kdinesh/
 /CS/~mishraso/
+/Career/
+/Career/Faculty/
+/Career/NonTeaching/
+/Career/ClosedAdvt_Faculty/
+/Career/ClosedAdvt_NonTeaching/
