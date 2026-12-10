@@ -10,12 +10,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SITE = os.path.normpath(os.path.join(HERE, "..", "..", "nitrkl"))
 
-from parse import load_programmes, parse_syllabus  # noqa: E402
+from parse import read_json, load_programmes, parse_syllabus  # noqa: E402
 
 P = {p["id"]: p for p in load_programmes(SITE)}
 SYL = {}
 for f in glob.glob(os.path.join(SITE, "_q", "syllabus", "b*.json")):
-    SYL.update({int(k): v for k, v in json.load(open(f, encoding="utf8")).items()})
+    SYL.update({int(k): v for k, v in read_json(f).items()})
 
 
 class Programmes(unittest.TestCase):

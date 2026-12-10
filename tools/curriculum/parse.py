@@ -15,6 +15,16 @@ LISTS = ("List of Elective Courses", "List of Minor Degree Courses", "List of El
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12}
 
 
+def read_json(path):
+    with open(path, encoding="utf8") as f:
+        return json.load(f)
+
+
+def read_text(path):
+    with open(path, encoding="utf8") as f:
+        return f.read()
+
+
 def text(fragment, keep_breaks=False):
     """Markup to plain text. <br> and paragraph ends become newlines when keep_breaks is set."""
     s = fragment
@@ -63,7 +73,7 @@ def _course(tr):
 
 def departments(site):
     """{programme id: (code, name)} from the hub's department groups."""
-    hub = open(os.path.join(site, "Academic", "CurriculaSyllabi", "index.html"), encoding="utf8").read()
+    hub = read_text(os.path.join(site, "Academic", "CurriculaSyllabi", "index.html"))
     out = {}
     for code, name, body in re.findall(r"<summary>([A-Z]{2}) : ([^<]+)</summary>(.*?)</details>", hub, flags=re.S):
         for pid in re.findall(r"/Academic/Curriculum/\?id=(\d+)", body):
@@ -73,12 +83,12 @@ def departments(site):
 
 def load_programmes(site):
     q = os.path.join(site, "_q")
-    manifest = json.load(open(os.path.join(q, "academic-curriculum.json"), encoding="utf8"))
+    manifest = read_json(os.path.join(q, "academic-curriculum.json"))
     depts = departments(site)
     out = []
     for key, fname in manifest.items():
         pid = int(re.search(r"\d+", key).group())
-        b = json.load(open(os.path.join(q, "academic-curriculum", fname), encoding="utf8"))["b"]
+        b = read_json(os.path.join(q, "academic-curriculum", fname))["b"]
         title = text(re.search(r"<h2[^>]*>(.*?)</h2>", b, flags=re.S).group(1))
         m = re.fullmatch(r"(.*?) \((.*?) - (\d+)yrs\)", title)
         name, level, years = m.group(1).strip(), m.group(2).strip(), int(m.group(3))
@@ -205,6 +215,6 @@ def parse_syllabus(sid, rec):
 def load_syllabi(site):
     out = {}
     for f in glob.glob(os.path.join(site, "_q", "syllabus", "b*.json")):
-        for k, v in json.load(open(f, encoding="utf8")).items():
+        for k, v in read_json(f).items():
             out[int(k)] = parse_syllabus(int(k), v)
     return out
