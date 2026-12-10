@@ -238,18 +238,18 @@ def forwarder_html(programmes):
             '<p>Choose a programme to see its curriculum. To search, use <a href="%s">Curricula and Syllabi</a>.</p>'
             '<ul class="cx-tiles">%s</ul></section>' % (m, HUB, items))
     crumb = '<li><a href="%s">Curricula and Syllabi</a></li><li aria-current="page">Programme curricula</li>' % HUB
-    return wrap("/Academic/Curriculum/", "Programme curricula", "Curricula of all programmes at NIT Rourkela.",
+    return wrap("/Academic/Curriculum/", "Programme curricula", "Curricula of all %d programmes at NIT Rourkela, from B.Tech. and M.Tech. to M.Sc., MBA and MA, with the syllabus of every course." % len(programmes),
                 "Every programme's curriculum, with the syllabus of every course.", body, crumb=crumb)
 
 
 def syllabus_html():
-    body = ('<div class="cx-syl" id="cxSyl" aria-live="polite"></div>'
+    body = ('<div class="cx-syl" id="cxSyl" aria-live="polite"><h2 class="cx-h2">Course syllabus</h2></div>'
             '<noscript><div class="cx-empty"><p>This page needs JavaScript to show a syllabus.</p>'
             '<p><a class="cx-btn cx-btn--solid" href="%s">Browse all programmes</a></p></div></noscript>'
             '<template id="cxSylMissing"><div class="cx-empty"><p>This syllabus could not be found.</p>'
             '<p><a class="cx-btn cx-btn--solid" href="%s">Browse all programmes</a></p></div></template>' % (HUB, HUB))
     crumb = '<li><a href="%s">Curricula and Syllabi</a></li><li aria-current="page">Syllabus</li>' % HUB
-    return wrap("/Academic/Syllabus/", "Syllabus", "Course syllabus, NIT Rourkela.",
+    return wrap("/Academic/Syllabus/", "Syllabus", "Course syllabus at NIT Rourkela: modules and hours, course objectives and outcomes, and essential and supplementary reading.",
                 "Modules, hours, outcomes and reading for the course.", body, crumb=crumb)
 
 
