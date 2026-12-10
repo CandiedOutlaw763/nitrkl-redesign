@@ -16,11 +16,11 @@
     return { "B.Tech. M.Tech Dual Degree": "B.Tech. and M.Tech. dual degree", "Part-Time M.Tech.": "Part-time M.Tech." }[lv] || lv;
   };
 
-  /* ---------- gentle motion: fade-up as things scroll in, numbers that count up once ---------- */
+  /* ---------- gentle motion: tiles fade up each time they scroll into view (down or back up); numbers count up once ---------- */
   var still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var io = !still && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("cx-in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 }) : null;
+    es.forEach(function (e) { e.target.classList.toggle("cx-in", e.isIntersecting); });
+  }, { rootMargin: "0px 0px -24px 0px", threshold: 0 }) : null;
   if (io) document.documentElement.classList.add("cx-js");
   var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
     ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a";
