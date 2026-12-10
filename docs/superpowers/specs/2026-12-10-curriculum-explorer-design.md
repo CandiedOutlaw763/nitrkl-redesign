@@ -50,6 +50,11 @@ Today all three mean clicking through plain tables.
   - Programmes and courses are added to site search.
 - **B. One-page app:** hub, programme and syllabus each fill themselves in from data, as today. Quicker, but search engines and site search can't see the programmes, and without scripts the page shows "Loading…".
 
+**Look (user picked Bento):** these were redrawn to DBIM v3 and GIGW 3.0 before choosing.
+- **Metro line:** semesters as stations on a line.
+- **Bento grid:** app-like tiles with semester rings. The user picked this one.
+- **Dark immersive:** dropped, because a dark, glowing, moving page can't meet DBIM or GIGW.
+
 ## Design
 
 ### Data (built by a scratchpad generator, `scratchpad/cs/`)
@@ -67,65 +72,103 @@ Today all three mean clicking through plain tables.
 - **Old programme links:** `/Academic/Curriculum/index.html` keeps a script that reads `?id=N` and forwards with `location.replace`. It also holds a plain list of all 89 programmes for anyone whose browser blocks scripts.
 - **Syllabi:** the address stays `/Academic/Syllabus/?id=N&sid=M`.
 
+### Chosen look: Bento grid (user's pick, 10 Dec 2026)
+
+Every page opens with a **bento band**:
+- **Main tile:** a large gradient tile (#771D1D to #A72626, white text) holding the title and up to two actions.
+- **Number tiles:** four number tiles beside it, in #771D1D, #A72626, white with a Linen outline, and #FCDADA, with text colours per DBIM Fig. 17.
+- **Content:** below the band it continues in tiles with 12 px corners, and every list is a real table.
+- **Phones:** the tiles stack into one column.
+- **Mockups:** `.superpowers/brainstorm/…/content/directions-v5.html` (hub) and `bento-pages-v2.html` (programme and syllabus).
+
 ### Hub: `/Academic/CurriculaSyllabi/`
 
 ```
- CURRICULA AND SYLLABI                    89 programmes · 20 departments · 3,644 courses
- ┌ Find your programme ────────────────────────────────────────────┐
- │ [ Search: "computer", "M.Tech structural"… ]                     │
- │ ( All ) ( B.Tech ) ( Dual degree ) ( Int. M.Sc ) ( M.Tech )       │
- │ ( Part-time M.Tech ) ( M.Sc ) ( Architecture, planning, MBA, MA ) │
- └──────────────────────────────────────────────────────────────────┘
- [card] BM · B.Tech · 4 years · 8 semesters · 160 credits   → Biomedical Engineering
- [card] …
- ┌ Look up any course ──────────────────────────────────────────────┐
- │ [ "MA1003" or "thermodynamics" ]                                  │
- │ MA1003  Mathematics - I  3-0-0 · 3 cr   In: 17 B.Tech, sem 1 → Syllabus │
- └──────────────────────────────────────────────────────────────────┘
- Browse by department: 20 tiles (Engineering / Sciences / Humanities and Management), each opening its programmes.
+ ┌───────────────────────────────┐┌──────────┐┌──────────┐
+ │ Find your programme           ││ 17       ││ 36       │
+ │                               ││ B.Tech   ││ M.Tech   │
+ │ [ Search programmes or        │├──────────┤├──────────┤
+ │   courses               / ]   ││ 20       ││ 3,644    │
+ └───────────────────────────────┘│ Depts    ││ Syllabi  │
+                                  └──────────┘└──────────┘
+ ( All ) ( B.Tech ) ( Dual degree ) ( Integrated M.Sc ) ( M.Tech ) ( Part-time M.Tech ) ( M.Sc ) ( MBA, MA and more )
+ Programme results as tiles: name · level · years · department → programme page
+ Course results (when the search looks like a course): table of code · name · L-T-P · credits · where taught · View syllabus
+ Browse by department: 20 tiles, each with its programme count, opening a short list of its programmes
+ Last reviewed: <date>
 ```
 
-- **Programme finder:** searches as you type, with level chips. The state lives in the address (`?q=`, `&level=`), so results can be shared.
-- **Course lookup:** loads `courses.json` on first focus. It matches code or name and highlights the match. Each result shows where the course sits, plus a Syllabus link.
-- **Department tiles:** each shows its programme count and opens a short list of its programmes.
+- **One search box** finds both programmes and courses. Typing "/" focuses it.
+  - Programmes are matched from data in the page.
+  - `courses.json` loads on first focus.
+  - Matches are highlighted.
+- **Level chips:** each is a pressed/unpressed button. The search and level live in the address (`?q=`, `&level=`), so results can be shared.
+- **Search quality (DBIM 9):**
+  - Tolerates small spelling slips, and codes typed without the letters ("1003").
+  - When nothing matches, offers suggestions (nearest programmes and courses).
+  - When the box is empty, shows popular programmes.
+- **Number tiles:** link to the matching filter (for example 17 B.Tech opens the B.Tech list).
 
 ### Programme page: `/Academic/Curriculum/<slug>/`
 
 ```
- BIOMEDICAL ENGINEERING · B.Tech · 4 years · Dept. of Biotechnology and Medical Engineering
- 160 credits over 8 semesters · 62 courses · 18 laboratories
- ┌ Your journey ─────────────────────────────────────────────────────┐
- │ Year 1        Year 2        Year 3        Year 4                  │
- │ [S1 21cr][S2 22cr][S3 ..][S4 ..][S5 ..][S6 ..][S7 ..][S8 ..]       │  ← click a semester
- │  ███▒▒        theory / lab credit mix bar under each               │
- └────────────────────────────────────────────────────────────────────┘
- Semester 1 · 21 credits
-  EC1000  Basic Electronics Engineering   L3 T0 P0   3 cr   Syllabus →
-  …
- Electives (searchable) · Minor degree courses · Electives from other departments
- Programme outcomes · Educational objectives · Specific outcomes (fold-outs)
- Other programmes in this department
+ Home / Academics / Curricula and Syllabi / Biomedical Engineering, B.Tech
+ ┌ B.TECH · 4 YEARS ─────────────┐┌ 8 Semesters ┐┌ 98 Credits in the plan ┐
+ │ Biomedical Engineering        │├ 44 Courses ─┤├ 19 Laboratories ───────┤
+ │ Dept. of Biotech. and Med. Engg│
+ │ [Print plan] [Department]     │
+ └───────────────────────────────┘
+ Year 1   [ring 18 · Semester 1 · 5 theory, 3 labs] [ring 21 · Semester 2 · 6 theory, 2 labs]
+ Year 2   [Semester 3] [Semester 4]   … Year 3, Year 4 (or 1 to 5 years, as the programme has)
+ Semester 1 · 18 credits                                Showing 1 of 8 · Show all
+ ┌ Code │ Course │ L-T-P │ Credits │ Syllabus ┐   real <table>, headings centred, numbers right
+ │ EC1000 │ Basic Electronics Engineering │ 3-0-0 │ 3 │ View syllabus │
+ │ PH1070 │ Physics Laboratory [Lab] │ 0-0-3 │ 2 │ View syllabus │
+ └ Semester total (8 courses) │ 18 ┘
+ [Electives] [Minor degree courses] [Electives from other departments] [Programme outcomes]  tiles
+ Other programmes in this department (tiles)
+ Last reviewed: <date>
 ```
 
-- **Content in the page:** every semester is written into the HTML. The script only adds the timeline interaction, "show one semester / show all", and the filters on the elective lists.
-- **Theory or lab:** a course counts as a lab when L = 0 and P > 0; otherwise it's theory. The credit-mix bar uses this.
-- **Printing:** a print layout gives a clean one-programme plan.
+- **Content in the page:** every semester's table is written into the HTML.
+  - Without scripts, all semesters show in order.
+  - With scripts, picking a semester ring tile shows that one; "Show all" brings back the full plan.
+- **Semester ring:**
+  - It shows theory credits in #771D1D and lab credits in #D75151, split by white gaps for 3:1 contrast.
+  - The count is also written out in words.
+  - A course counts as a lab when L = 0 and P > 0.
+- **The four number tiles** are computed from the official tables, with nothing added:
+  - semesters;
+  - credits summed across the semesters;
+  - courses;
+  - laboratories.
+  - If the official data lists a total credit figure, that figure is shown as given instead.
+- **Elective, minor and outcome tiles:** each opens its full list in place. Electives get a filter box.
+- **Printing:** the print layout gives every semester's table on A4, with no tiles.
 
 ### Syllabus page: `/Academic/Syllabus/?id=N&sid=M`
 
 ```
- ← Biomedical Engineering · Semester 1
- EC1000  Basic Electronics Engineering        Theory · L3 T0 P0 · 3 credits · 40 hours
- ● Module 1 ───────── 8 h   text…
- ● Module 2 ───── 6 h       text…               (hours drawn to scale)
- Course outcomes · Essential reading · Supplementary reading
- Also taught in: 16 other programmes (list)
- ‹ Previous course in Semester 1      Next course in Semester 1 ›
+ Home / … / Biomedical Engineering, B.Tech / MA1003
+ ┌ MA1003 · THEORY ──────────────┐┌ 3 Credits ┐┌ 36 Hours ───────────────┐
+ │ Mathematics - I               │├ 3-0-0 L-T-P┤├ 26 Programmes teach it ─┤
+ │ Semester 1 of Biomedical Engg │
+ │ [Print syllabus]              │
+ └───────────────────────────────┘
+ Modules: one tile each, hours as a number plus a bar to scale (the longest module = full bar)
+   16 h  Module 1  Differential Calculus — full official text
+ Course objectives · Course outcomes (CO tiles) · Essential reading · Supplementary reading
+ Also taught in: 25 other programmes (list with links)
+ ‹ Previous: EC1000                                    Next: PH1005 ›
+ Last reviewed: <date>
 ```
 
-- **How it renders:** from the course's syllabus bucket plus `programmes.json`, which supplies the context, "also taught in" and the previous/next links.
+- **How it renders:** from the course's syllabus bucket plus `programmes.json`, which supplies the context, "also taught in" and the previous/next links within the semester.
+- **Hours:** the sum of the module hours, shown only when every module states its hours.
+- **Module text:** shown in full, exactly as official. The mockup shortens it only to fit.
+- **Missing data:** a course with no modules, outcomes or books simply leaves out that part. Nothing is invented.
 - **Page title and description:** set by the script.
-- **Printing:** print-friendly.
+- **Printing:** print-friendly on A4.
 
 ### Look and shared parts
 
