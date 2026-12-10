@@ -183,8 +183,9 @@ def pl_item(p):
     group = LEVEL_GROUP.get(p["level"], "other")
     q = " ".join([p["name"], p["level"], level_label(p["level"]), p["dept"], p["dept_code"]]).lower()
     return ('<li class="cx-pl" data-level="%s" data-dept="%s" data-q="%s"><a href="%s"><span class="cx-pl-l">%s · %d years</span>'
-            '<span class="cx-pl-n">%s</span><span class="cx-pl-d">%s</span></a></li>'
-            % (group, esc(p["dept_code"]), esc(q), page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"]), esc(p["dept"])))
+            '<span class="cx-pl-n">%s</span>%s</a></li>'
+            % (group, esc(p["dept_code"]), esc(q), page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"]),
+               "" if p["dept"] == p["name"] else '<span class="cx-pl-d">%s</span>' % esc(p["dept"])))
 
 
 def hub_html(programmes, n_courses):
@@ -196,7 +197,7 @@ def hub_html(programmes, n_courses):
             '<p class="cx-eb">%d programmes · %d departments</p><h2 class="cx-name">Find your programme</h2>'
             '<form class="cx-search" role="search" action="%s" method="get"><label for="cxQ">Search programmes and courses</label>'
             '<div class="cx-search-row"><input id="cxQ" name="q" type="search" autocomplete="off" '
-            'placeholder="A programme, or a course like MA1003"/><button class="cx-btn cx-btn--solid" type="submit">Search</button></div>'
+            'placeholder="Programme, course or code"/><button class="cx-btn cx-btn--solid" type="submit">Search</button></div>'
             '</form></div>%s%s%s%s</section>'
             % (len(programmes), len(depts), HUB,
                '<a class="cx-num cx-num--k" href="?level=btech#cxList"><span class="cx-num-n">%d</span><span class="cx-num-l">B.Tech programmes</span></a>' % count("B.Tech."),
@@ -211,7 +212,7 @@ def hub_html(programmes, n_courses):
              '<ul class="cx-plist" id="cxList">%s</ul><div class="cx-none" id="cxNone" hidden></div></section>'
              % (chips, len(programmes), "".join(pl_item(p) for p in programmes)))
     courses = ('<section class="cx-sec" id="cxCourses" aria-labelledby="cxCoursesH" hidden><h2 class="cx-h2" id="cxCoursesH">Courses</h2>'
-               '<p class="cx-count" id="cxCN" aria-live="polite"></p><div class="cx-tw"><table class="cx-t"><caption>Matching courses</caption>'
+               '<p class="cx-count" id="cxCN" aria-live="polite"></p><div class="cx-tw"><table class="cx-t cx-t--hub"><caption>Matching courses</caption>'
                '<thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">L-T-P</th><th scope="col">Credits</th>'
                '<th scope="col">Taught in</th><th scope="col">Syllabus</th></tr></thead><tbody id="cxCT"></tbody></table></div></section>')
     dtiles = "".join('<details class="cx-tile cx-dept" id="dept-%s"><summary><span class="cx-dc">%s</span><span class="cx-tile-t">%s</span>'

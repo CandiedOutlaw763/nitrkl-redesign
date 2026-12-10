@@ -1,1 +1,375 @@
-/* NIT Rourkela: Curricula and Syllabi explorer. Filled in by the next build step. */
+/* NIT Rourkela: Curricula and Syllabi explorer. Runs one of hub(), programme() or syllabus(), by which root is on the page.
+   Data: /_q/curriculum/ (programmes.json, courses.json, p/<id>.json, syl/b<sid % 256>.json). Exposes nothing global. */
+(function () {
+  "use strict";
+  var DATA = "/_q/curriculum/";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  };
+  var getJSON = function (u) {
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status + " " + u); return r.json(); });
+  };
+  var params = function () { return new URLSearchParams(location.search.replace(/amp;/g, "")); };
+  var levelLabel = function (lv) {
+    return { "B.Tech. M.Tech Dual Degree": "B.Tech. and M.Tech. dual degree", "Part-Time M.Tech.": "Part-time M.Tech." }[lv] || lv;
+  };
+
+  /* ---------- matching ---------- */
+  // true when a and b differ by at most one insertion, deletion or substitution
+  function within1(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++d > 1) return false;
+      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+    }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  function distance(a, b) {
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  var words = function (q) { return q.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean); };
+  // one query word against a text (lower case) and its words: substring, or off by one letter when 5+ letters long
+  function wordHits(w, text, textWords) {
+    if (text.indexOf(w) >= 0) return true;
+    if (w.length < 5 || /\d/.test(w)) return false;
+    for (var i = 0; i < textWords.length; i++) if (within1(w, textWords[i])) return true;
+    return false;
+  }
+  // wrap the parts of text that match the query words in <mark>
+  function highlight(text, ws) {
+    var parts = ws.filter(function (w) { return w.length > 1; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    if (!parts.length) return esc(text);
+    var re = new RegExp("(" + parts.join("|") + ")", "gi");
+    return String(text).split(re).map(function (s, i) { return i % 2 ? "<mark>" + esc(s) + "</mark>" : esc(s); }).join("");
+  }
+
+  /* ---------- hub ---------- */
+  function hub() {
+    var q = $("#cxQ"), list = $("#cxList"), count = $("#cxCount"), none = $("#cxNone");
+    var items = $$(".cx-pl", list), chips = $$(".cx-chip");
+    var cSec = $("#cxCourses"), cBody = $("#cxCT"), cN = $("#cxCN");
+    var courses = null, progs = null, loading = null;
+    items.forEach(function (li) {
+      li._name = $(".cx-pl-n", li).textContent;
+      li._q = li.getAttribute("data-q");
+      li._w = words(li._q);
+    });
+    var level = function () { var c = $(".cx-chip[aria-pressed='true']"); return c ? c.getAttribute("data-level") : "all"; };
+
+    function load() {
+      if (!loading) {
+        loading = getJSON(DATA + "courses.json").then(function (d) {
+          progs = d.p;
+          courses = d.c.map(function (c) {
+            var name = c[2].toLowerCase();
+            return { sid: c[0], code: c[1], name: c[2], ltp: c[3], credits: c[4], in: c[5], k: c[1].toLowerCase().replace(/\s+/g, ""), n: name, w: words(name) };
+          });
+          render();
+        }).catch(function () { loading = null; });
+      }
+      return loading;
+    }
+
+    function courseMatches(ws, joined) {
+      var out = [];
+      for (var i = 0; i < courses.length; i++) {
+        var c = courses[i], rank = 2;
+        var ok = joined.length > 2 && c.k.indexOf(joined) >= 0;
+        if (ok) rank = c.k === joined ? 0 : 1;
+        else {
+          ok = ws.every(function (w) {
+            if (/^\d+$/.test(w)) return c.k.replace(/^[a-z]+/, "").indexOf(w) >= 0;
+            return c.k.indexOf(w) >= 0 || wordHits(w, c.n, c.w);
+          });
+        }
+        if (ok) out.push([rank, c]);
+      }
+      out.sort(function (a, b) { return a[0] - b[0] || (a[1].code < b[1].code ? -1 : a[1].code > b[1].code ? 1 : 0); });
+      return out.map(function (x) { return x[1]; });
+    }
+
+    function taughtIn(c) {
+      var ids = [];
+      c.in.forEach(function (x) { if (ids.indexOf(x[0]) < 0) ids.push(x[0]); });
+      var p = progs[ids[0]];
+      var first = p ? esc(p[0] + ", " + levelLabel(p[1])) : "";
+      return { id: ids[0], html: first + (ids.length > 1 ? " and " + (ids.length - 1) + " more" : "") };
+    }
+
+    function render() {
+      var raw = q.value.trim(), ws = words(raw), lv = level(), shown = 0;
+      items.forEach(function (li) {
+        var ok = (lv === "all" || li.getAttribute("data-level") === lv) &&
+          ws.every(function (w) { return wordHits(w, li._q, li._w); });
+        li.hidden = !ok;
+        $(".cx-pl-n", li).innerHTML = ok && ws.length ? highlight(li._name, ws) : esc(li._name);
+        if (ok) shown++;
+      });
+      count.textContent = shown === items.length ? "Showing all " + items.length + " programmes"
+        : shown ? "Showing " + shown + " of " + items.length + " programmes" : "No programmes match";
+
+      var found = [];
+      if (courses && raw.length >= 2) found = courseMatches(ws, raw.toLowerCase().replace(/\s+/g, ""));
+      cSec.hidden = !found.length;
+      if (found.length) {
+        cN.textContent = found.length > 50 ? "Showing 50 of " + found.length + " courses" : "Showing " + found.length + " course" + (found.length === 1 ? "" : "s");
+        cBody.innerHTML = found.slice(0, 50).map(function (c) {
+          var t = taughtIn(c);
+          return "<tr><td><code>" + highlight(c.code, ws) + "</code></td><td>" + highlight(c.name, ws) + "</td><td class=\"cx-n\">" + esc(c.ltp) +
+            "</td><td class=\"cx-n\">" + esc(c.credits) + "</td><td>" + t.html + "</td><td><a href=\"/Academic/Syllabus/?id=" + t.id + "&amp;sid=" + c.sid +
+            "\">View syllabus<span class=\"cx-sr\"> of " + esc(c.code) + "</span></a></td></tr>";
+        }).join("");
+      } else cBody.innerHTML = "";
+
+      // the no-match note waits for the courses, so it never flashes up before they are searched
+      var empty = !!raw && !shown && !found.length && (!!courses || !loading);
+      none.hidden = !empty;
+      if (empty) {
+        var ql = raw.toLowerCase();
+        var near = items.map(function (li) {
+          var nm = li._name.toLowerCase(), best = distance(ql, nm);
+          words(nm).forEach(function (w) { best = Math.min(best, distance(ql, w)); });
+          return [best, li];
+        }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 3);
+        none.innerHTML = "<p>No programmes or courses match “" + esc(raw) + "”.</p><p>Closest programmes: " +
+          near.map(function (x) {
+            return "<a href=\"" + $("a", x[1]).getAttribute("href") + "\">" + esc(x[1]._name) + ", " +
+              esc($(".cx-pl-l", x[1]).textContent.split(" · ")[0]) + "</a>";
+          }).join("; ") + "</p>";
+      }
+
+      var u = new URLSearchParams();
+      if (raw) u.set("q", raw);
+      if (lv !== "all") u.set("level", lv);
+      var s = u.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+    }
+
+    var p = params();
+    if (p.get("q")) q.value = p.get("q");
+    var startLevel = (p.get("level") || "").replace(/[^a-z-]/g, "");
+    if (startLevel && $(".cx-chip[data-level='" + startLevel + "']")) {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-level") === startLevel ? "true" : "false"); });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+        render();
+      });
+    });
+    q.addEventListener("focus", load);
+    q.addEventListener("input", render);
+    q.form.addEventListener("submit", function (e) { e.preventDefault(); load(); render(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      q.focus();
+    });
+    if (q.value) load();
+    render();
+  }
+
+  /* ---------- programme page ---------- */
+  function programme() {
+    var tabs = $$(".cx-semtab"), links = $$(".cx-sem"), all = $("#cxAll"), showing = $("#cxShowing");
+    var showAll = false;
+    function show(n, scroll) {
+      var target = $("#sem-" + n) || tabs[0];
+      tabs.forEach(function (t) { t.hidden = !showAll && t !== target; });
+      links.forEach(function (a) {
+        if (!showAll && a.getAttribute("href") === "#" + target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      showing.textContent = showAll ? "Showing all " + tabs.length + " semesters" : "Showing semester " + target.id.slice(4) + " of " + tabs.length;
+      if (scroll) {
+        var r = target.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight - 120) target.scrollIntoView({ block: "start" });
+      }
+      return target;
+    }
+    var fromHash = function () { var m = /^#sem-(\d+)$/.exec(location.hash); return m ? m[1] : tabs[0].id.slice(4); };
+    if (tabs.length) {
+      links.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          showAll = false;
+          all.setAttribute("aria-pressed", "false");
+          all.textContent = "Show all";
+          var t = show(a.getAttribute("data-sem"), true);
+          history.replaceState(null, "", "#" + t.id);
+        });
+      });
+      all.hidden = false;
+      all.addEventListener("click", function () {
+        showAll = !showAll;
+        all.setAttribute("aria-pressed", showAll ? "true" : "false");
+        all.textContent = showAll ? "Show one semester" : "Show all";
+        show(fromHash(), false);
+      });
+      window.addEventListener("hashchange", function () { if (/^#sem-\d+$/.test(location.hash)) { showAll = false; show(fromHash(), true); } });
+      show(fromHash(), /^#sem-/.test(location.hash));
+    }
+    $$(".cx-filter").forEach(function (f) {
+      var box = f.closest(".cx-tile-b"), rows = $$("tbody tr", box), out = $(".cx-fcount", box);
+      rows.forEach(function (r) { r._t = r.textContent.toLowerCase(); r._w = words(r._t); });
+      f.addEventListener("input", function () {
+        var ws = words(f.value), n = 0;
+        rows.forEach(function (r) {
+          var ok = ws.every(function (w) { return wordHits(w, r._t, r._w); });
+          r.hidden = !ok;
+          if (ok) n++;
+        });
+        out.textContent = ws.length ? n + " of " + rows.length + " courses" : "";
+      });
+    });
+    printButton();
+  }
+
+  function printButton() {
+    $$("[data-cx-print]").forEach(function (b) {
+      if (b._cx) return;
+      b._cx = 1;
+      b.hidden = false;
+      b.addEventListener("click", function () { window.print(); });
+    });
+  }
+
+  /* ---------- syllabus page ---------- */
+  function syllabus() {
+    var root = $("#cxSyl"), p = params();
+    var sid = parseInt(p.get("sid"), 10), want = parseInt(p.get("id"), 10);
+    function missing() {
+      root.innerHTML = "";
+      root.appendChild($("#cxSylMissing").content.cloneNode(true));
+    }
+    function sec(id, title, body) {
+      return "<section class=\"cx-sec\" aria-labelledby=\"" + id + "\"><h2 class=\"cx-h2\" id=\"" + id + "\">" + esc(title) + "</h2>" + body + "</section>";
+    }
+    if (!(sid > 0)) return missing();
+    root.innerHTML = "<p class=\"cx-loading\">Loading the syllabus…</p>";
+    getJSON(DATA + "syl/b" + (sid % 256) + ".json").then(function (bucket) {
+      var s = bucket[sid];
+      if (!s || !s.in || !s.in.length) return missing();
+      var entry = s.in.filter(function (x) { return x[0] === want; })[0] || s.in[0];
+      return Promise.all([getJSON(DATA + "p/" + entry[0] + ".json"), getJSON(DATA + "programmes.json")]).then(function (r) {
+        draw(s, entry, r[0], r[1]);
+      });
+    }).catch(missing);
+
+    function draw(s, entry, prog, all) {
+      var byId = {};
+      all.forEach(function (x) { byId[x[0]] = x; });
+      var page = "/Academic/Curriculum/" + prog.slug + "/";
+      var sem = entry[1];
+      var where = (sem ? "Semester " + sem + " of " : "Course list of ") + prog.name + ", " + prog.level;
+      var mods = s.modules || [];
+      var timed = mods.length > 0 && mods.every(function (m) { return m.hours; });
+      var hours = timed ? mods.reduce(function (a, m) { return a + m.hours; }, 0) : 0;
+      var maxH = timed ? Math.max.apply(null, mods.map(function (m) { return m.hours; })) : 0;
+      var ids = [];
+      s.in.forEach(function (x) { if (ids.indexOf(x[0]) < 0) ids.push(x[0]); });
+
+      var tile = function (n, l, k) {
+        return "<div class=\"cx-num cx-num--" + k + "\"><span class=\"cx-num-n\">" + esc(n) + "</span><span class=\"cx-num-l\">" + l + "</span></div>";
+      };
+      var h = "<section class=\"cx-band\" aria-label=\"Course at a glance\"><div class=\"cx-main\"><p class=\"cx-eb\">" + esc(s.code) +
+        (s.nature ? " · " + esc(s.nature) : "") + "</p><h2 class=\"cx-name\">" + esc(s.name) + "</h2><p class=\"cx-sub\">" + esc(where) +
+        "</p><div class=\"cx-acts\">" + (s.found ? "<button class=\"cx-btn cx-btn--solid\" type=\"button\" data-cx-print hidden>Print syllabus</button>" : "") +
+        "<a class=\"cx-btn\" href=\"" + page + (sem ? "#sem-" + sem : "") + "\">Programme</a></div></div>" +
+        tile(s.credits || "–", "Credits", "k") + (timed ? tile(hours, "Hours", "2") : "") +
+        tile(s.ltp || "–", "L-T-P", timed ? "w" : "2") +
+        tile(ids.length, ids.length === 1 ? "Programme teaches it" : "Programmes teach it", timed ? "p" : "w") + "</section>";
+
+      if (!s.found) {
+        h += "<div class=\"cx-empty cx-sec\"><p>No syllabus has been published for this course yet. The official site shows “Course Syllabus Not Found”.</p>" +
+          "<p><a class=\"cx-btn cx-btn--solid\" href=\"" + page + "\">Back to programme</a></p></div>";
+      } else if (mods.length) {
+        h += sec("cxModH", "Modules", "<ol class=\"cx-mods\">" + mods.map(function (m) {
+          return "<li><div class=\"cx-mod-h\">Module<b>" + esc(m.n) + "</b>" + (m.hours ? esc(m.hours) + " hours" +
+            (timed ? "<div class=\"cx-bar\" aria-hidden=\"true\"><i style=\"width:" + Math.round(100 * m.hours / maxH) + "%\"></i></div>" : "") : "") +
+            "</div><div class=\"cx-mod-t\">" + (m.title ? "<strong>" + esc(m.title) + "</strong>" : "") + "<p>" + esc(m.text) + "</p></div></li>";
+        }).join("") + "</ol>");
+      } else if (s.raw_syllabus) {
+        h += sec("cxModH", "Syllabus", "<div class=\"cx-raw\">" + esc(s.raw_syllabus) + "</div>");
+      }
+      if (s.objectives && s.objectives.length) {
+        h += sec("cxObjH", "Course objectives", "<ul>" + s.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>");
+      }
+      if (s.outcomes && s.outcomes.length) {
+        h += sec("cxCoH", "Course outcomes", "<div class=\"cx-cos\">" + s.outcomes.map(function (o) {
+          var m = /^\s*(CO\s*\d+)\s*[:.\-–]\s*/i.exec(o);
+          return "<p class=\"cx-co\">" + (m ? "<b>" + esc(m[1]) + "</b> " + esc(o.slice(m[0].length)) : esc(o)) + "</p>";
+        }).join("") + "</div>");
+      }
+      [["essential", "Essential reading"], ["supplementary", "Supplementary reading"], ["journals", "Journals and other reading"]].forEach(function (k, i) {
+        var l = s[k[0]];
+        if (l && l.length) h += sec("cxRead" + i, k[1], "<ol class=\"cx-read\">" + l.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ol>");
+      });
+
+      // one link per programme, to its semester when it has one, else to its course lists
+      var also = [];
+      s.in.forEach(function (x) {
+        if (!byId[x[0]]) return;
+        var at = -1;
+        also.forEach(function (a, k) { if (a[0] === x[0]) at = k; });
+        if (at < 0) also.push(x);
+        else if (!also[at][1] && x[1]) also[at] = x;
+      });
+      if (also.length) {
+        h += sec("cxAlsoH", "Taught in", "<ul class=\"cx-tiles\">" + also.map(function (x) {
+          var q = byId[x[0]];
+          return "<li><a href=\"/Academic/Curriculum/" + q[1] + "/" + (x[1] ? "#sem-" + x[1] : "#cxListH") + "\"><span class=\"cx-pl-l\">" +
+            (x[1] ? "Semester " + x[1] : "Course list") + "</span><span class=\"cx-pl-n\">" + esc(q[2]) + "</span><span class=\"cx-pl-d\">" +
+            esc(levelLabel(q[3])) + "</span></a></li>";
+        }).join("") + "</ul>");
+      }
+
+      if (sem) {
+        var row = (prog.sems.filter(function (x) { return x[0] === sem; })[0] || [0, []])[1];
+        var i = -1;
+        row.forEach(function (c, k) { if (c[0] === s.sid) i = k; });
+        var pn = function (c, cls, label) {
+          return "<a class=\"" + cls + "\" href=\"/Academic/Syllabus/?id=" + prog.id + "&amp;sid=" + c[0] + "\"><span class=\"cx-pl-l\">" + label +
+            "</span><span class=\"cx-pl-n\">" + esc(c[1]) + " " + esc(c[2]) + "</span></a>";
+        };
+        if (i >= 0 && row.length > 1) {
+          h += "<nav class=\"cx-pn\" aria-label=\"Other courses in semester " + sem + "\">" +
+            (i > 0 ? pn(row[i - 1], "cx-pn-prev", "Previous course") : "") +
+            (i < row.length - 1 ? pn(row[i + 1], "cx-pn-next", "Next course") : "") + "</nav>";
+        }
+      }
+      root.innerHTML = h;
+      printButton();
+
+      var title = s.code + ": " + s.name;
+      document.title = title + " | NIT Rourkela";
+      var h1 = $("#ipTitle");
+      if (h1) h1.textContent = title;
+      var lede = $(".ip-hero .ip-lede");
+      if (lede) lede.textContent = s.found ? "Modules, hours, outcomes and reading for the course." : "No syllabus has been published for this course yet.";
+      var meta = $("meta[name='description']");
+      if (meta) meta.setAttribute("content", "Syllabus of " + title + " (" + where + ") at NIT Rourkela.");
+      var cur = $(".ip-crumbs [aria-current='page']");
+      if (cur) cur.outerHTML = "<li><a href=\"" + page + "\">" + esc(prog.name + ", " + prog.level) + "</a></li><li aria-current=\"page\">" + esc(s.code) + "</li>";
+    }
+  }
+
+  if ($("#cxList")) hub();
+  else if ($("#cxSyl")) syllabus();
+  else if ($(".cx-band")) programme();
+})();
