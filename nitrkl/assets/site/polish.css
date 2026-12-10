@@ -1,0 +1,43 @@
+/* NIT Rourkela: shared polish for our redesigned sections (Transcript, TIIR, HPC, Industrial Consultancy, Research, CIPR,
+   Faculty and Staff, SRICCE, Purchase and Works, Job Openings). Same header and motion as Curricula and Syllabi.
+   Linked by tools/polish/apply.py. DBIM v3 Cinnamon group and functional colours only; nothing moves by itself. */
+
+/* ---------- Campus photo under a wash of two Cinnamon shades ---------- */
+.ip-hero { min-height: 300px; display: flex; align-items: flex-end; }
+.ip-hero > * { width: 100%; }
+.ip-hero::before { display: block; filter: none; background-position: center 45%; }
+.ip-hero::after {
+  background: linear-gradient(90deg, rgba(119, 29, 29, .95) 0%, rgba(119, 29, 29, .86) 42%, rgba(167, 38, 38, .38) 78%, rgba(167, 38, 38, .12) 100%);
+}
+@media (max-width: 760px) { .ip-hero::after { background: linear-gradient(0deg, rgba(119, 29, 29, .95) 0%, rgba(119, 29, 29, .82) 60%, rgba(167, 38, 38, .55) 100%); } }
+.ip-hero h1, .ip-hero .ip-lede { animation: pl-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+.ip-hero .ip-lede { animation-delay: .12s; }
+@keyframes pl-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.ip-hero h1 { max-width: none; font-size: 36px; font-weight: 700; font-stretch: 100%; line-height: 1.2; text-transform: none; letter-spacing: 0; }
+.ip-hero .ip-lede { max-width: 60ch; font-size: 16px; line-height: 1.5; color: #FFFFFF; }
+.ip-crumbs ol, .ip-crumbs [aria-current] { color: #FFFFFF; }
+.ip-crumbs li + li::before { color: #FCDADA; }
+@media (max-width: 640px) { .ip-hero { min-height: 240px; } .ip-hero h1 { font-size: 24px; } .ip-hero .ip-lede { font-size: 14px; } }
+
+/* ---------- Cards and rows fade up each time they scroll into view (down or back up) ----------
+   Uses the separate `translate` property so each section's own hover transform keeps working. */
+.pl-js .pl-rv { opacity: 0; translate: 0 18px; transition: opacity .55s ease var(--pl-d, 0s), translate .55s cubic-bezier(.2, .7, .2, 1) var(--pl-d, 0s), transform .25s, box-shadow .25s, border-color .25s; }
+.pl-js .pl-rv.pl-in { opacity: 1; translate: none; }
+
+/* ---------- Hover lift for tiles that had none ---------- */
+.ip-body .ix-figs > div, .ip-body .ipr-reach > li, .ip-body .ipr-people > li, .ip-body .ix-paths > li,
+.ip-body .ix-notes > li { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .ix-figs > div:hover, .ip-body .ipr-reach > li:hover, .ip-body .ipr-people > li:hover, .ip-body .ix-paths > li:hover {
+  transform: translateY(-3px); box-shadow: 0 8px 20px rgba(119, 29, 29, .12);
+}
+.ip-body .ix-notes > li:hover { box-shadow: inset 4px 0 0 #771D1D; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ip-hero h1, .ip-hero .ip-lede { animation: none; }
+  .pl-js .pl-rv { opacity: 1; translate: none; transition: none; }
+  .ip-body .ix-figs > div:hover, .ip-body .ipr-reach > li:hover, .ip-body .ipr-people > li:hover, .ip-body .ix-paths > li:hover { transform: none; }
+}
+@media print {
+  .pl-js .pl-rv { opacity: 1 !important; translate: none !important; }
+  .ip-hero { min-height: 0; }
+}
