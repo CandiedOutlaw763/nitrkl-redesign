@@ -62,12 +62,13 @@ def emit_all(site):
         _dump(os.path.join(out, "syl", "b%d.json" % k), b)
 
     by_id = {p["id"]: p for p in programmes}
+    by_url = {"/Academic/Curriculum/%s/" % p["slug"]: p for p in programmes}
     search_path = os.path.join(q, "search.json")
     search = read_json(search_path)
     updated = 0
-    for e in search:
-        if e["u"].startswith("/Academic/Curriculum/?id="):
-            p = by_id[int(e["u"].split("=", 1)[1])]
+    for e in search:  # repeatable: a rebuild finds the entries again by their new address
+        p = by_id[int(e["u"].split("=", 1)[1])] if e["u"].startswith("/Academic/Curriculum/?id=") else by_url.get(e["u"])
+        if p:
             e["u"] = "/Academic/Curriculum/%s/" % p["slug"]
             e["t"] = "%s, %s" % (p["name"], p["level"])
             updated += 1
