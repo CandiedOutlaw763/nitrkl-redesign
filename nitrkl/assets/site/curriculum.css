@@ -113,6 +113,9 @@ a.cx-num:focus-visible { outline: 3px solid #150202; outline-offset: 2px; }
 .cx-depts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; align-items: start; }
 .cx-tile { margin: 0 0 10px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; }
 .cx-depts .cx-tile { margin: 0; }
+.cx-depts .cx-dept[open] { grid-column: 1 / -1; border-color: #771D1D; }
+.cx-depts .cx-dept[open] > summary { background: #FCDADA; border-radius: 10px 10px 0 0; }
+.cx-depts .cx-dept .cx-tile-b { padding-top: 12px; }
 .cx-tile > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 14px 52px 14px 16px; border-radius: 10px; font-size: 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; transition: background-color .15s; }
 .cx-tile > summary::-webkit-details-marker { display: none; }
 .cx-tile > summary::after { content: "+"; position: absolute; top: 50%; right: 14px; margin-top: -14px; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #771D1D; border-radius: 50%; color: #771D1D; font-size: 18px; line-height: 1; }

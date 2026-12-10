@@ -98,6 +98,8 @@
     var items = $$(".cx-pl", list), chips = $$(".cx-chip");
     var cSec = $("#cxCourses"), cBody = $("#cxCT"), cN = $("#cxCN");
     var courses = null, progs = null, loading = null;
+    // departments and level cards are for browsing; while searching they step aside so results sit under the search box
+    var browse = [$("#depts"), $("#cxLvH") && $("#cxLvH").closest("section")].filter(Boolean);
     items.forEach(function (li) {
       li._name = $(".cx-pl-n", li).textContent;
       li._q = li.getAttribute("data-q");
@@ -147,6 +149,7 @@
 
     function render() {
       var raw = q.value.trim(), ws = words(raw), lv = level(), shown = 0;
+      browse.forEach(function (sec) { sec.hidden = !!raw; });
       items.forEach(function (li) {
         var ok = (lv === "all" || li.getAttribute("data-level") === lv) &&
           ws.every(function (w) { return wordHits(w, li._q, li._w); });

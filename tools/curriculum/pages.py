@@ -187,9 +187,23 @@ def programme_html(p, programmes, site):
                 photo=IMG + LEVEL_PHOTO[LEVEL_GROUP.get(p["level"], "other")])
 
 
+LEVEL_ORDER = ["B.Tech.", "B.Tech. M.Tech Dual Degree", "Integrated M.Sc.", "B.Arch.", "M.Tech.", "Part-Time M.Tech.", "M.Sc.", "MA", "MURP", "MBA", "Executive MBA"]
+SMALL = {"and", "of", "in", "for", "the"}
+
+
+def initials(name):
+    """Short form students type: Artificial Intelligence -> ai, Computer Science and Engineering -> cse."""
+    ws = [w for w in re.findall(r"[A-Za-z]+", name) if w.lower() not in SMALL]
+    return "".join(w[0] for w in ws).lower() if len(ws) > 1 else ""
+
+
+def level_rank(p):
+    return (LEVEL_ORDER.index(p["level"]) if p["level"] in LEVEL_ORDER else len(LEVEL_ORDER), p["name"])
+
+
 def pl_item(p):
     group = LEVEL_GROUP.get(p["level"], "other")
-    q = " ".join([p["name"], p["level"], level_label(p["level"]), p["dept"], p["dept_code"]]).lower()
+    q = " ".join([p["name"], p["level"], level_label(p["level"]), p["dept"], p["dept_code"], initials(p["name"])]).lower()
     return ('<li class="cx-pl" data-level="%s" data-dept="%s" data-q="%s"><a href="%s"><span class="cx-pl-l">%s · %d years</span>'
             '<span class="cx-pl-n">%s</span>%s</a></li>'
             % (group, esc(p["dept_code"]), esc(q), page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"]),
@@ -198,7 +212,7 @@ def pl_item(p):
 
 def hub_html(programmes, n_courses):
     depts = OrderedDict()
-    for p in sorted(programmes, key=lambda p: (p["dept_code"], p["id"])):
+    for p in sorted(programmes, key=lambda p: (p["dept_code"],) + level_rank(p)):
         depts.setdefault((p["dept_code"], p["dept"]), []).append(p)
     count = lambda lv: sum(p["level"] == lv for p in programmes)
     band = ('<section class="cx-band cx-band--hub" aria-label="Find a programme or course"><div class="cx-main">'
@@ -234,10 +248,10 @@ def hub_html(programmes, n_courses):
                         "".join('<li><a href="%s"><span class="cx-pl-l">%s · %d years</span><span class="cx-pl-n">%s</span></a></li>'
                                 % (page_url(p), esc(level_label(p["level"])), p["years"], esc(p["name"])) for p in ps))
                      for (code, name), ps in depts.items())
-    deps = '<section class="cx-sec" id="depts" aria-labelledby="cxDeptH"><h2 class="cx-h2" id="cxDeptH">Browse by department</h2><div class="cx-depts">%s</div></section>' % dtiles
+    deps = '<section class="cx-sec" id="depts" aria-labelledby="cxDeptH"><h2 class="cx-h2" id="cxDeptH">Find your department</h2><div class="cx-depts">%s</div></section>' % dtiles
     return wrap(HUB, "Curricula and Syllabi",
                 "Curricula and syllabi of all %d programmes at NIT Rourkela: find a programme or look up any course by code or name." % len(programmes),
-                "Every programme, semester by semester, with the syllabus of every course.", band + lv + plist + courses + deps,
+                "Every programme, semester by semester, with the syllabus of every course.", band + deps + lv + plist + courses,
                 keywords="curriculum, syllabus, B.Tech, M.Tech, M.Sc, course, NIT Rourkela", photo=IMG + "campus.jpeg")
 
 

@@ -58,6 +58,22 @@ class Hub(unittest.TestCase):
     def test_departments(self):
         self.assertEqual(len(re.findall(r'<details class="cx-tile cx-dept"', HUB)), 20)
 
+    def test_departments_come_first(self):
+        self.assertLess(HUB.index('id="depts"'), HUB.index('id="cxLvH"'))
+        self.assertLess(HUB.index('id="cxLvH"'), HUB.index('id="cxProgH"'))
+
+    def test_department_lists_btech_first(self):
+        cs = re.search(r'<details class="cx-tile cx-dept" id="dept-CS".*?</details>', HUB, flags=re.S).group(0)
+        names = re.findall(r'<span class="cx-pl-l">([^<]*)</span><span class="cx-pl-n">([^<]*)</span>', cs)
+        self.assertEqual(names[:3], [("B.Tech. · 4 years", "Artificial Intelligence"), ("B.Tech. · 4 years", "Computer Science and Engineering"),
+                                     ("M.Tech. · 2 years", "Computer Science")])
+
+    def test_short_names_are_searchable(self):
+        ai = re.search(r'<li class="cx-pl"[^>]*data-q="([^"]*)"[^>]*><a href="/Academic/Curriculum/artificial-intelligence-btech/"', HUB).group(1)
+        cse = re.search(r'<li class="cx-pl"[^>]*data-q="([^"]*)"[^>]*><a href="/Academic/Curriculum/computer-science-and-engineering-btech/"', HUB).group(1)
+        self.assertIn(" ai ", " %s " % ai)
+        self.assertIn(" cse ", " %s " % cse)
+
     def test_forwarder_map(self):
         m = re.search(r"var m=\{(.*?)\};", FWD).group(1)
         self.assertEqual(len(re.findall(r'"\d+":', m)), 89)
