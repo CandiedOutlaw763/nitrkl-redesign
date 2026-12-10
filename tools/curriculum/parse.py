@@ -74,8 +74,14 @@ def _course(tr):
 def departments(site):
     """{programme id: (code, name)} from the hub's department groups."""
     hub = read_text(os.path.join(site, "Academic", "CurriculaSyllabi", "index.html"))
+    groups = r"<summary>([A-Z]{2}) : ([^<]+)</summary>(.*?)</details>"
+    if not re.search(groups, hub):  # the hub is already our rebuilt page: use the official groups from the base commit
+        import subprocess
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        hub = subprocess.run(["git", "-C", root, "show", "da7550bb:nitrkl/Academic/CurriculaSyllabi/index.html"],
+                             capture_output=True, check=True).stdout.decode("utf8")
     out = {}
-    for code, name, body in re.findall(r"<summary>([A-Z]{2}) : ([^<]+)</summary>(.*?)</details>", hub, flags=re.S):
+    for code, name, body in re.findall(groups, hub, flags=re.S):
         for pid in re.findall(r"/Academic/Curriculum/\?id=(\d+)", body):
             out[int(pid)] = (code, html.unescape(name).strip())
     return out

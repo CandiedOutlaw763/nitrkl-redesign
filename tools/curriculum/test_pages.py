@@ -1,0 +1,83 @@
+"""Tests for tools/curriculum/pages.py: the generated HTML, checked as text."""
+import os
+import re
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+SITE = os.path.normpath(os.path.join(HERE, "..", "..", "nitrkl"))
+
+from parse import load_programmes  # noqa: E402
+from pages import all_pages  # noqa: E402
+
+PAGES = all_pages(SITE)  # {site-relative folder: html}
+P = {p["id"]: p for p in load_programmes(SITE)}
+BIO = PAGES["/Academic/Curriculum/biomedical-engineering-btech/"]
+PT = PAGES["/Academic/Curriculum/%s/" % P[164]["slug"]]
+HUB = PAGES["/Academic/CurriculaSyllabi/"]
+FWD = PAGES["/Academic/Curriculum/"]
+
+
+def semester_sections(html):
+    return re.findall(r'<section class="cx-semtab".*?</section>', html, flags=re.S)
+
+
+class Programme(unittest.TestCase):
+    def test_page_count(self):
+        self.assertEqual(len(PAGES), 92)
+
+    def test_biomedical_semesters(self):
+        self.assertEqual(len(semester_sections(BIO)), 8)
+        self.assertEqual(BIO.count("<caption>Semester"), 8)
+
+    def test_biomedical_numbers(self):
+        self.assertIn("Credits in the plan", BIO)
+        self.assertRegex(BIO, r'<span class="cx-num-n">98</span>')
+        self.assertEqual(sum(s.count('<span class="cx-lab">Lab</span>') for s in semester_sections(BIO)), 19)
+
+    def test_syllabus_link(self):
+        self.assertIn("/Academic/Syllabus/?id=1&amp;sid=5682", BIO)
+
+    def test_reviewed_and_no_viewer(self):
+        for html in (BIO, HUB, FWD, PAGES["/Academic/Syllabus/"]):
+            self.assertIn('Last reviewed <time datetime="2026-12-10">', html)
+            self.assertNotIn("data-viewer", html)
+
+    def test_no_semester_programme(self):
+        self.assertNotIn("cx-sems", PT)
+        self.assertNotIn("Credits in the plan", PT)
+        self.assertIn("List of Elective Courses", PT)
+
+
+class Hub(unittest.TestCase):
+    def test_programme_tiles(self):
+        self.assertEqual(HUB.count('class="cx-pl"'), 89)
+
+    def test_departments(self):
+        self.assertEqual(len(re.findall(r'<details class="cx-tile cx-dept"', HUB)), 20)
+
+    def test_forwarder_map(self):
+        m = re.search(r"var m=\{(.*?)\};", FWD).group(1)
+        self.assertEqual(len(re.findall(r'"\d+":', m)), 89)
+
+
+class AllPages(unittest.TestCase):
+    def test_no_off_palette_colours(self):
+        for rel, html in PAGES.items():
+            for bad in ("#4a0f0f", "#fdf3f3", "#2f5d50", "#8a4a14"):
+                self.assertNotIn(bad, html.lower(), rel)
+
+    def test_internal_links_exist(self):
+        missing = set()
+        for rel, html in PAGES.items():
+            for href in re.findall(r'href="(/[^"#?]*)', html):
+                path = os.path.join(SITE, href.lstrip("/"))
+                if href in PAGES or os.path.exists(path) or os.path.exists(os.path.join(path, "index.html")):
+                    continue
+                missing.add(href)
+        self.assertEqual(missing, set())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -81,3 +81,11 @@ class Syllabi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Rebuild(unittest.TestCase):
+    def test_departments_survive_a_rebuilt_hub(self):
+        # after a build the hub is our own page; departments must still resolve for every programme
+        again = {p["id"]: p for p in load_programmes(SITE)}
+        self.assertTrue(all(p["dept_code"] and p["dept"] for p in again.values()))
+        self.assertEqual(again[1]["dept_code"], "BM")
