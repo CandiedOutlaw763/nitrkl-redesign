@@ -92,6 +92,12 @@ class Shared(unittest.TestCase):
             with self.subTest(rel):
                 self.assertIn("--ip-hero:url('/assets/images/lawngarden-banner.webp')", PAGES[rel])
 
+    def test_official_banner_for_safety_and_security(self):
+        # nitrkl.ac.in shows /assets/images/security.webp on the Safety and Security page (fetched on the user's yes)
+        for rel in ALL[:2]:
+            with self.subTest(rel):
+                self.assertIn("--ip-hero:url('/assets/images/security-banner.webp')", PAGES[rel])
+
 
 class SafetySecurity(unittest.TestCase):
     def test_sections_in_official_order(self):

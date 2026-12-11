@@ -25,6 +25,7 @@ from lawngarden import in_git  # noqa: E402
 OFF = "https://www.nitrkl.ac.in"
 SS, PD, TE = "/SafetySecurity/", "/PlanningDevelopment/", "/TelephoneExchange/"
 UNIT = {SS: "Safety and Security", PD: "Planning and Development", TE: "Telephone Exchange"}
+SECURITY = "/assets/images/security-banner.webp"  # the official Safety and Security banner (security.webp on nitrkl.ac.in)
 BANNER = "/assets/images/lawngarden-banner.webp"  # nitrkl.ac.in shows this photo (about-banner.jpg) on the PD and TE pages
 RELATED = {
     SS: [(SS, "About"), (SS + "Members/", "Members")],
@@ -308,10 +309,10 @@ PAGES = [
     (SS, "Safety and Security",
      "Safety and Security at NIT Rourkela: the 24×7 duty room, identity cards and passes, campus rules, patrolling, "
      "lost and found, and emergency contacts.",
-     "The Security Wing keeps the campus safe round the clock. Here are its rules, passes and the numbers to call.", ss_about, None),
+     "The Security Wing keeps the campus safe round the clock. Here are its rules, passes and the numbers to call.", ss_about, SECURITY),
     (SS + "Members/", "Members",
      "Office staff of the Safety and Security unit of NIT Rourkela.",
-     "The people who run the Safety and Security office.", ss_members, None),
+     "The people who run the Safety and Security office.", ss_members, SECURITY),
     (PD + "About/", "Planning and Development",
      "The Estate Management (Planning and Development) of NIT Rourkela: buildings, electricity, water, roads and "
      "maintenance on the 262 hectare campus.",

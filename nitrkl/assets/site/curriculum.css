@@ -881,3 +881,7 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
   .ip-body .ss-pass:hover, .ip-body .ss-rule:hover, .ip-body .pd-pj:hover { transform: none; }
   .ip-body .pd-b-s::before { transition: none; }
 }
+/* Safety and Security header: on phones keep the guards at the front (left of the official banner) in view */
+@media (max-width: 760px) {
+  .ip-hero[style*="security-banner"]::before { background-position: 18% 50%; }
+}
