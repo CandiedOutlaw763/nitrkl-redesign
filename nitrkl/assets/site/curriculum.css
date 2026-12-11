@@ -700,3 +700,7 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 @media (prefers-reduced-motion: reduce) {
   .ip-body a.hc-call:hover, .ip-body .hc-fac:hover { transform: none; }
 }
+/* Health Centre header: on phones keep the ambulance in view (the official banner has it at the right) */
+@media (max-width: 760px) {
+  .ip-hero[style*="hcbanner"]::before { background-position: 78% 50%; }
+}

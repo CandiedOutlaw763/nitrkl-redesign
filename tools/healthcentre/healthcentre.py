@@ -23,7 +23,7 @@ from academic import initials, related, tracked, words  # noqa: E402
 
 OFF = "https://www.nitrkl.ac.in"
 HC = "/HealthCentre/"
-PHOTO = "/assets/images/gallery3-hd.webp"
+PHOTO = "/assets/images/hcbanner.webp"  # the official Health Centre banner
 RELATED = [(HC, "About"), (HC + "Facilities/", "Facilities"), (HC + "Doctors/", "Specialist Doctors"),
            (HC + "Referral/", "Referral Hospitals/Services"), (HC + "OPD/", "OPD Timings"),
            (HC + "Medical/", "Medical Advisory Committee"), (HC + "OurTeam/", "Our Team"),
