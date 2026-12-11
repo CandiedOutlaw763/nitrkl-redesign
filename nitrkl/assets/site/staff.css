@@ -51,6 +51,7 @@
 .fs-view i.bi { flex: none; width: 16px; height: 16px; }
 .fs-view .ipr-doc-m { flex-basis: 100%; font-size: var(--t-sm); font-weight: 600; color: var(--muted); text-decoration: none; }
 .ip-body .fs-circ td:first-child { width: 44px; }
+.ip-body .fs-circ td, .ip-body .fs-circ tbody th { overflow-wrap: anywhere; } /* long reference numbers such as NITR/AC/RES/2019/M/0550,0551,0552 */
 
 /* ---------- All Publications ---------- */
 .fs-owner { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px; border: 1px solid var(--linen); border-left: 4px solid var(--cin); background: #fff; }
@@ -192,6 +193,8 @@
 .bi-globe { --gg-icon: url("icons/globe.svg"); }
 .bi-house-door { --gg-icon: url("icons/house-door.svg"); }
 .pf2 { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; }
+.pf2-side, .pf2-main > *, .pf2 > * { min-width: 0; } /* grid items may shrink below their longest word */
+.pf2-acc-t { min-width: 0; overflow-wrap: anywhere; }
 .ip-body .pf2 p, .ip-body .pf2 ul, .ip-body .pf2 ol, .ip-body .pf2 dl { max-width: none; }
 
 /* left column */
@@ -284,7 +287,7 @@ a.pf2-stat:active { transform: translateY(-2px); transition-duration: .1s; }
 .pf2-acc-n { min-width: 28px; padding: 2px 8px; border-radius: 12px; background: var(--cin-6); font-size: 12px; text-align: center; color: var(--cin); letter-spacing: 0; }
 .pf2-acc-go { flex: none; width: 18px; height: 18px; color: var(--cin); transition: transform .25s; }
 .pf2-acc[open] .pf2-acc-go { transform: rotate(180deg); }
-.pf2-acc-b { padding: 4px 4px 28px 54px; }
+.pf2-acc-b { padding: 4px 4px 28px 54px; overflow-wrap: anywhere; } /* long official strings (URLs, rows of ====) wrap instead of widening the page */
 .pf2-acc-b > *:first-child { margin-top: 0 !important; }
 #main .ip-body h4.pf-h { margin: 22px 0 10px !important; font-size: var(--t-p2) !important; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--cin-2); }
 #main .ip-body .pf2-acc-b > h4.pf-h:first-child { margin-top: 4px !important; }
@@ -292,7 +295,7 @@ a.pf2-stat:active { transform: translateY(-2px); transition-duration: .1s; }
 .ip-body .pf-rows--plain { border-top: 0; }
 .pf-row-o, .pf-row-i { display: block; font-size: var(--t-p2); color: var(--ink-2); }
 .pf-row-i { color: var(--grey-3); font-style: italic; }
-.ip-body .pf-items { display: grid; gap: 10px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ip-body .pf-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0 !important; padding: 0 !important; list-style: none; }
 .ip-body .pf-item { margin: 0; padding: 14px 18px; border-left: 4px solid var(--cin); background: var(--cin-6); }
 #main .ip-body .pf-item h4 { margin: 0 !important; font-size: var(--t-p2) !important; font-weight: 700; line-height: 1.45; color: var(--ink); }
 .ip-body .pf-item .pj-meta { margin-top: 6px; }
@@ -330,17 +333,17 @@ a.pf2-stat:active { transform: translateY(-2px); transition-duration: .1s; }
 
 @media (max-width: 1100px) { .ip-body .pf-mates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 991px) {
-  .pf2 { grid-template-columns: 1fr; gap: 28px; }
+  .pf2 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .pf2-side { position: static; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
   .pf2-side .pf2-ids, .pf2-side .pf2-box { grid-column: 2; }
   .ip-body .pf2-side .pf2-ids { margin-top: 0 !important; }
   .pf2-photo { grid-row: span 2; }
 }
 @media (max-width: 640px) {
-  .pf2-side { grid-template-columns: 1fr; }
+  .pf2-side { grid-template-columns: minmax(0, 1fr); }
   .pf2-side .pf2-ids, .pf2-side .pf2-box { grid-column: auto; }
   .pf2-photo { max-width: 300px; }
-  .pf2-head { grid-template-columns: 1fr; }
+  .pf2-head { grid-template-columns: minmax(0, 1fr); }
   .pf2-qr { justify-self: start; }
   .pf2-acc-b { padding-left: 4px; }
   .ip-body .pf-mates { grid-template-columns: 1fr; }
@@ -354,7 +357,7 @@ a.pf2-stat:active { transform: translateY(-2px); transition-duration: .1s; }
   .pf2-stat-go, .pf2-stat-ic { display: none; }
 }
 @media (max-width: 640px) {
-  .pf2 { display: flex; flex-direction: column; gap: 20px; }
+  .pf2 { display: flex; flex-direction: column; align-items: stretch; gap: 20px; } /* stretch: each part takes the screen width, not its widest line */
   .pf2-side, .pf2-main { display: contents; }
   .pf2-photo { order: 1; } .pf2-head { order: 2; } .pf2-stats { order: 3; } .pf2-ids { order: 4; } .pf2-box { order: 5; } .pf2-secs, .pf2-note { order: 6; }
   .ip-body .pf2-stats, .pf2-secs, .pf2-note, .ip-body .pf2-ids { margin-top: 0 !important; }
