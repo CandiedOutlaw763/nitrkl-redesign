@@ -758,3 +758,126 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 }
 /* Lawn and Garden header: show the lawns and flowerbeds at the bottom of the official banner */
 .ip-hero[style*="lawngarden-banner"]::before { background-position: center 85%; }
+
+/* ---------- Safety and Security, Planning and Development, Telephone Exchange ---------- */
+.ip-body a.hc-call--mail::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23771D1D' d='M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z'/%3E%3C/svg%3E"); }
+.ip-body .hc-call--mail .hc-call-n { font-size: 16px; white-space: normal; overflow-wrap: anywhere; }
+.ip-body .ss-sos .hc-calls { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+.ip-body .ss-calls a.hc-call { background: #771D1D; }
+.ip-body .ss-calls a.hc-call:hover, .ip-body .ss-calls a.hc-call:focus-visible { background: #A72626; }
+.ip-body .ss-note { max-width: 75ch; margin: 16px 0 0; padding: 12px 16px; border-left: 4px solid #771D1D; border-radius: 0 12px 12px 0; background: #EBEAEA; font-size: 16px; line-height: 1.6; color: #150202; }
+.ip-body .ss-list { margin: 0; }
+.ip-body .ss-list > li { font-size: 16px; line-height: 1.6; color: #150202; }
+
+/* Identity and access: one card for each kind of pass */
+.ip-body .ss-passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ip-body .ss-passes > li::before { content: none; }
+.ip-body .ss-pass { margin: 0; padding: 18px; border: 2px solid #EBEAEA; border-top: 4px solid #771D1D; border-radius: 12px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .ss-pass:hover { transform: translateY(-3px); border-color: #C6C6C6; border-top-color: #771D1D; box-shadow: 0 8px 20px rgba(119, 29, 29, .12); }
+.ip-body h3.ss-pass-t { margin: 0 0 8px; font-size: 16px; line-height: 1.4; color: #771D1D; }
+.ip-body .ss-pass p, .ip-body .ss-pass li { margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #150202; }
+.ip-body .ss-pass ul { margin: 0 0 6px; }
+
+/* Campus rules: numbered tiles */
+.ip-body .ss-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: ssr; }
+.ip-body .ss-rules > li::before { content: counter(ssr); counter-increment: ssr; position: static; display: grid; place-items: center; width: 36px; height: 36px; margin: 0 0 10px; border-radius: 50%; background: #FCDADA; color: #771D1D; font-size: 14px; font-weight: 700; }
+.ip-body .ss-rule { margin: 0; padding: 16px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .ss-rule:hover { transform: translateY(-3px); border-color: #C6C6C6; box-shadow: 0 8px 20px rgba(119, 29, 29, .12); }
+.ip-body h3.ss-rule-t { margin: 0 0 4px; font-size: 16px; line-height: 1.4; color: #150202; }
+.ip-body .ss-rule p { margin: 0; font-size: 14px; line-height: 1.6; color: #150202; }
+
+/* Residential, patrolling, lost and found, awareness: four cards */
+.ip-body .ss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: stretch; }
+.ip-body .ss-card { padding: 18px; border-radius: 12px; background: #EBEAEA; }
+.ip-body .ss-card .cx-h2 { font-size: 20px; }
+
+/* Planning and Development: numbers, divisions, scope */
+.ip-body .pd-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+.ip-body .pd-facts > li::before { content: none; }
+.ip-body .pd-fact { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 16px; border: 2px solid #EBEAEA; border-top: 4px solid #771D1D; border-radius: 12px; background: #fff; }
+.ip-body .pd-fact b { font-size: 24px; line-height: 1.2; color: #771D1D; font-variant-numeric: tabular-nums; }
+.ip-body .pd-fact span { font-size: 14px; line-height: 1.4; color: #150202; }
+.ip-body .pd-divs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ip-body .pd-divs > li::before { content: none; }
+.ip-body .pd-div { margin: 0; padding: 6px 16px; border-radius: 999px; background: #771D1D; color: #fff; font-size: 14px; font-weight: 700; }
+.ip-body .pd-scope { margin: 0; padding: 0; list-style: none; counter-reset: pds; }
+.ip-body .pd-scope > li { position: relative; margin: 0 0 10px; padding: 12px 16px 12px 60px; border: 2px solid #EBEAEA; border-radius: 12px; font-size: 16px; line-height: 1.6; color: #150202; }
+.ip-body .pd-scope > li::before { content: counter(pds); counter-increment: pds; position: absolute; left: 14px; top: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #771D1D; color: #fff; font-size: 14px; font-weight: 700; }
+
+/* Archives: one folder for each building */
+.ip-body .pd-bs { display: grid; gap: 10px; margin-top: 16px; }
+.ip-body .pd-b { min-width: 0; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; }
+.ip-body .pd-b[open] { border-color: #FAAAAA; }
+.ip-body .pd-b-s { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 16px 14px 48px; position: relative; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; color: #150202; }
+.ip-body .pd-b-s::-webkit-details-marker { display: none; }
+.ip-body .pd-b-s::before { content: ""; position: absolute; left: 18px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 3px solid #771D1D; border-bottom: 3px solid #771D1D; transform: rotate(-45deg); transition: transform .25s; }
+.ip-body .pd-b[open] > .pd-b-s::before { transform: rotate(45deg); }
+.ip-body .pd-b-s:hover { background: #FCDADA; border-radius: 10px; }
+.ip-body .pd-b-c { padding: 2px 10px; border-radius: 999px; background: #FCDADA; color: #771D1D; font-size: 12px; font-weight: 700; }
+.ip-body .pd-b-in { padding: 0 16px 16px; }
+/* the shared .cx-t caption rule hides captions; here the caption (Design, Drawing, Documents) is the visible label */
+.ip-body .pd-t caption { position: static !important; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; padding: 12px 0 8px; text-align: left; font-size: 16px; font-weight: 700; color: #771D1D; caption-side: top; }
+.ip-body .pd-t tbody th { text-align: left; font-weight: 600; color: #150202; }
+.ip-body .pd-t .pd-i { width: 48px; text-align: right; color: #606060; font-variant-numeric: tabular-nums; }
+.ip-body .pd-t .pd-k { width: 72px; text-align: center; }
+.ip-body .pd-k { font-size: 12px; font-weight: 700; color: #771D1D; letter-spacing: .04em; }
+.ip-body a.pd-f { color: #771D1D; font-weight: 600; }
+
+/* Projects: photo cards */
+.ip-body .pd-pjs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ip-body .pd-pjs > li { margin: 0; }
+.ip-body .pd-pjs > li::before { content: none; }
+.ip-body .pd-pj { height: 100%; margin: 0; overflow: hidden; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .pd-pj:hover { transform: translateY(-3px); border-color: #C6C6C6; box-shadow: 0 8px 20px rgba(119, 29, 29, .12); }
+.ip-body .pd-pj .pd-pj-p { display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 0; object-fit: cover; background: #EBEAEA; }
+.ip-body .pd-pj figcaption { padding: 12px 14px; font-size: 16px; font-weight: 600; line-height: 1.4; color: #150202; }
+
+/* Telephone Exchange: LIM-1 and LIM-2, and the extension dialler */
+.ip-body .te-lims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ip-body .te-lims > li::before { content: none; }
+.ip-body .te-lim { margin: 0; padding: 18px; border-radius: 12px; background: #FCDADA; }
+.ip-body h3.te-lim-t { margin: 0 0 6px; font-size: 20px; line-height: 1.3; color: #771D1D; }
+.ip-body .te-lim p { margin: 0; font-size: 16px; line-height: 1.6; color: #150202; }
+.ip-body .te-dial { display: grid; gap: 8px; max-width: 520px; margin: 16px 0 0; padding: 18px; border-radius: 12px; background: #771D1D; color: #fff; }
+.ip-body .te-dial[hidden] { display: none; }
+.ip-body .te-dial label { font-size: 14px; font-weight: 700; color: #fff; }
+.ip-body .te-dial input { width: 9ch; padding: 8px 12px; border: 2px solid #fff; border-radius: 8px; background: #fff; color: #150202; font-size: 24px; font-weight: 700; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+#main .te-dial input:focus-visible, #main .te-dial a:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; }
+.ip-body .te-out { margin: 0; font-size: 16px; line-height: 1.6; color: #fff; }
+.ip-body .te-out:empty { display: none; }
+.ip-body .te-out a { color: #fff; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .ip-body .pd-pjs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ip-body .ss-passes, .ip-body .ss-grid, .ip-body .te-lims { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .pd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-body .pd-fact b { font-size: 20px; }
+  .ip-body .ss-note, .ip-body .ss-list > li, .ip-body .pd-scope > li, .ip-body .te-lim p { font-size: 14px; }
+  .ip-body .ss-card .cx-h2, .ip-body h3.te-lim-t { font-size: 16px; }
+  .ip-body .te-dial input { font-size: 20px; }
+  .ip-body .pd-b-in { padding: 0 10px 12px; }
+  .ip-body .pd-t .pd-i { width: 28px; }
+  .ip-body .pd-t .pd-k { width: 48px; }
+}
+@media (max-width: 420px) {
+  .ip-body .pd-pjs { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .pd-fact { padding: 12px; }
+  .ip-body .pd-t tbody td a::after { content: none; }
+  .ip-body .pd-b-in { padding: 0 6px 10px; }
+  .ip-body .pd-t th, .ip-body .pd-t td { padding: 8px 4px; font-size: 14px; }
+  .ip-body .pd-t thead th { font-size: 12px; }
+  .ip-body .pd-t .pd-i { width: 22px; }
+  .ip-body .pd-t .pd-k { width: 40px; font-size: 12px; }
+  .ip-body .pd-t tbody th { overflow-wrap: anywhere; }
+}
+@media print {
+  .te-dial { display: none !important; }
+  .ip-body .ss-pass, .ip-body .ss-rule, .ip-body .ss-card, .ip-body .pd-fact, .ip-body .pd-pj, .ip-body .te-lim { break-inside: avoid; background: none !important; box-shadow: none !important; }
+  .ip-body .pd-b > :not(summary) { display: block !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-body .ss-pass:hover, .ip-body .ss-rule:hover, .ip-body .pd-pj:hover { transform: none; }
+  .ip-body .pd-b-s::before { transition: none; }
+}

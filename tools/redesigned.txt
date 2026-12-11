@@ -654,3 +654,11 @@
 /LawnGarden/Activities/
 /LawnGarden/Documents/
 /LawnGarden/Members/
+/SafetySecurity/
+/SafetySecurity/Members/
+/PlanningDevelopment/About/
+/PlanningDevelopment/Administration/
+/PlanningDevelopment/Archives/
+/PlanningDevelopment/Projects/
+/TelephoneExchange/
+/TelephoneExchange/OurTeam/

@@ -26,7 +26,8 @@
     ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note, " +
     ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details, " +
     ".hc-calls > li, .hc-facts > li, .hc-facs > li, .hc-week > li, .hc-hours > li, .hc-staffs > li, .hc-addr, .hc-notes > li, " +
-    ".lg-duties > li, .lg-evs > li";
+    ".lg-duties > li, .lg-evs > li, " +
+    ".ss-passes > li, .ss-rules > li, .ss-card, .pd-facts > li, .pd-scope > li, .pd-bs > details, .pd-pjs > li, .te-lims > li";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {
@@ -522,10 +523,34 @@
     li.insertAdjacentHTML("afterbegin", '<span class="hc-tag">Today</span>');
   }
 
+  /* Telephone Exchange: type an extension, get the number to dial from outside (rules read from the official text) */
+  function dialler() {
+    var form = $("#teDial");
+    if (!form) return;
+    var input = $("#teExt", form), out = $("#teOut", form);
+    var direct = form.getAttribute("data-direct"), din = form.getAttribute("data-in"), dout = form.getAttribute("data-out");
+    function link(n) { return '<a href="tel:' + n.replace(/[^+\d]/g, "").replace(/^0/, "+91") + '">' + n + "</a>"; }
+    function show() {
+      var v = input.value.replace(/\D/g, "").slice(0, 4);
+      if (v !== input.value) input.value = v;
+      if (!v) { out.textContent = ""; return; }
+      if (v.length < 4) { out.textContent = "Type all four digits."; return; }
+      if (direct.indexOf(v.charAt(0)) < 0) {
+        out.textContent = "Extensions that start with " + v.charAt(0) + " can’t be dialled directly from outside the Institute.";
+        return;
+      }
+      out.innerHTML = "From India: " + link(din + v) + "<br>From overseas: " + link(dout + v);
+    }
+    input.addEventListener("input", show);
+    form.addEventListener("submit", function (e) { e.preventDefault(); show(); });
+    form.hidden = false;
+  }
+
   finder();
   holidays();
   opdNow();
   specialistToday();
+  dialler();
   if ($("#cxList")) hub();
   else if ($("#cxSyl")) syllabus();
   else if ($(".cx-band")) programme();
