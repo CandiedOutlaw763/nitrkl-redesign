@@ -642,3 +642,11 @@
 /Student/Scholarships_Financial_Assistance/
 /Academic/AcademicOffice/
 /Student/Forms/
+/HealthCentre/
+/HealthCentre/Facilities/
+/HealthCentre/Doctors/
+/HealthCentre/Referral/
+/HealthCentre/OPD/
+/HealthCentre/Medical/
+/HealthCentre/OurTeam/
+/HealthCentre/EmergencyContacts/

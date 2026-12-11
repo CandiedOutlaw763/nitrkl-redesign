@@ -24,7 +24,8 @@
   if (io) document.documentElement.classList.add("cx-js");
   var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
     ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note, " +
-    ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details";
+    ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details, " +
+    ".hc-calls > li, .hc-facts > li, .hc-facs > li, .hc-week > li, .hc-hours > li, .hc-staffs > li, .hc-addr, .hc-notes > li";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {
@@ -475,8 +476,55 @@
     box.hidden = false;
   }
 
+  /* Health Centre: times are taken in India Standard Time whatever the visitor's own time zone */
+  function ist() {
+    var d = new Date();
+    return new Date(d.getTime() + (330 + d.getTimezoneOffset()) * 6e4);
+  }
+  function hm(s) { var p = s.split(":"); return +p[0] * 60 + +p[1]; }
+  function clock(m) {
+    var h = Math.floor(m / 60), mm = m % 60, pad = mm < 10 ? "0" : "";
+    if (h === 12 && mm === 0) return "12:00 Noon";
+    return (h % 12 || 12) + ":" + pad + mm + (h < 12 ? " AM" : " PM");
+  }
+  function opdNow() {
+    var box = $("#hcOpen");
+    if (!box) return;
+    var now = ist(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+    var hol = (box.getAttribute("data-holidays") || "").split(" ");
+    var kindOf = function (d) { return d.getDay() === 0 || hol.indexOf(iso(d)) >= 0 ? "holiday" : "week"; };
+    var span = function (k) { return box.getAttribute("data-" + k).split("-").map(hm); };
+    var k = kindOf(now), r = span(k), m = now.getHours() * 60 + now.getMinutes(), msg;
+    if (m >= r[0] && m < r[1]) {
+      box.classList.add("hc-open--on");
+      msg = "<b>Open now</b> <span>until " + clock(r[1]) + " today" + (k === "holiday" ? " (Sunday and holiday hours)" : "") + "</span>";
+    } else {
+      var day = now, when = "today";
+      if (m >= r[0]) { day = new Date(now.getTime() + 864e5); when = "tomorrow"; }
+      var r2 = span(kindOf(day));
+      msg = "<b>Closed now</b> <span>opens at " + clock(r2[0]) + " " + when + "</span>";
+    }
+    box.innerHTML = msg + ' <span class="hc-open-z">India time</span>';
+    box.hidden = false;
+    $$(".hc-hrs").forEach(function (li) {
+      if (li.getAttribute("data-k") === k) {
+        li.classList.add("hc-hrs--today");
+        li.insertAdjacentHTML("afterbegin", '<span class="hc-tag">Today</span>');
+      }
+    });
+  }
+  function specialistToday() {
+    var li = $('.hc-day[data-day="' + ist().getDay() + '"]');
+    if (!li) return;
+    li.classList.add("hc-day--today");
+    li.insertAdjacentHTML("afterbegin", '<span class="hc-tag">Today</span>');
+  }
+
   finder();
   holidays();
+  opdNow();
+  specialistToday();
   if ($("#cxList")) hub();
   else if ($("#cxSyl")) syllabus();
   else if ($(".cx-band")) programme();
