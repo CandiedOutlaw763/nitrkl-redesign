@@ -1,0 +1,137 @@
+[
+ {
+  "year": "2024-25",
+  "programme": "B.Tech.",
+  "offers": 116,
+  "minimum": 3.3,
+  "median": 10.0,
+  "average": 14.15,
+  "maximum": 46.38
+ },
+ {
+  "year": "2024-25",
+  "programme": "M.Tech.",
+  "offers": 28,
+  "minimum": 5.0,
+  "median": 10.0,
+  "average": 12.73,
+  "maximum": 39.71
+ },
+ {
+  "year": "2024-25",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Ph.D.",
+  "offers": 3,
+  "minimum": 7.0,
+  "median": 9.0,
+  "average": 8.33,
+  "maximum": 9.0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "B.Tech.",
+  "offers": 120,
+  "minimum": 3.3,
+  "median": 10.16,
+  "average": 13.13,
+  "maximum": 51.03
+ },
+ {
+  "year": "2023-24",
+  "programme": "M.Tech.",
+  "offers": 41,
+  "minimum": 5.5,
+  "median": 10.0,
+  "average": 12.94,
+  "maximum": 37.33
+ },
+ {
+  "year": "2023-24",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Ph.D.",
+  "offers": 2,
+  "minimum": 21.0,
+  "median": 21.0,
+  "average": 21.0,
+  "maximum": 21.0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "B.Tech.",
+  "offers": 138,
+  "minimum": 3.6,
+  "median": 12.21,
+  "average": 15.93,
+  "maximum": 52.89
+ },
+ {
+  "year": "2022-23",
+  "programme": "M.Tech.",
+  "offers": 54,
+  "minimum": 3.6,
+  "median": 10.0,
+  "average": 11.12,
+  "maximum": 24.0
+ },
+ {
+  "year": "2022-23",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Ph.D.",
+  "offers": 3,
+  "minimum": 9.0,
+  "median": 15.0,
+  "average": 13.0,
+  "maximum": 15.0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ }
+]

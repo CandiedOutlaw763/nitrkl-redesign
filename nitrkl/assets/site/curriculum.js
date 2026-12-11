@@ -27,7 +27,9 @@
     ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details, " +
     ".hc-calls > li, .hc-facts > li, .hc-facs > li, .hc-week > li, .hc-hours > li, .hc-staffs > li, .hc-addr, .hc-notes > li, " +
     ".lg-duties > li, .lg-evs > li, " +
-    ".ss-passes > li, .ss-rules > li, .ss-card, .pd-facts > li, .pd-scope > li, .pd-bs > details, .pd-pjs > li, .te-lims > li";
+    ".ss-passes > li, .ss-rules > li, .ss-card, .pd-facts > li, .pd-scope > li, .pd-bs > details, .pd-pjs > li, .te-lims > li, " +
+    ".dp-quick li, .dp-stats > li, .dp-vm-c, .dp-pgs > li, .dp-evs > li, .dp-pjs > li, .dp-lis > li, .dp-labs > li, .dp-flow > li, " +
+    ".dp-curs > li, .dp-hubs > li, .dp-jump li, .dp-pcs > li, .dp-quote";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {
@@ -546,7 +548,40 @@
     form.hidden = false;
   }
 
+  /* Departments: placement year buttons show one year's table */
+  function placementYears() {
+    $$("[data-dp-years]").forEach(function (box) {
+      var btns = $$("button.dp-yb", box);
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (o) {
+            var on = o === b;
+            o.setAttribute("aria-pressed", on ? "true" : "false");
+            var panel = document.getElementById(o.getAttribute("aria-controls"));
+            if (panel) panel.hidden = !on;
+          });
+        });
+      });
+    });
+  }
+
+  /* Departments: an official /XX/Curriculum/?id= or /XX/Syllabus/?id=&sid= link opens our page for that programme */
+  function deptForward() {
+    var box = $("#dpFwd");
+    if (!box || location.search.length < 2) return;
+    var q = new URLSearchParams(location.search.replace(/amp;/g, "")), id = q.get("id"), sid = q.get("sid");
+    var map = {};
+    try { map = JSON.parse(box.getAttribute("data-map") || "{}"); } catch (e) { return; }
+    if (box.getAttribute("data-kind") === "syllabus" && /^\d+$/.test(id || "") && /^\d+$/.test(sid || "")) {
+      location.replace("/Academic/Syllabus/?id=" + id + "&sid=" + sid);
+    } else if (id && map[id]) {
+      location.replace(map[id]);
+    }
+  }
+
   finder();
+  placementYears();
+  deptForward();
   holidays();
   opdNow();
   specialistToday();

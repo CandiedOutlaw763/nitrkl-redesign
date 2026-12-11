@@ -1,0 +1,164 @@
+[
+ {
+  "year": "2024-25",
+  "programme": "B.Tech.",
+  "offers": 37,
+  "minimum": 5.25,
+  "median": 10.0,
+  "average": 10.9,
+  "maximum": 31.0
+ },
+ {
+  "year": "2024-25",
+  "programme": "B.Tech. M.Tech Dual Degree",
+  "offers": 4,
+  "minimum": 5.5,
+  "median": 6.0,
+  "average": 5.88,
+  "maximum": 6.0
+ },
+ {
+  "year": "2024-25",
+  "programme": "M.Tech.",
+  "offers": 1,
+  "minimum": 6.0,
+  "median": 6.0,
+  "average": 6.0,
+  "maximum": 6.0
+ },
+ {
+  "year": "2024-25",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "B.Tech.",
+  "offers": 39,
+  "minimum": 5.5,
+  "median": 10.0,
+  "average": 11.74,
+  "maximum": 27.62
+ },
+ {
+  "year": "2023-24",
+  "programme": "B.Tech. M.Tech Dual Degree",
+  "offers": 7,
+  "minimum": 5.5,
+  "median": 10.0,
+  "average": 9.12,
+  "maximum": 10.32
+ },
+ {
+  "year": "2023-24",
+  "programme": "M.Tech.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "B.Tech.",
+  "offers": 42,
+  "minimum": 3.6,
+  "median": 11.0,
+  "average": 11.24,
+  "maximum": 32.0
+ },
+ {
+  "year": "2022-23",
+  "programme": "B.Tech. M.Tech Dual Degree",
+  "offers": 9,
+  "minimum": 3.6,
+  "median": 10.0,
+  "average": 9.44,
+  "maximum": 19.0
+ },
+ {
+  "year": "2022-23",
+  "programme": "M.Tech.",
+  "offers": 1,
+  "minimum": 5.5,
+  "median": 5.5,
+  "average": 5.5,
+  "maximum": 5.5
+ },
+ {
+  "year": "2022-23",
+  "programme": "M.Tech.(R)",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ }
+]
