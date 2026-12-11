@@ -23,7 +23,7 @@ from healthcentre import intro, person, sec, testi  # noqa: E402
 
 OFF = "https://www.nitrkl.ac.in"
 LG = "/LawnGarden/"
-PHOTO = "/assets/images/gallery4-hd.webp"  # the big campus tree; the official banner is not in the repo
+PHOTO = "/assets/images/lawngarden-banner.webp"  # the official Lawn and Garden banner (about-banner.jpg on nitrkl.ac.in)
 RELATED = [(LG, "About"), (LG + "Activities/", "Activities"), (LG + "Documents/", "Documents"), (LG + "Members/", "Committee Members")]
 LEAF = ('<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" '
         'd="M20 3c-7.5 0-13 3.6-14.6 9.4-.5 1.8-.5 3.6 0 5.2L3 20l1.4 1.4 2.4-2.4c1.6.5 3.4.5 5.2 0C17.4 17.4 21 12 21 4.5V3h-1zm-8.6 '

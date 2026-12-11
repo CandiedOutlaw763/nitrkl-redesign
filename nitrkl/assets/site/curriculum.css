@@ -756,3 +756,5 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 @media (prefers-reduced-motion: reduce) {
   .ip-body .lg-ev:hover, .ip-body .lg-duty:hover { transform: none; }
 }
+/* Lawn and Garden header: show the lawns and flowerbeds at the bottom of the official banner */
+.ip-hero[style*="lawngarden-banner"]::before { background-position: center 85%; }
