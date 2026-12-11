@@ -25,7 +25,8 @@
   var REVEAL = ".cx-band > *, .cx-lvs > li, .cx-plist > li, .cx-yr-g, .cx-depts > .cx-tile, .cx-sec > .cx-tile, .cx-tiles > li, " +
     ".cx-mods > li, .cx-co, .cx-raw, .cx-note, .cx-read > li, .cx-pn > a, .cx-ranks > li, .cx-gate, .cx-quote, .cx-progs > .cx-tile, .cx-steps > li, .cx-txt > .cx-note, " +
     ".cx-docs > li, .cx-now > li, .cx-rl > li, .cx-people > li, .cx-schs > details, " +
-    ".hc-calls > li, .hc-facts > li, .hc-facs > li, .hc-week > li, .hc-hours > li, .hc-staffs > li, .hc-addr, .hc-notes > li";
+    ".hc-calls > li, .hc-facts > li, .hc-facs > li, .hc-week > li, .hc-hours > li, .hc-staffs > li, .hc-addr, .hc-notes > li, " +
+    ".lg-duties > li, .lg-evs > li";
   function reveal(root) {
     if (!io) return;
     $$(REVEAL, root).forEach(function (el, i) {

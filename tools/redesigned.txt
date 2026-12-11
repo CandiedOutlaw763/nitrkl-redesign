@@ -650,3 +650,7 @@
 /HealthCentre/Medical/
 /HealthCentre/OurTeam/
 /HealthCentre/EmergencyContacts/
+/LawnGarden/
+/LawnGarden/Activities/
+/LawnGarden/Documents/
+/LawnGarden/Members/

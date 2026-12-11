@@ -704,3 +704,55 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 @media (max-width: 760px) {
   .ip-hero[style*="hcbanner"]::before { background-position: 78% 50%; }
 }
+
+/* ---------- Lawn and Garden: About, Activities, Important Documents, Committee Members ---------- */
+.ip-body .lg-p { max-width: 75ch; margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #150202; }
+
+/* What the committee does: numbered tiles */
+.ip-body .lg-duties { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: lgd; }
+.ip-body .lg-duties > li::before { content: counter(lgd, decimal-leading-zero); counter-increment: lgd; position: static; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 0 10px; border-radius: 50%; background: #771D1D; color: #fff; font-size: 14px; font-weight: 700; }
+.ip-body .lg-duty { margin: 0; padding: 16px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; font-size: 16px; line-height: 1.5; color: #150202; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .lg-duty:hover { transform: translateY(-3px); border-color: #C6C6C6; box-shadow: 0 8px 20px rgba(119, 29, 29, .12); }
+
+/* Recent activities: a featured card, then a timeline by year */
+.ip-body .lg-evs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ip-body .lg-evs > li::before { content: none; }
+.ip-body .lg-ev { display: flex; gap: 16px; align-items: flex-start; margin: 0; padding: 16px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.ip-body .lg-ev:hover { transform: translateY(-3px); border-color: #C6C6C6; box-shadow: 0 8px 20px rgba(119, 29, 29, .12); }
+.ip-body .lg-ev .lg-ev-p { flex: none; width: 96px; height: 96px; max-width: none; padding: 0; border: 0; border-radius: 50%; object-fit: cover; background: #EBEAEA; box-shadow: 0 0 0 3px #fff, 0 0 0 4px #FAAAAA; }
+.ip-body .lg-ev-p--none { display: grid; place-items: center; background: #FCDADA; color: #771D1D; }
+.ip-body .lg-ev-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ip-body .lg-ev-t { margin: 0; font-size: 16px; line-height: 1.4; color: #150202; }
+.ip-body .lg-ev time { font-size: 14px; font-weight: 600; color: #771D1D; }
+.ip-body .lg-ev p { margin: 0; font-size: 14px; line-height: 1.6; color: #150202; }
+.ip-body a.lg-ev-pdf { align-self: flex-start; margin-top: 4px; color: #771D1D; font-size: 14px; font-weight: 600; }
+.ip-body a.lg-ev-pdf:hover { color: #A72626; }
+.ip-body .lg-ev-pdf abbr { text-decoration: none; font-size: 12px; font-weight: 700; padding: 0 4px; border: 1.5px solid #A72626; border-radius: 4px; margin-left: 4px; }
+.ip-body .lg-ev--feat { padding: 20px; border-color: #FCDADA; background: #FCDADA; }
+.ip-body .lg-ev--feat .lg-ev-p { width: 120px; height: 120px; }
+.ip-body .lg-ev--feat .lg-ev-t { font-size: 20px; }
+.ip-body .lg-tl { position: relative; margin: 24px 0 0; padding-left: 28px; }
+.ip-body .lg-tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: #FAAAAA; }
+.ip-body .lg-yr-g + .lg-yr-g { margin-top: 20px; }
+.ip-body h3.lg-yr { position: relative; margin: 0 0 10px; font-size: 20px; line-height: 1.3; color: #771D1D; }
+.ip-body h3.lg-yr::before { content: ""; position: absolute; left: -27px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border: 3px solid #771D1D; border-radius: 50%; background: #fff; }
+
+@media (max-width: 760px) {
+  .ip-body .lg-p { font-size: 14px; }
+  .ip-body .lg-duty { font-size: 14px; }
+  .ip-body .lg-ev .lg-ev-p { width: 72px; height: 72px; }
+  .ip-body .lg-ev--feat .lg-ev-p { width: 88px; height: 88px; }
+  .ip-body .lg-ev--feat .lg-ev-t { font-size: 16px; }
+  .ip-body h3.lg-yr { font-size: 16px; }
+}
+@media (max-width: 420px) {
+  .ip-body .lg-ev { flex-direction: column; }
+  .ip-body .lg-tl { padding-left: 22px; }
+  .ip-body h3.lg-yr::before { left: -21px; }
+}
+@media print {
+  .ip-body .lg-ev, .ip-body .lg-duty { break-inside: avoid; background: none !important; box-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ip-body .lg-ev:hover, .ip-body .lg-duty:hover { transform: none; }
+}
