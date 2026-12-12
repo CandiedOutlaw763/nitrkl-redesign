@@ -1132,3 +1132,5 @@
 /CIC/FMS/
 /CIC/Team/
 /CDET/
+/PAIR/Index.html/
+/PAIR/Conclave2026/index.html/
