@@ -22,6 +22,11 @@ CENTRES = {
             "The Centre for Bioinformatics and Computational Biology at NIT Rourkela, funded by the Department of "
             "Biotechnology, analyses transcriptome, proteome and microbiome data for disease biomarkers and drugs.",
             "NIT Rourkela, Bioinformatics, Computational Biology, DBT, big data, genomics, proteomics, drug design"),
+    "CVPR": ("Computer Vision & Pattern Recognition", "/assets/images/gallery9-hd.webp",
+             "Industry-oriented research in computer vision and pattern recognition, taken into real-world use.",
+             "The Centre for Computer Vision and Pattern Recognition at NIT Rourkela researches visual surveillance, "
+             "biomedical imaging, biometrics, robotic vision and scene understanding.",
+             "NIT Rourkela, Computer Vision, Pattern Recognition, CVPR, surveillance, biometrics, biomedical imaging, datasets"),
 }
 
 
@@ -56,6 +61,8 @@ def rich(s):
             out.append("<br/>")
         elif tag == "a":
             href = re.search(r'href="([^"]+)"', tok)
+            if not close and out and not out[-1].endswith((">", " ")):  # "...available here.<a>View" reads as two words
+                out.append(" ")
             out.append('<a href="%s">' % esc(cdc.site_path(href.group(1)) or href.group(1)) if not close and href else
                        "</a>" if close else "")
     html = "".join(out)
@@ -101,8 +108,9 @@ def body(name):
             cls = "cx-people cx-people--lead" if first_people and len(payload) == 1 else "cx-people"
             first_people = False
             out.append(sec(sid, head, '<ul class="%s">%s</ul>' % (cls, "".join(person(*c, have) for c in payload))))
-        elif re.fullmatch(r'<ul class="dp-list">(<li>[^<]*</li>)+</ul>', payload):  # a plain list of topics: tags
-            out.append(sec(sid, head, '<ul class="cor-tags">%s</ul>' % payload[len('<ul class="dp-list">'):-len("</ul>")]))
+        elif re.fullmatch(r'(<ul class="dp-list">(<li>[^<]{1,60}</li>)+</ul>)+', payload):
+            # plain lists of short topics (some pages split one list into two columns): one row of tags
+            out.append(sec(sid, head, '<ul class="cor-tags">%s</ul>' % "".join(re.findall(r"<li>[^<]*</li>", payload))))
         else:
             out.append(sec(sid, head, '<div class="cx-txt">%s</div>' % payload))
     return "".join(out)

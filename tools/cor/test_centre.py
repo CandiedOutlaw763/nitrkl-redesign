@@ -45,6 +45,27 @@ class Bioinformatics(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<li>", self.B[self.B.index("cor-tags"):])), 5)
 
 
+class ComputerVision(unittest.TestCase):
+    B = body("CVPR")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Computer Vision &amp; Pattern Recognition", "Image has become convenient input",
+            "integrating the developed methods with real world applications.", ">Research Focus</h2>",
+            "<li>Visual Surveillance</li>", "<li>Action, Event, and Emotion Recognition</li>", "<li>Video Summarization</li>",
+            "<li>Semantic Scene Segmentation</li>", ">Activities</h2>", "sponsored by SERB, Sept 2014 - Sept 2016.",
+            "[ICACNI]", ">Datasets</h2>", 'available here. <a href="https://website.nitrkl.ac.in/CS/Datasets.aspx">View Datasets</a>',
+            ">Principal Investigator and Coordinator</h2>", "Banshidhar Majhi",
+            ">Co-Principal Investigators &amp; Co-Coordinators</h2>", "Samit Ari", "Bibhuti Bhusan Biswal", "Sambit Bakshi"])
+
+    def test_counts(self):
+        # the official two-column Research Focus becomes one row of 9 tags
+        tags = self.B[self.B.index('<ul class="cor-tags">'):]
+        self.assertEqual(len(re.findall(r"<li>", tags[:tags.index("</ul>")])), 9)
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 14)
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), 15)  # the PI's number twice, as official
+
+
 class Shared(unittest.TestCase):
     def test_photos_are_local(self):
         for name in centre.CENTRES:
@@ -55,7 +76,7 @@ class Shared(unittest.TestCase):
         for name, (title, *_rest) in centre.CENTRES.items():
             s = centre.page(name)
             self.assertEqual(s.count("<h1"), 1, name)
-            self.assertIn("<title>%s | NIT Rourkela</title>" % title, s)
+            self.assertIn("<title>%s | NIT Rourkela</title>" % centre.esc(title), s)
             self.assertIn('href="https://www.nitrkl.ac.in/Academic/%s/"' % name, s)
             ids = re.findall(r'\bid="([^"]+)"', s)
             self.assertEqual(len(ids), len(set(ids)), name)
