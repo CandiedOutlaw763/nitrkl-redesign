@@ -21,7 +21,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "nitrkl")
 LIST = os.path.join(ROOT, "tools", "redesigned.txt")
 
-from shell import esc, wrap  # noqa: E402
+from shell import base_page, esc, wrap  # noqa: E402
 from academic import finder, initials, words  # noqa: E402
 from healthcentre import sec, tel  # noqa: E402
 from lawngarden import in_git  # noqa: E402
@@ -33,8 +33,9 @@ DEPTS = [("BM", "Biotechnology and Medical Engineering"), ("CE", "Civil Engineer
          ("FP", "Food Process Engineering"), ("ID", "Industrial Design"), ("MA", "Mathematics"),
          ("ME", "Mechanical Engineering"), ("MM", "Metallurgical and Materials Engineering"), ("MN", "Mining Engineering"),
          ("PH", "Physics and Astronomy")]
+SCIENCE = [("CY", "Chemistry"), ("ER", "Earth and Atmospheric Sciences"), ("LS", "Life Science")]  # MA and PH are in DEPTS
 OTHER = [("PA", "Planning and Architecture")]  # its own entry in the Departments menu, not part of the Engineering hub
-ALL = DEPTS + OTHER
+ALL = DEPTS + SCIENCE + OTHER
 NAME = dict(ALL)
 PHOTO = {"PA": "ar"}
 # pages whose old copy is not a usable shell (the old crawl saved PA About as a "503 Error" page): built on the department home's shell
@@ -1134,39 +1135,54 @@ HUB_ICONS = {"BM": "bme", "CE": "ce", "CH": "ce-icon", "CR": "ce-icon2", "CS": "
              "MA": "dicon4", "ME": "me", "MM": "mme", "MN": "me-icon", "PH": "dicon5"}
 
 
-def hub_official():
-    with open(os.path.join(HERE, "official", "Engineering.html"), encoding="utf8") as f:
+HUB_PAGES = ["Engineering", "Science"]
+
+
+def hub_official(name="Engineering"):
+    with open(os.path.join(HERE, "official", name + ".html"), encoding="utf8") as f:
         return f.read()
 
 
-def hub_page():
-    s = hub_official()
-    intro = words(re.search(r'<div class="item-content">\s*<h2>.*?</h2>(.*?)</div>', s, flags=re.S).group(1))
+def hub_parts(name):
+    """The official hub page of a Departments group. Engineering and Science have different layouts; both are read."""
+    s = hub_official(name)
+    intro = words(re.search(r'<div class="(?:item|about)-content">\s*<h2>.*?</h2>(.*?)</div>', s, flags=re.S).group(1))
     depts = [(h.strip("/"), words(n)) for h, n in re.findall(r'<a href="(/[A-Z]{2}/)">\s*<div class="icon-box">.*?<h5>(.*?)</h5>', s, flags=re.S)]
+    depts = depts or [(h.strip("/"), words(n)) for h, n in re.findall(r'<h4>\s*<a href="(/[A-Z]{2}/)">(.*?)</a>', s, flags=re.S)]
     glance = [(words(n), words(l)) for n, l in re.findall(r'<div class="item">\s*<h3>(.*?)</h3>(.*?)</div>', s, flags=re.S)]
+    glance = glance or [(words(n), words(l)) for n, l in
+                        re.findall(r'<div class="item">\s*<h5>(.*?)</h5>\s*<div class="desc">(.*?)</div>', s, flags=re.S)]
     quote = re.search(r'<div class="message-content">(.*?)</div>\s*<h4>(.*?)</h4>', s, flags=re.S)
+    img = re.search(r'<img src="(/assets/images/[a-z]+-about\.jpg)"', s)
+    return {"intro": intro, "depts": depts, "glance": glance, "photo": pic(img.group(1)) if img else None,
+            "quote": (words(quote.group(1)), words(quote.group(2)).lstrip("-– ").strip()) if quote else None}
+
+
+def hub_page(name="Engineering"):
+    h = hub_parts(name)
     cards = []
-    for code, name in depts:
-        h = home_parts(code)
-        fac = next((n for t, n, l in h["stats"] if "facult" in l.lower()), None)
+    for code, dname in h["depts"]:
+        hp = home_parts(code)
+        fac = next((n for t, n, l in hp["stats"] if "facult" in l.lower()), None)
         ph = dept_photo(code, 1)
         cards.append('<li><a class="dp-hub" href="/%s/">%s<span class="dp-hub-b"><b class="dp-hub-n">%s</b>'
                      '<span class="dp-hub-m">%s</span><span class="dp-hub-go">Visit the department <i class="bi bi-arrow-right" aria-hidden="true"></i>'
                      '</span></span></a></li>'
                      % (code, '<img class="dp-hub-p" src="%s" alt="" width="480" height="270" loading="lazy" decoding="async"/>' % ph if ph else "",
-                        esc(name), plural(int(fac), "faculty member") if fac and fac.isdigit() else "&nbsp;"))
-    photo = pic("/assets/images/engineering-about.jpg")
-    out = ('<section class="cx-sec dp-about" aria-labelledby="dpHubA"><h2 class="cx-h2" id="dpHubA">Engineering at NIT Rourkela</h2>'
-           '<div class="dp-about-g"><div class="cx-txt dp-txt"><p>%s</p></div>%s</div></section>'
-           % (esc(intro), '<figure class="dp-fig"><img src="%s" alt="" width="640" height="420" loading="lazy" decoding="async"/></figure>'
+                        esc(dname), plural(int(fac), "faculty member") if fac and fac.isdigit() else "&nbsp;"))
+    photo = h["photo"]
+    out = ('<section class="cx-sec dp-about" aria-labelledby="dpHubA"><h2 class="cx-h2" id="dpHubA">%s at NIT Rourkela</h2>'
+           '<div class="dp-about-g%s"><div class="cx-txt dp-txt"><p>%s</p></div>%s</div></section>'
+           % (esc(name), "" if photo else " dp-about-g--solo", esc(h["intro"]),
+              '<figure class="dp-fig"><img src="%s" alt="" width="640" height="420" loading="lazy" decoding="async"/></figure>'
               % photo if photo else ""))
-    out += sec("dpHubG", "Engineering @ NITR at a glance", '<ul class="dp-stats dp-stats--4">%s</ul>' % "".join(
-        '<li><b>%s</b><span>%s</span></li>' % (esc(n), esc(l)) for n, l in glance))
+    out += sec("dpHubG", "%s @ NITR at a glance" % name, '<ul class="dp-stats dp-stats--4">%s</ul>' % "".join(
+        '<li><b>%s</b><span>%s</span></li>' % (esc(n), esc(l)) for n, l in h["glance"]))
     out += sec("dpHubD", "Departments", '<ul class="dp-hubs">%s</ul>' % "".join(cards))
-    if quote:
+    if h["quote"]:
         out += ('<figure class="dp-quote dp-quote--wide"><blockquote><p>%s</p></blockquote><figcaption>%s</figcaption></figure>'
-                % (esc(words(quote.group(1))), esc(words(quote.group(2)).lstrip("-– ").strip())))
-    return out, intro, len(depts)
+                % (esc(h["quote"][0]), esc(h["quote"][1])))
+    return out, h["intro"], h["depts"]
 
 
 # ---------------- build ----------------
@@ -1233,10 +1249,15 @@ def build_dept(d):
 
 
 def build_hub():
-    body, intro, n = hub_page()
-    lede = "%d departments, from Biotechnology and Medical Engineering to Physics and Astronomy." % n
-    return {"/Academic/Engineering/": wrap("/Academic/Engineering/", "Engineering", "Engineering at NIT Rourkela: " + intro, lede, body,
-                                           source=OFF + "/Academic/Engineering/", photo=pic("/assets/images/engineering-about.jpg"))}
+    out = {}
+    for name in HUB_PAGES:
+        body, intro, depts = hub_page(name)
+        lede = "%d departments, from %s to %s." % (len(depts), NAME[depts[0][0]], NAME[depts[-1][0]])
+        base = "/Academic/%s/" % name
+        out[base] = wrap(base, name, "%s at NIT Rourkela: %s" % (name, intro), lede, body, source=OFF + base, photo=hub_parts(name)["photo"],
+                         crumb=None if "<li>Departments</li>" in base_page(base) else  # Science's old copy lacks Academic / Departments
+                         '<li>Academic</li><li>Departments</li><li aria-current="page">%s</li>' % esc(name))
+    return out
 
 
 def write(pages):

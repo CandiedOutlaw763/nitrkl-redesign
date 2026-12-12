@@ -1,11 +1,11 @@
 """Save the official department pages (the part between the header and the footer) to official/<DEPT>/<Page>.html.
 
-python tools/departments/fetch.py [pages|more|seminars|placement] [DEPT ...]
+python tools/departments/fetch.py [pages|more|seminars|placement|hubs] [DEPT ...]
 """
 import os, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEPTS = ["BM", "CE", "CH", "CR", "CS", "EC", "EE", "FP", "ID", "MA", "ME", "MM", "MN", "PH", "PA"]
+DEPTS = ["BM", "CE", "CH", "CR", "CS", "EC", "EE", "FP", "ID", "MA", "ME", "MM", "MN", "PH", "PA", "CY", "ER", "LS"]
 PAGES = ["", "About", "AcademicProgram", "CuricullaSyllabi", "Curriculum", "Syllabus", "Laboratory", "ResearchGroup",
          "Projects", "ClosedProjects", "CEPs", "CloseCEPs", "Conferences", "ClosedConferences", "Workshops",
          "ClosedWorkshops", "Seminars", "ClosedSeminars", "Faculty", "Staffs", "ResearchScholars"]
@@ -51,6 +51,20 @@ def main(depts):
             open(out, "w", encoding="utf8", newline="\n").write(s)
             print(d, p or "index", len(s), flush=True)
             time.sleep(0.4)
+
+
+HUBS = ["Engineering", "Science"]
+
+
+def hubs(names):
+    """The Departments hub pages (/Academic/Engineering/, /Academic/Science/) as official/<Name>.html."""
+    for n in [x for x in names if x in HUBS] or HUBS:
+        out = os.path.join(HERE, "official", n + ".html")
+        if os.path.exists(out) and os.path.getsize(out) > 0:
+            continue
+        s = body(get("https://www.nitrkl.ac.in/Academic/%s/" % n))
+        open(out, "w", encoding="utf8", newline="\n").write(s)
+        print(n, len(s), flush=True)
 
 
 def more_pages(depts):
@@ -128,5 +142,5 @@ def placement(depts):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    step = args.pop(0) if args and args[0] in ("pages", "more", "seminars", "placement") else "pages"
-    {"pages": main, "more": more_pages, "seminars": seminar_details, "placement": placement}[step](args or DEPTS)
+    step = args.pop(0) if args and args[0] in ("pages", "more", "seminars", "placement", "hubs") else "pages"
+    {"pages": main, "more": more_pages, "seminars": seminar_details, "placement": placement, "hubs": hubs}[step](args or DEPTS)

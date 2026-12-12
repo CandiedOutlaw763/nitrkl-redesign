@@ -49,6 +49,7 @@ class Pages(unittest.TestCase):
             for p, *_ in D.PAGES:
                 self.assertIn(D.url(d, p), have)
         self.assertIn("/Academic/Engineering/", have)
+        self.assertIn("/Academic/Science/", have)
 
     def test_ids_unique_and_no_leftovers(self):
         for d, _ in D.ALL:
@@ -73,7 +74,7 @@ class Pages(unittest.TestCase):
 
     def test_images_are_tracked_with_exact_case(self):
         have = tracked()
-        bases = ["/Academic/Engineering/"] + [D.url(d, p) for d, _ in D.ALL for p, *_ in D.PAGES]
+        bases = ["/Academic/Engineering/", "/Academic/Science/"] + [D.url(d, p) for d, _ in D.ALL for p, *_ in D.PAGES]
         for base in bases:
             s = page(base)
             srcs = re.findall(r'<img[^>]+src="(/[^"]+)"', body(base))
@@ -211,6 +212,15 @@ class Data(unittest.TestCase):
         self.assertIn("/media/assets/images/slides/DepartmentSlides/ar-", page("/PA/"))
         self.assertIn('<link rel="canonical" href="https://www.nitrkl.ac.in/PA/About"/>', page("/PA/About/"))
         self.assertIn('<a href="/PA/">Planning and Architecture</a>', page("/PA/About/"))
+
+    def test_science_hub(self):
+        b = body("/Academic/Science/")
+        self.assertEqual(re.findall(r'<a class="dp-hub" href="/([A-Z]{2})/"', b), ["CY", "ER", "LS", "MA", "PH"])
+        for n in ("354 +", "388 +", "384 +", "86 +", "Carl Sagan"):
+            self.assertIn(n, b)
+        self.assertIn("5 departments, from Chemistry to Physics and Astronomy.", page("/Academic/Science/"))
+        self.assertIn("<title>Science | NIT Rourkela</title>", page("/Academic/Science/"))
+        self.assertIn('<li>Academic</li><li>Departments</li><li aria-current="page">Science</li>', page("/Academic/Science/"))
 
     def test_hub(self):
         b = body("/Academic/Engineering/")
