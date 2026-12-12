@@ -1246,3 +1246,8 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
   .ip-body .cdc-msg-t p { font-size: 14px; }
   #main .ip-body h3.cdc-h3 { font-size: 16px !important; }
 }
+/* Student Activity Centre: the four society tiles */
+.ip-body .sac-socs a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 2px 12px; }
+.ip-body .sac-socs i.bi { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; background: #FCDADA; color: #771D1D; }
+.ip-body .sac-txt p, .ip-body .sac-txt .dp-list > li { font-size: 16px; line-height: 1.7; color: #150202; }
+@media (max-width: 900px) { .ip-body .sac-txt p, .ip-body .sac-txt .dp-list > li { font-size: 14px; } }

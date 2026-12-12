@@ -50,12 +50,14 @@ def card(block):
     nm = re.search(r'<div class="desc">(.*?)</div>', block, flags=re.S) or re.search(r'<span class="name">(.*?)</span>',
                                                                                       block, flags=re.S)
     href = re.search(r'href="([^"]+)"', nm.group(1))
-    lines = [("d", words(d)) for d in re.findall(r'<span class="designation">(.*?)</span>', block, flags=re.S)]
-    for d in re.findall(r'<div class="designation">(.*?)</div>', block, flags=re.S):
+    lines = []
+    for _, d in re.findall(r'<(span|div) class="designation">(.*?)</\1>', block, flags=re.S):
         t = words(d).strip()
         if not t.strip("- "):
             continue
-        if "fa-envelope" in d:
+        if "<br" in d:  # an address written over several lines
+            lines += [("d", words(x).strip()) for x in re.split(r"<br\s*/?>", d) if words(x).strip()]
+        elif "fa-envelope" in d:
             lines.append(("mail", t.replace("[at]", "@")))
         elif "fa-fax" in d:
             lines.append(("fax", t))

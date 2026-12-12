@@ -1117,3 +1117,9 @@
 /CDC/Statistics/
 /CDC/PlacementStatistics/
 /CDC/ContactUs/
+/SAC/
+/SAC/TE/
+/SAC/GS/
+/SAC/FM/
+/SAC/LC/
+/SAC/Events/
