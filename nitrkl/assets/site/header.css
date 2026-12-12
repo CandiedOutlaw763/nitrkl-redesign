@@ -202,12 +202,14 @@
 .mainnav .mega-col .mega-h a { text-decoration: none; }
 .mainnav .mega-col .mega-h + ul + .mega-h { margin-top: 28px; }
 .mainnav .mega-col ul li a,
+.mainnav .mega-col ul li .mega-txt,
 .mainnav .gz-nav-dropdown li a {
   display: block; padding: 6px 0; font-size: var(--t-p1); text-decoration: none; color: rgba(255,255,255,.92);
   transition: color .2s, transform .3s var(--ease);
 }
 .mainnav .gz-nav-dropdown li a { padding: 9px 24px; }
 .mainnav .mega-col ul li a:hover,
+.mainnav .mega-col ul li .mega-txt:hover,
 .mainnav .gz-nav-dropdown li a:hover,
 .mainnav .mega-col ul li a:focus-visible,
 .mainnav .gz-nav-dropdown li a:focus-visible { color: var(--white); text-decoration: underline; transform: translateX(4px); }
@@ -267,16 +269,20 @@
 
   /* Links: a small arrow slides in ahead of the one under the pointer or keyboard */
   .mainnav .mega-col ul li a,
+  .mainnav .mega-col ul li .mega-txt,
   .mainnav .gz-nav-dropdown li a { position: relative; }
   .mainnav .mega-col ul li a::before,
+  .mainnav .mega-col ul li .mega-txt::before,
   .mainnav .gz-nav-dropdown li a::before {
     content: ""; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px;
     border-top: 2px solid var(--cin-4); border-right: 2px solid var(--cin-4);
     transform: rotate(45deg); opacity: 0; transition: opacity .2s, left .3s var(--ease);
   }
-  .mainnav .mega-col ul li a::before { left: -14px; }
+  .mainnav .mega-col ul li a::before,
+  .mainnav .mega-col ul li .mega-txt::before { left: -14px; }
   .mainnav .gz-nav-dropdown li a::before { left: 8px; }
   .mainnav .mega-col ul li a:hover::before,
+  .mainnav .mega-col ul li .mega-txt:hover::before,
   .mainnav .mega-col ul li a:focus-visible::before { opacity: 1; left: -10px; }
   .mainnav .gz-nav-dropdown li a:hover::before,
   .mainnav .gz-nav-dropdown li a:focus-visible::before { opacity: 1; left: 12px; }
@@ -308,12 +314,15 @@
   .mainnav .mega-name::after { background: linear-gradient(90deg, var(--cin-2), transparent); }
   .mainnav .mega-col .mega-h { border-bottom-color: var(--linen); }
   .mainnav .mega-col ul li a,
+  .mainnav .mega-col ul li .mega-txt,
   .mainnav .gz-nav-dropdown li a { color: var(--ink); }
   .mainnav .mega-col ul li a:hover,
+  .mainnav .mega-col ul li .mega-txt:hover,
   .mainnav .mega-col ul li a:focus-visible,
   .mainnav .gz-nav-dropdown li a:hover,
   .mainnav .gz-nav-dropdown li a:focus-visible { color: var(--cin); }
   .mainnav .mega-col ul li a::before,
+  .mainnav .mega-col ul li .mega-txt::before,
   .mainnav .gz-nav-dropdown li a::before { border-color: var(--cin-2); }
   /* Research, Alumni and Resources: their links light up as the mega panels' do (key colour,
      underline, arrow, a small nudge), with no tinted bar behind */
@@ -339,7 +348,8 @@
   .mainnav .mega-name { display: none; }
   .mainnav .mega-row,
   .mainnav .mega-row:has(.mega-col:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); padding-block: 24px 28px; }
-  .mainnav .mega-col ul li a { padding-block: 4px; }
+  .mainnav .mega-col ul li a,
+  .mainnav .mega-col ul li .mega-txt { padding-block: 4px; }
   .mainnav .mega-col .mega-h + ul + .mega-h { margin-top: 20px; }
   /* Never taller than the screen below the stuck bar; a long panel scrolls inside itself */
   .mainnav .mega { max-height: calc(100svh - var(--nav-h) - 16px); overflow-y: auto; overscroll-behavior: contain; }
@@ -380,11 +390,13 @@
   nav.mainnav .mega,
   nav.mainnav .gz-nav-dropdown { color: var(--ink); }
   nav.mainnav .mega-col ul li a,
+  nav.mainnav .mega-col ul li .mega-txt,
   nav.mainnav .gz-nav-dropdown li a { color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mainnav .mega-col ul li a::before,
+  .mainnav .mega-col ul li .mega-txt::before,
   .mainnav .gz-nav-dropdown li a::before,
   .mainnav::before { transition: none; }
 }
@@ -452,6 +464,3 @@
   .mainnav,
   .site-header .mast-search { display: none !important; }
 }
-/* A menu entry with no page behind it (Central Workshop): the links' size and spacing, the panel's text colour, no hover */
-.mainnav .mega-col ul li .mega-txt { display: block; padding: 6px 0; font-size: var(--t-p1); }
-@media (min-width: 1101px) { .mainnav .mega-col ul li .mega-txt { padding-block: 4px; } }
