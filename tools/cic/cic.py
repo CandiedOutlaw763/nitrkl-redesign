@@ -134,7 +134,7 @@ def hpc_body():
     for sl, item, lines in hpc_items():
         lis = "".join('<li><span>%s</span>%s</li>' % (esc(t), '<b class="cic-q"><span class="cx-vh">Quantity </span>%d</b>' % q
                                                       if q is not None else "") for t, q in lines)
-        cards.append('<li class="cic-item"><span class="cic-sl" aria-hidden="true">%s</span><h3 class="cic-item-t">%s</h3>'
+        cards.append('<li class="cic-item"><span class="cic-sl" aria-hidden="true">%s</span><h2 class="cic-item-t">%s</h2>'
                      '<ul class="cic-lines">%s</ul></li>' % (esc(sl), esc(item), lis))
     return main_part('<p class="dp-hint">The numbers on the right are quantities, as given on the official page.</p>'
                '<ol class="cic-items">%s</ol>' % "".join(cards))

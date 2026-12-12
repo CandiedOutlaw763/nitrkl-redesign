@@ -1261,7 +1261,7 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .cic-items > li::before, .ip-body .cic-lines > li::before { content: none; }
 .ip-body .cic-item { position: relative; margin: 0; max-width: none; padding: 18px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; }
 .ip-body .cic-sl { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FCDADA; color: #771D1D; font-size: 12px; font-weight: 700; }
-#main .ip-body h3.cic-item-t { margin: 0 40px 10px 0 !important; font-size: 16px !important; line-height: 1.4; color: #771D1D; }
+#main .ip-body h2.cic-item-t { margin: 0 40px 10px 0 !important; font-size: 16px !important; line-height: 1.4; color: #771D1D; }
 .ip-body .cic-lines { margin: 0; padding: 0; list-style: none; }
 .ip-body .cic-lines > li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; max-width: none; padding: 6px 0; border-top: 1px solid #EBEAEA; font-size: 14px; line-height: 1.5; color: #150202; }
 .ip-body .cic-lines > li:first-child { border-top: 0; }
