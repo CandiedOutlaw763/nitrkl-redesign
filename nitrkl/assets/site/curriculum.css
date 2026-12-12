@@ -1251,3 +1251,35 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .sac-socs i.bi { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; background: #FCDADA; color: #771D1D; }
 .ip-body .sac-txt p, .ip-body .sac-txt .dp-list > li { font-size: 16px; line-height: 1.7; color: #150202; }
 @media (max-width: 900px) { .ip-body .sac-txt p, .ip-body .sac-txt .dp-list > li { font-size: 14px; } }
+/* Computer and Informatics Centre: section and form tiles, infrastructure facts, HPC item cards, nested lists, lab figures */
+.ip-body .cic-tiles a, .ip-body .cic-forms a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 2px 12px; }
+.ip-body .cic-tiles i.bi, .ip-body .cic-forms i.bi { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; background: #FCDADA; color: #771D1D; }
+.ip-body .cic-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ip-body .cic-facts > li { margin: 0; max-width: none; padding: 14px 16px 14px 18px; border-left: 4px solid #A72626; border-radius: 0 10px 10px 0; background: #EBEAEA; font-size: 16px; line-height: 1.5; color: #150202; }
+.ip-body .cic-facts > li::before { content: none; }
+.ip-body .cic-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; align-items: start; }
+.ip-body .cic-items > li::before, .ip-body .cic-lines > li::before { content: none; }
+.ip-body .cic-item { position: relative; margin: 0; max-width: none; padding: 18px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; }
+.ip-body .cic-sl { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #FCDADA; color: #771D1D; font-size: 12px; font-weight: 700; }
+#main .ip-body h3.cic-item-t { margin: 0 40px 10px 0 !important; font-size: 16px !important; line-height: 1.4; color: #771D1D; }
+.ip-body .cic-lines { margin: 0; padding: 0; list-style: none; }
+.ip-body .cic-lines > li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; max-width: none; padding: 6px 0; border-top: 1px solid #EBEAEA; font-size: 14px; line-height: 1.5; color: #150202; }
+.ip-body .cic-lines > li:first-child { border-top: 0; }
+.ip-body .cic-q { flex: 0 0 auto; min-width: 28px; padding: 0 8px; border-radius: 999px; background: #771D1D; color: #fff; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.ip-body .cic-txt > p, .ip-body .cic-txt li { font-size: 16px; line-height: 1.7; color: #150202; }
+.ip-body .cic-list .cic-list { margin: 6px 0 4px; }
+.ip-body .cic-cols { columns: 2; column-gap: 32px; }
+.ip-body .cic-cols > li { break-inside: avoid; }
+.ip-body .cic-txt a { color: #771D1D; font-weight: 600; }
+.ip-body .cic-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ip-body .cic-figs > li { margin: 0; max-width: none; padding: 16px; border-radius: 12px; background: #771D1D; color: #fff; text-align: center; }
+.ip-body .cic-figs > li::before { content: none; }
+.ip-body .cic-figs b { display: block; font-size: 36px; line-height: 1.1; }
+.ip-body .cic-figs span { font-size: 14px; }
+.ip-body .cic-t tbody th { padding: 10px 12px; border-top: 1px solid #EBEAEA; font-weight: 600; text-align: left; vertical-align: top; color: #150202; }
+@media (max-width: 900px) {
+  .ip-body .cic-facts, .ip-body .cic-items { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .cic-facts > li, .ip-body .cic-txt > p, .ip-body .cic-txt li { font-size: 14px; }
+  .ip-body .cic-cols { columns: 1; }
+  .ip-body .cic-figs b { font-size: 24px; }
+}

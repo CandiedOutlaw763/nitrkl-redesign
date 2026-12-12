@@ -1123,3 +1123,11 @@
 /SAC/FM/
 /SAC/LC/
 /SAC/Events/
+/CIC/
+/CIC/Infrastructure/
+/CIC/HPC/
+/CIC/Network/
+/CIC/DataCentre/
+/CIC/Laboratory/
+/CIC/FMS/
+/CIC/Team/
