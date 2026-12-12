@@ -562,6 +562,12 @@
           });
         });
       });
+      /* CDC: an official /CDC/PlacementStatistics/?id=2023-24 link opens on that year */
+      var key = box.getAttribute("data-dp-query");
+      if (key && location.search.length > 1) {
+        var want = new URLSearchParams(location.search.replace(/amp;/g, "")).get(key);
+        btns.forEach(function (b) { if (want && b.getAttribute("data-year") === want) b.click(); });
+      }
     });
   }
 

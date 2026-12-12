@@ -1111,3 +1111,9 @@
 /Hall/HallsofResidence/
 /CAT/
 /EAA/
+/CDC/
+/CDC/Message/
+/CDC/AdministrativeStaff/
+/CDC/Statistics/
+/CDC/PlacementStatistics/
+/CDC/ContactUs/
