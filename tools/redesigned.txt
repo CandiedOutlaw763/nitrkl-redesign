@@ -1134,3 +1134,4 @@
 /CDET/
 /PAIR/Index.html/
 /PAIR/Conclave2026/index.html/
+/Academic/BIC/

@@ -1438,3 +1438,18 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .pr-sched { table-layout: fixed; }
 .ip-body .pr-sched th:nth-child(1) { width: 150px; }
 .ip-body .pr-sched th:nth-child(2) { width: 120px; }
+/* Centres of Research (shared centre template): the welcome text beside the official photo, topics as tags */
+.ip-body .cor-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+.ip-body .cor-welcome { margin: 0 0 12px; font-size: 20px; font-weight: 700; line-height: 1.35; color: #771D1D; }
+.ip-body .cor-welcome span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #A72626; }
+.ip-body .cor-intro .cx-txt p { text-align: left; }
+.ip-body .cor-fig img { aspect-ratio: 1 / 1; }
+.ip-body .cor-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ip-body .cor-tags > li { margin: 0; max-width: none; padding: 8px 16px; border-radius: 999px; background: #FCDADA; font-size: 14px; font-weight: 600; line-height: 1.4; color: #771D1D; }
+.ip-body .cor-tags > li::before { content: none; }
+@media (max-width: 900px) {
+  .ip-body .cor-intro { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .cor-fig { order: -1; max-width: 420px; }
+  .ip-body .cor-fig img { aspect-ratio: 3 / 2; }
+  .ip-body .cor-welcome { font-size: 16px; }
+}

@@ -1,0 +1,72 @@
+"""Checks the Centres of Research pages built from the shared centre template against the official copies.
+Run from the repo root: python -m unittest discover tools/cor -p "test_centre.py" """
+import os
+import re
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import centre  # noqa: E402
+
+
+def body(name):
+    s = centre.page(name)
+    return s[s.index('id="ipBody"'):s.index("ip-foot")]
+
+
+def in_order(test, b, order):
+    """Each text appears after the one before it."""
+    at = 0
+    for t in order:
+        i = b.find(t, at)
+        test.assertNotEqual(i, -1, "%r not found after position %d" % (t, at))
+        at = i + len(t)
+
+
+class Bioinformatics(unittest.TestCase):
+    B = body("BIC")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Centre For Bioinformatics and Computational Biology",
+            "funded by the Department of Biotechnology-Ministry of Science &amp; Technology-Government of India",
+            "to define novel therapeutics.", ">Research Focus</h2>", "<li>Big Data Analysis</li>",
+            "<li>Computer-Aided Drug Designing</li>", ">Principal Investigator and Coordinator</h2>", "Mukesh Kumar Gupta",
+            ">Co-Principal Investigators &amp; Co-Coordinators</h2>", "Pankaj Kumar Sa", "Sambit Bakshi"])
+
+    def test_people(self):
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 3)
+        self.assertEqual(self.B.count('<ul class="cx-people cx-people--lead">'), 1)
+        # the official card lists the PI's number twice; kept as official
+        self.assertEqual(re.findall(r'href="tel:([^"]+)"', self.B), ["+916612462294"] * 2 + ["+916612462362", "+916612462371"])
+        self.assertIn('href="mailto:PankajKSa@nitrkl.ac.in"', self.B)
+        self.assertIn('<ul class="cor-tags">', self.B)
+        self.assertEqual(len(re.findall(r"<li>", self.B[self.B.index("cor-tags"):])), 5)
+
+
+class Shared(unittest.TestCase):
+    def test_photos_are_local(self):
+        for name in centre.CENTRES:
+            for src in re.findall(r'<img[^>]+src="([^"]+)"', body(name)):
+                self.assertTrue(os.path.exists(os.path.join(centre.SITE, src.lstrip("/"))), (name, src))
+
+    def test_page_basics(self):
+        for name, (title, *_rest) in centre.CENTRES.items():
+            s = centre.page(name)
+            self.assertEqual(s.count("<h1"), 1, name)
+            self.assertIn("<title>%s | NIT Rourkela</title>" % title, s)
+            self.assertIn('href="https://www.nitrkl.ac.in/Academic/%s/"' % name, s)
+            ids = re.findall(r'\bid="([^"]+)"', s)
+            self.assertEqual(len(ids), len(set(ids)), name)
+            hs = [int(x) for x in re.findall(r"<h([2-6])", body(name))]
+            self.assertTrue(all(b <= a + 1 for a, b in zip([1] + hs, hs)), name)
+
+    def test_written_pages_are_current(self):
+        for name in centre.CENTRES:
+            with open(os.path.join(centre.SITE, "Academic", name, "index.html"), encoding="utf8") as f:
+                self.assertEqual(f.read(), centre.page(name), name)
+
+
+if __name__ == "__main__":
+    unittest.main()
