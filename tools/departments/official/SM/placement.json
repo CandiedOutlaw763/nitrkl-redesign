@@ -1,0 +1,110 @@
+[
+ {
+  "year": "2024-25",
+  "programme": "MBA",
+  "offers": 38,
+  "minimum": 3.6,
+  "median": 6.8,
+  "average": 6.24,
+  "maximum": 10.0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Executive MBA",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2024-25",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "MBA",
+  "offers": 35,
+  "minimum": 4.6,
+  "median": 6.0,
+  "average": 6.5,
+  "maximum": 12.0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Executive MBA",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2023-24",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "MBA",
+  "offers": 37,
+  "minimum": 3.36,
+  "median": 5.0,
+  "average": 5.52,
+  "maximum": 10.0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Executive MBA",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ },
+ {
+  "year": "2022-23",
+  "programme": "Ph.D.",
+  "offers": 2,
+  "minimum": 7.5,
+  "median": 8.48,
+  "average": 8.48,
+  "maximum": 9.45
+ },
+ {
+  "year": "2022-23",
+  "programme": "Executive Ph.D.",
+  "offers": 0,
+  "minimum": 0,
+  "median": 0,
+  "average": 0,
+  "maximum": 0
+ }
+]

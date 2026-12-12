@@ -34,12 +34,12 @@ DEPTS = [("BM", "Biotechnology and Medical Engineering"), ("CE", "Civil Engineer
          ("ME", "Mechanical Engineering"), ("MM", "Metallurgical and Materials Engineering"), ("MN", "Mining Engineering"),
          ("PH", "Physics and Astronomy")]
 SCIENCE = [("CY", "Chemistry"), ("ER", "Earth and Atmospheric Sciences"), ("LS", "Life Science")]  # MA and PH are in DEPTS
-OTHER = [("PA", "Planning and Architecture"), ("HS", "Humanities and Social Sciences")]  # its own entry in the Departments menu, not part of the Engineering hub
+OTHER = [("PA", "Planning and Architecture"), ("HS", "Humanities and Social Sciences"), ("SM", "School of Management")]  # its own entry in the Departments menu, not part of the Engineering hub
 ALL = DEPTS + SCIENCE + OTHER
 NAME = dict(ALL)
 PHOTO = {"PA": "ar"}
 # pages whose old copy is not a usable shell (the old crawl saved PA About as a "503 Error" page): built on the department home's shell
-SHELL_FROM = {("PA", "About"): "/PA/", ("HS", "About"): "/HS/"}  # the old crawl has no HS About page at all  # the official header photos of Planning and Architecture are named ar-N
+SHELL_FROM = {("PA", "About"): "/PA/", ("HS", "About"): "/HS/", ("SM", "About"): "/SM/"}  # the old crawl has no HS or SM About page at all  # the official header photos of Planning and Architecture are named ar-N
 CLOSE_CEPS = {"BM": "CloseCEPs", "CE": "CloseCEPs"}  # the other twelve call it ClosedCEPs
 
 # (page, title, lede, side-menu group, side-menu label). Closed lists sit under their running list in the menu.

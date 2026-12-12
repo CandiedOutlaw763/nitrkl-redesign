@@ -222,6 +222,16 @@ class Data(unittest.TestCase):
         self.assertIn('src="/media/assets/images/about-hss.jpg.webp"', body("/HS/"))
         self.assertIn("/Academic/Curriculum/development-studies-ma/", body("/HS/CuricullaSyllabi/"))
 
+    def test_management(self):
+        self.assertTrue(D.about_broken("SM"))
+        self.assertIn('<link rel="canonical" href="https://www.nitrkl.ac.in/SM/About"/>', page("/SM/About/"))
+        self.assertIn("To be recognized as a premier business school", page("/SM/About/"))
+        self.assertIn("No officers or staff are listed", body("/SM/Staffs/"))  # the official page lists no one
+        self.assertIn("No laboratories are listed", body("/SM/Laboratory/"))
+        cur = body("/SM/CuricullaSyllabi/")
+        for slug in ("school-of-management-mba", "school-of-management-executive-mba"):
+            self.assertIn("/Academic/Curriculum/%s/" % slug, cur)
+
     def test_science_hub(self):
         b = body("/Academic/Science/")
         self.assertEqual(re.findall(r'<a class="dp-hub" href="/([A-Z]{2})/"', b), ["CY", "ER", "LS", "MA", "PH"])

@@ -5,7 +5,7 @@ python tools/departments/fetch.py [pages|more|seminars|placement|hubs] [DEPT ...
 import os, re, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEPTS = ["BM", "CE", "CH", "CR", "CS", "EC", "EE", "FP", "ID", "MA", "ME", "MM", "MN", "PH", "PA", "CY", "ER", "LS", "HS"]
+DEPTS = ["BM", "CE", "CH", "CR", "CS", "EC", "EE", "FP", "ID", "MA", "ME", "MM", "MN", "PH", "PA", "CY", "ER", "LS", "HS", "SM"]
 PAGES = ["", "About", "AcademicProgram", "CuricullaSyllabi", "Curriculum", "Syllabus", "Laboratory", "ResearchGroup",
          "Projects", "ClosedProjects", "CEPs", "CloseCEPs", "Conferences", "ClosedConferences", "Workshops",
          "ClosedWorkshops", "Seminars", "ClosedSeminars", "Faculty", "Staffs", "ResearchScholars"]
