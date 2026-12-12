@@ -452,3 +452,6 @@
   .mainnav,
   .site-header .mast-search { display: none !important; }
 }
+/* A menu entry with no page behind it (Central Workshop): the links' size and spacing, the panel's text colour, no hover */
+.mainnav .mega-col ul li .mega-txt { display: block; padding: 6px 0; font-size: var(--t-p1); }
+@media (min-width: 1101px) { .mainnav .mega-col ul li .mega-txt { padding-block: 4px; } }

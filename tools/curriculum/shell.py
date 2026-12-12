@@ -31,6 +31,9 @@ def wrap(base, title, desc, lede, body, crumb=None, source=None, keywords=None, 
     s = s.replace('<script src="/assets/site/inner.js" defer></script>',
                   '<script src="/assets/site/inner.js" defer></script>\n<script src="/assets/site/curriculum.js" defer></script>', 1)
     assert "/curriculum.css" in s and "/curriculum.js" in s, base
+    # the old copies link Central Workshop to a page that does not exist; the menu now shows it as plain text
+    s = s.replace('<li><a href="https://www.nitrkl.ac.in/CentralWorkshop/">Central Workshop</a></li>',
+                  '<li><span class="mega-txt">Central Workshop</span></li>', 1)
     s = re.sub(r"<title>[^<]*</title>", "<title>%s | NIT Rourkela</title>" % esc(title), s, count=1)
     meta = '<meta content="%s" name="description"/>' % esc(desc)
     if keywords:
