@@ -75,10 +75,18 @@ def img(s):
     return m.group(1) if m else ""
 
 
+# official file sizes (from the official server's response headers), shown with every download (GIGW 5.1.6)
+SIZES = {"ANRF_Agriculture.pdf": "PDF, 48 KB", "ANRF_Health.pdf": "PDF, 48 KB", "ANRF_Energy.pdf": "PDF, 48 KB",
+         "ANRF_Environment.pdf": "PDF, 48 KB", "PosterTemplateandGuidelines.pdf": "PDF, 832 KB", "schedule.jpg": "JPG, 7.7 MB"}
+
+
 def ext(url, text, cls="pr-ext"):
-    """A link to another site, said so for screen readers."""
-    return ('<a class="%s" href="%s" rel="noopener">%s<span class="cx-vh"> (external site)</span>'
-            '<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>' % (cls, esc(url), esc(text)))
+    """A link to another site, shown with an icon and said so for screen readers. Links that leave the institute's
+    own sites ask first, through the site-wide "outside-link" confirmation (GIGW 5.4.4)."""
+    own = re.match(r"https?://([\w-]+\.)*nitrkl\.ac\.in(/|$)", url)
+    return ('<a class="%s%s" href="%s" rel="noopener">%s<span class="cx-vh"> (external site)</span>'
+            '<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>'
+            % (cls, "" if own else " outside-link", esc(url), esc(text)))
 
 
 def face(src, name, size=88, cls="pr-face"):
@@ -317,7 +325,7 @@ def conc_body():
     vals = re.findall(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", aw.split('class="container values"')[-1], flags=re.S)
     vals = [(T(a), T(b)) for a, b in vals if T(a)]
     pdf = lambda u, t: ('<a class="pr-doc" href="%s"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>%s'
-                        '<span class="cx-vh"> (PDF, official site)</span></a>' % (esc(off + u), esc(t)))
+                        ' <span class="pr-doc-m">(%s)</span></a>' % (esc(off + u), esc(t), SIZES[u.split("/")[-1]]))
     out.append(sec("prAbout", first(r"<h2[^>]*>(.*?)</h2>", about),
                    head(first(r'class="eyebrow[^"]*"[^>]*>(.*?)</', about), "") +
                    '<div class="cx-txt">%s</div><h3 class="pr-h3 pr-h3--gap">%s</h3><ul class="pr-tags pr-tags--lg">%s</ul>'
@@ -372,7 +380,8 @@ def conc_body():
                                                first(r'class="programme-date"[^>]*>(.*?)</', pg)] if x))
                    + "".join(sched_table(d, i + 1) for i, d in enumerate(days))
                    + ('<p><a class="pr-doc" href="%s"><i class="bi bi-file-earmark" aria-hidden="true"></i>Download Schedule'
-                      '<span class="cx-vh"> (image, official site)</span></a></p>' % esc(off + sched.group(1)) if sched else "")))
+                      ' <span class="pr-doc-m">(%s)</span></a></p>' % (esc(off + sched.group(1)), SIZES["schedule.jpg"])
+                      if sched else "")))
     rg = section(s, 'class="section register"')
     who = [T(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", rg, flags=re.S)]
     rp = [T(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", rg, flags=re.S)]

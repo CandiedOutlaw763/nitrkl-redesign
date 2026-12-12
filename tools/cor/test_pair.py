@@ -60,6 +60,9 @@ class Consortium(unittest.TestCase):
         self.assertIn('href="https://fmuniversity.nic.in/facultyalldetails?faculty_id=49"', MAIN)
         self.assertEqual(MAIN.count("(external site)"), 8 + 7)
         self.assertEqual(MAIN.count('href="%s"' % pair.CONC), 2)
+        # every link that leaves the institute's sites asks first (GIGW 5.4.4); nitrkl.ac.in links do not
+        self.assertEqual(MAIN.count('class="pr-ext outside-link"'), 14)
+        self.assertIn('class="pr-ext" href="https://www.nitrkl.ac.in/"', MAIN)
 
     def test_photos(self):
         srcs = re.findall(r'<img[^>]+src="([^"]+)"', MAIN)
@@ -92,6 +95,12 @@ class Conclave(unittest.TestCase):
         self.assertEqual(len(re.findall(r'href="https://www\.nitrkl\.ac\.in/PAIR/Conclave2026/assets/[^"]+\.pdf"', CONC)), 5)
         self.assertIn('href="https://docs.google.com/forms/d/e/1FAIpQLSdTdTOCqjuNLW4vcIlhEyKBng2wRQ9sd8n6uaFzy8hhHINx3w/viewform', CONC)
         self.assertEqual(CONC.count("https://www.google.com/maps/search/?api=1&amp;query="), 4)
+        # every download says its format and size (GIGW 5.1.6)
+        self.assertEqual(re.findall(r'class="pr-doc-m">\(([^)]+)\)', CONC),
+                         ["PDF, 48 KB"] * 4 + ["PDF, 832 KB", "JPG, 7.7 MB"])
+        self.assertNotIn('href="https://guesthouse.nitrkl.ac.in/" class', CONC)
+        self.assertIn('class="pr-inl" href="https://guesthouse.nitrkl.ac.in/"', CONC)
+        self.assertIn('class="pr-btn outside-link" href="https://docs.google.com/forms/', CONC)
 
     def test_nothing_moves(self):
         for t in ("<video", "<iframe", "countdown", "autoplay"):
