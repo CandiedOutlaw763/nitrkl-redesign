@@ -33,7 +33,12 @@ DEPTS = [("BM", "Biotechnology and Medical Engineering"), ("CE", "Civil Engineer
          ("FP", "Food Process Engineering"), ("ID", "Industrial Design"), ("MA", "Mathematics"),
          ("ME", "Mechanical Engineering"), ("MM", "Metallurgical and Materials Engineering"), ("MN", "Mining Engineering"),
          ("PH", "Physics and Astronomy")]
-NAME = dict(DEPTS)
+OTHER = [("PA", "Planning and Architecture")]  # its own entry in the Departments menu, not part of the Engineering hub
+ALL = DEPTS + OTHER
+NAME = dict(ALL)
+PHOTO = {"PA": "ar"}
+# pages whose old copy is not a usable shell (the old crawl saved PA About as a "503 Error" page): built on the department home's shell
+SHELL_FROM = {("PA", "About"): "/PA/"}  # the official header photos of Planning and Architecture are named ar-N
 CLOSE_CEPS = {"BM": "CloseCEPs", "CE": "CloseCEPs"}  # the other twelve call it ClosedCEPs
 
 # (page, title, lede, side-menu group, side-menu label). Closed lists sit under their running list in the menu.
@@ -168,7 +173,7 @@ def plural(n, one, many=None):
 
 def dept_photo(d, n):
     for k in (n, 1, 2, 3):
-        p = "media/assets/images/slides/DepartmentSlides/%s-%d.jpg.webp" % (d.lower(), k)
+        p = "media/assets/images/slides/DepartmentSlides/%s-%d.jpg.webp" % (PHOTO.get(d, d.lower()), k)
         if p in have():
             return "/" + p
     return None
@@ -258,6 +263,9 @@ def h_title(h):
 def about_parts(d):
     """[(title, html)] of the official About page: About the Department, Vision, Mission (in the official order)."""
     s = official(d, "About")
+    if about_broken(d):  # the official About page answers with the site's error page: use the department home's About, Vision, Mission
+        h = home_parts(d)
+        return [(t, b) for t, b in (("About the Department", h["about"]), ("Vision", h["vision"]), ("Mission", h["mission"])) if b]
     out = []
     for blk in re.findall(r'<div class="item-desc">(.*?)</div>\s*(?:<div class="item-img">|</div>)', s, flags=re.S):
         heads = list(re.finditer(r"<h2[^>]*>(.*?)</h2>", blk, flags=re.S))
@@ -267,7 +275,13 @@ def about_parts(d):
     return out
 
 
+def about_broken(d):
+    return "An error occurred while processing your request" in official(d, "About")
+
+
 def about_photo(d):
+    if about_broken(d):
+        return home_parts(d)["photo"]
     m = re.search(r'<div class="item-img">\s*<img src="([^"]+)"', official(d, "About"))
     return pic(m.group(1)) if m else None
 
@@ -290,7 +304,9 @@ def about_page(d):
             '<section class="dp-vm-c" aria-labelledby="%s"><h2 class="cx-h2" id="%s"><i class="bi bi-%s" aria-hidden="true"></i>'
             '%s</h2><div class="cx-txt">%s</div></section>'
             % (t.lower(), t.lower(), "eye" if t == "Vision" else "bullseye", esc(t), b) for t, b in vm))
-    return "".join(secs) + explore(d, "About", ["AcademicProgram", "Laboratory", "ResearchGroup", "Faculty"])
+    note = ('<p class="dp-note">The official About page of this department currently shows an error, so this text is taken from the '
+            '<a href="%s">department home page</a> of the official website.</p>' % (OFF + url(d))) if about_broken(d) else ""
+    return "".join(secs) + note + explore(d, "About", ["AcademicProgram", "Laboratory", "ResearchGroup", "Faculty"])
 
 
 # ---------------- academics ----------------
@@ -920,18 +936,23 @@ def scholars_page(d):
 def home_parts(d):
     s = official(d, "")
     about = re.search(r'<div class="content">(.*?)</div>', s, flags=re.S)
-    photo = re.search(r'<div class="item-about-left">\s*<img src="([^"]+)"', s)
+    photo = re.search(r'<div class="item-about-left">\s*<img src="([^"]+)"', s) or re.search(r'<div class="item-pic">\s*<img src="([^"]+)"', s)
     stats = [(t, words(n), words(lab)) for t, n, lab in
              re.findall(r'<div class="item" title="([^"]*)">\s*<h4 class="counter">(.*?)</h4>(.*?)</div>', s, flags=re.S)]
     vis = re.search(r'<div class="vision-content">(.*?)</div>\s*<div class="mission-content">(.*?)</div>', s, flags=re.S)
+    if not vis:  # Planning and Architecture: one block, Vision then Mission
+        vis = re.search(r'<div class="vision-mission-container">\s*<div class="content">(.*?)(<h2[^>]*>\s*Mission.*?)</div>', s, flags=re.S)
     progs = []
     ap = re.search(r'<div class="acadmic-programe">(.*?)<div class="more">', s, flags=re.S)
-    for item in re.findall(r'<div class="item">\s*<ul>(.*?)</ul>', ap.group(1) if ap else "", flags=re.S):
-        lis = re.findall(r"<li>(.*?)</li>", item, flags=re.S)
+    items = [re.findall(r"<li>(.*?)</li>", it, flags=re.S) for it in re.findall(r'<div class="item">\s*<ul>(.*?)</ul>', ap.group(1) if ap else "", flags=re.S)]
+    if not ap:  # Planning and Architecture: "Our Programs" cards, the level in the card header
+        items = [[hd] + re.findall(r"<li>(.*?)</li>", ul, flags=re.S) for hd, ul in re.findall(
+            r'<div class="item card">\s*<div class="card-header">(.*?)</div>\s*<div class="card-body">\s*<ul>(.*?)</ul>', s, flags=re.S)]
+    for lis in items:
         level = words(lis[0]) if lis else ""
         degs, adm = [], []
         for li in lis[1:]:
-            h6 = re.search(r"<h6>(.*?)</h6>", li, flags=re.S)
+            h6 = re.search(r"<h[46]>(.*?)</h[46]>", li, flags=re.S)
             rest = li[h6.end():] if h6 else li
             if h6 and words(h6.group(1)) == "Admission Through":
                 adm = [(a, words(t)) for a, t in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', rest, flags=re.S)]
@@ -964,7 +985,7 @@ def home_parts(d):
         h = {"img": img.group(1) if img else "", "name": words(nm.group(1)) if nm else "", "desig": words(nm.group(2)) if nm else "",
              "href": profile(href.group(1)) if href else None, "phones": phones, "mail": mail.group(1) if mail else "",
              "quote": words(quote.group(1)) if quote else "", "by": words(quote.group(2)).lstrip("-– ").strip() if quote else ""}
-    return {"about": rich(about.group(1)) if about else "", "photo": pic(photo.group(1)) if photo else None, "stats": stats,
+    return {"about": rich(re.sub(r"<h2.*?</h2>", "", about.group(1), flags=re.S)) if about else "", "photo": pic(photo.group(1)) if photo else None, "stats": stats,
             "vision": rich(re.sub(r"<h2.*?</h2>", "", vis.group(1), flags=re.S)) if vis else "",
             "mission": rich(re.sub(r"<h2.*?</h2>", "", vis.group(2), flags=re.S)) if vis else "",
             "progs": progs, "faculty": fac, "projects": sp, "hod": h}
@@ -1199,9 +1220,13 @@ def build_dept(d):
         crumb = None if p == "" else '<li><a href="%s">%s</a></li><li aria-current="page">%s</li>' % (url(d), esc(NAME[d]), esc(title))
         crumb = None if p == "" else crumb
         photo = dept_photo(d, 1 if p in ("", "About") else 2)
-        html = wrap(base, title if p else NAME[d], "%s, %s, NIT Rourkela: %s" % (title, NAME[d], lede) if p else lede, lede, body,
+        shell = SHELL_FROM.get((d, p), base)
+        html = wrap(shell, title if p else NAME[d], "%s, %s, NIT Rourkela: %s" % (title, NAME[d], lede) if p else lede, lede, body,
                     crumb=None, source=OFF + base, photo=photo)
-        if p:
+        if shell != base:  # borrowed from the department home: its own address and the full breadcrumb
+            html = html.replace('<link rel="canonical" href="%s%s"/>' % (OFF, shell), '<link rel="canonical" href="%s%s"/>' % (OFF, base.rstrip("/")), 1)
+            html = re.sub(r'<li aria-current="page">[^<]*</li>', lambda m: crumb, html, count=1)
+        elif p:
             html = re.sub(r'<li aria-current="page">[^<]*</li>', lambda m: '<li aria-current="page">%s</li>' % esc(title), html, count=1)
         out[base] = finish(html, d, p)
     return out
@@ -1227,7 +1252,7 @@ def write(pages):
 
 
 def main(args):
-    depts = [a for a in args if a in NAME] or [c for c, _ in DEPTS]
+    depts = [a for a in args if a in NAME] or [c for c, _ in ALL]
     pages = {}
     for d in depts:
         pages.update(build_dept(d))

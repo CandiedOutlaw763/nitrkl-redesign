@@ -36,7 +36,7 @@ def raw_count(d, p, pattern):
 
 class Pages(unittest.TestCase):
     def test_every_department_has_its_22_pages(self):
-        for d, name in D.DEPTS:
+        for d, name in D.ALL:
             for p, title, *_ in D.PAGES:
                 s = page(D.url(d, p))
                 want = name if p == "" else title
@@ -45,13 +45,13 @@ class Pages(unittest.TestCase):
 
     def test_listed_in_redesigned(self):
         have = D._read(D.LIST).split()
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p, *_ in D.PAGES:
                 self.assertIn(D.url(d, p), have)
         self.assertIn("/Academic/Engineering/", have)
 
     def test_ids_unique_and_no_leftovers(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p, *_ in D.PAGES:
                 s = page(D.url(d, p))
                 ids = re.findall(r'\bid="([^"]+)"', s)
@@ -62,7 +62,7 @@ class Pages(unittest.TestCase):
                     self.assertNotIn(bad, b, (d, p, bad))
 
     def test_one_current_page_in_the_side_menu(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p, *_ in D.PAGES:
                 s = page(D.url(d, p))
                 side = re.search(r'<aside class="ip-side".*?</aside>', s, flags=re.S).group(0)
@@ -73,7 +73,7 @@ class Pages(unittest.TestCase):
 
     def test_images_are_tracked_with_exact_case(self):
         have = tracked()
-        bases = ["/Academic/Engineering/"] + [D.url(d, p) for d, _ in D.DEPTS for p, *_ in D.PAGES]
+        bases = ["/Academic/Engineering/"] + [D.url(d, p) for d, _ in D.ALL for p, *_ in D.PAGES]
         for base in bases:
             s = page(base)
             srcs = re.findall(r'<img[^>]+src="(/[^"]+)"', body(base))
@@ -82,7 +82,7 @@ class Pages(unittest.TestCase):
                 self.assertIn(src, have, (base, src))
 
     def test_internal_links_lead_somewhere(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p, *_ in D.PAGES:
                 for h in re.findall(r'href="(/[^"#?]*)', body(D.url(d, p))):
                     path = os.path.join(SITE, h.strip("/"))
@@ -92,7 +92,7 @@ class Pages(unittest.TestCase):
 
 class Data(unittest.TestCase):
     def test_lists_keep_every_official_entry(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p, (kind, *_x) in D.LISTS.items():
                 if not D.official(d, p):
                     self.assertIn("This list is not on the official website", body(D.url(d, p)), (d, p))
@@ -111,7 +111,7 @@ class Data(unittest.TestCase):
         self.assertEqual(len(D.projects("CE", "ClosedProjects")), raw_count("CE", "ClosedProjects", r'<div class="continuing-education-list">'))
 
     def test_seminar_details_are_attached(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for p in ("Seminars", "ClosedSeminars"):
                 items = D.seminars(d, p)
                 with_detail = sum(1 for it in items if any(k == "Abstract" for k, _ in it["detail"]))
@@ -120,19 +120,19 @@ class Data(unittest.TestCase):
                 self.assertGreaterEqual(sum(1 for it in items if it["detail"]), with_detail)
 
     def test_people_counts(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             fac = raw_count(d, "Faculty", r'<div class="fac-item card">')
             self.assertEqual(body(D.url(d, "Faculty")).count('<li class="fs-person"'), fac, d)
             named = [x for x in D.people(d, "Staffs") if x["name"]]
             self.assertEqual(body(D.url(d, "Staffs")).count('<li class="fs-person"'), len(named), d)
 
     def test_faculty_cards_link_to_profiles(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             for h in re.findall(r'<a class="fs-go" href="([^"]+)"', body(D.url(d, "Faculty"))):
                 self.assertTrue(h.startswith("/%s/~" % d) or h.startswith("https://www.nitrkl.ac.in/"), (d, h))
 
     def test_labs_and_groups(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             self.assertEqual(body(D.url(d, "Laboratory")).count('<li class="dp-lab"'),
                              raw_count(d, "Laboratory", r'<div class="testi-item\b'), d)
             groups = D.research_groups(d)
@@ -146,12 +146,12 @@ class Data(unittest.TestCase):
         self.assertEqual(names.count("Karthikeyan M"), 2)
 
     def test_programmes_table_has_every_row(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             head, rows = D.academic_programmes(d)
             self.assertEqual(body(D.url(d, "AcademicProgram")).count("<tr><th scope=\"row\">"), len(rows), d)
 
     def test_curricula_link_to_our_programme_pages(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             cur = D.curricula(d)
             self.assertTrue(cur, d)
             b = body(D.url(d, "CuricullaSyllabi"))
@@ -167,7 +167,7 @@ class Data(unittest.TestCase):
         self.assertEqual(len(m), len(D.curricula("CE")))
 
     def test_placement_tables(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             rows = D.placement(d)
             self.assertTrue(rows, d)
             b = body(D.url(d))
@@ -179,7 +179,7 @@ class Data(unittest.TestCase):
         self.assertIn("<td>62</td><td>4</td><td>8.5</td><td>9.83", body("/CE/"))
 
     def test_home_has_head_of_department_and_numbers(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
             h = D.home_parts(d)
             b = body(D.url(d))
             self.assertTrue(h["hod"].get("name"), d)
@@ -189,12 +189,28 @@ class Data(unittest.TestCase):
         self.assertIn('href="mailto:hod-ce@nitrkl.ac.in"', body("/CE/"))
 
     def test_about_keeps_every_paragraph(self):
-        for d, _ in D.DEPTS:
+        for d, _ in D.ALL:
+            if D.about_broken(d):  # official About is an error page: the home page's About, Vision and Mission stand in
+                b = body(D.url(d, "About"))
+                for part in ("about", "vision", "mission"):
+                    self.assertIn(D.words(D.home_parts(d)[part])[:80], D.words(b), (d, part))
+                self.assertIn('class="dp-note"', b)
+                continue
             s = D.official(d, "About")
             want = [D.words(x) for x in re.findall(r"<p>(.*?)</p>", s, flags=re.S) if D.words(x)]
             b = D.words(body(D.url(d, "About")))
             for w in want:
                 self.assertIn(w[:80], b, (d, w[:40]))
+
+    def test_planning_and_architecture(self):
+        self.assertNotIn('href="/PA/"', body("/Academic/Engineering/").split('class="dp-hubs"')[1])  # not one of the 14 hub cards
+        h = D.home_parts("PA")
+        self.assertEqual([lv for lv, _, _ in h["progs"]], ["Undergraduate", "Post-graduate", "Research", "Executive Programmes"])
+        self.assertIn("To be counted among the best schools of Planning and Architecture", h["vision"])
+        self.assertTrue(h["mission"].endswith("conservation and aesthetics.</li></ul>"), h["mission"][-80:])  # stops before the programmes
+        self.assertIn("/media/assets/images/slides/DepartmentSlides/ar-", page("/PA/"))
+        self.assertIn('<link rel="canonical" href="https://www.nitrkl.ac.in/PA/About"/>', page("/PA/About/"))
+        self.assertIn('<a href="/PA/">Planning and Architecture</a>', page("/PA/About/"))
 
     def test_hub(self):
         b = body("/Academic/Engineering/")
