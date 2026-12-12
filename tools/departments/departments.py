@@ -34,12 +34,12 @@ DEPTS = [("BM", "Biotechnology and Medical Engineering"), ("CE", "Civil Engineer
          ("ME", "Mechanical Engineering"), ("MM", "Metallurgical and Materials Engineering"), ("MN", "Mining Engineering"),
          ("PH", "Physics and Astronomy")]
 SCIENCE = [("CY", "Chemistry"), ("ER", "Earth and Atmospheric Sciences"), ("LS", "Life Science")]  # MA and PH are in DEPTS
-OTHER = [("PA", "Planning and Architecture")]  # its own entry in the Departments menu, not part of the Engineering hub
+OTHER = [("PA", "Planning and Architecture"), ("HS", "Humanities and Social Sciences")]  # its own entry in the Departments menu, not part of the Engineering hub
 ALL = DEPTS + SCIENCE + OTHER
 NAME = dict(ALL)
 PHOTO = {"PA": "ar"}
 # pages whose old copy is not a usable shell (the old crawl saved PA About as a "503 Error" page): built on the department home's shell
-SHELL_FROM = {("PA", "About"): "/PA/"}  # the official header photos of Planning and Architecture are named ar-N
+SHELL_FROM = {("PA", "About"): "/PA/", ("HS", "About"): "/HS/"}  # the old crawl has no HS About page at all  # the official header photos of Planning and Architecture are named ar-N
 CLOSE_CEPS = {"BM": "CloseCEPs", "CE": "CloseCEPs"}  # the other twelve call it ClosedCEPs
 
 # (page, title, lede, side-menu group, side-menu label). Closed lists sit under their running list in the menu.
@@ -937,7 +937,8 @@ def scholars_page(d):
 def home_parts(d):
     s = official(d, "")
     about = re.search(r'<div class="content">(.*?)</div>', s, flags=re.S)
-    photo = re.search(r'<div class="item-about-left">\s*<img src="([^"]+)"', s) or re.search(r'<div class="item-pic">\s*<img src="([^"]+)"', s)
+    photo = (re.search(r'<div class="item-about-left">(?:(?!<div class="item-notice-board">).)*?<img src="([^"]+)"', s, flags=re.S)  # HS: after the text
+             or re.search(r'<div class="item-pic">\s*<img src="([^"]+)"', s))
     stats = [(t, words(n), words(lab)) for t, n, lab in
              re.findall(r'<div class="item" title="([^"]*)">\s*<h4 class="counter">(.*?)</h4>(.*?)</div>', s, flags=re.S)]
     vis = re.search(r'<div class="vision-content">(.*?)</div>\s*<div class="mission-content">(.*?)</div>', s, flags=re.S)
@@ -1265,6 +1266,7 @@ def build_hub():
 def write(pages):
     for base, html in pages.items():
         path = os.path.join(SITE, base.strip("/"), "index.html")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf8", newline="\n") as f:
             f.write(html)
     have_list = _read(LIST).split()

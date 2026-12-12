@@ -213,6 +213,15 @@ class Data(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://www.nitrkl.ac.in/PA/About"/>', page("/PA/About/"))
         self.assertIn('<a href="/PA/">Planning and Architecture</a>', page("/PA/About/"))
 
+    def test_humanities(self):
+        self.assertTrue(D.about_broken("HS"))  # the official About page is an error page
+        about = page("/HS/About/")
+        self.assertIn('<link rel="canonical" href="https://www.nitrkl.ac.in/HS/About"/>', about)
+        self.assertIn('<a href="/HS/">Humanities and Social Sciences</a>', about)
+        self.assertIn("To be at the forefront of novel thoughts", about)
+        self.assertIn('src="/media/assets/images/about-hss.jpg.webp"', body("/HS/"))
+        self.assertIn("/Academic/Curriculum/development-studies-ma/", body("/HS/CuricullaSyllabi/"))
+
     def test_science_hub(self):
         b = body("/Academic/Science/")
         self.assertEqual(re.findall(r'<a class="dp-hub" href="/([A-Z]{2})/"', b), ["CY", "ER", "LS", "MA", "PH"])
