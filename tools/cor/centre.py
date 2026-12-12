@@ -27,6 +27,11 @@ CENTRES = {
              "The Centre for Computer Vision and Pattern Recognition at NIT Rourkela researches visual surveillance, "
              "biomedical imaging, biometrics, robotic vision and scene understanding.",
              "NIT Rourkela, Computer Vision, Pattern Recognition, CVPR, surveillance, biometrics, biomedical imaging, datasets"),
+    "CETS": ("Centre of Excellence for Tribal Studies", "/assets/images/gallery6-hd.webp",
+             "Long-term, policy-oriented research for the development of tribal communities.",
+             "The Centre of Excellence for Tribal Studies at NIT Rourkela, recognised by the Ministry of Tribal Affairs, "
+             "researches tribal health, education, languages, livelihood, rights and development in Odisha and Jharkhand.",
+             "NIT Rourkela, Centre of Excellence for Tribal Studies, CETS, Ministry of Tribal Affairs, tribal research, Odisha, Jharkhand"),
 }
 
 

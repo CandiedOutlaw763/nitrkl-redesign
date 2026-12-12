@@ -66,6 +66,27 @@ class ComputerVision(unittest.TestCase):
         self.assertEqual(len(re.findall(r'href="tel:', self.B)), 15)  # the PI's number twice, as official
 
 
+class TribalStudies(unittest.TestCase):
+    B = body("CETS")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Centre of Excellence for Tribal Studies", "declared as a Centre of Excellence for Tribal Studies",
+            "Some of the criteria for selection of Centres of Excellence are:</p>",
+            "<li>Excellent application-oriented research background of the Department.</li>",
+            "<li>Appropriate networking with similar institutions.</li>", "sanctioned Rs. 1, 31, 66000/-",
+            "betterment of the tribal communities of our country.</p>", ">Research Focus</h2>", "<li>Health and Education</li>",
+            "<li>Impact of Tribal Sub-Plan Schemes on Tribal Communities</li>", ">Principal Investigator and Coordinator</h2>",
+            "Seemita Mohanty", ">Co-Principal Investigators &amp; Co-Coordinators</h2>", "Ramakrishna Biswal",
+            "Narayan Sethi", "Jalandhar Pradhan"])
+
+    def test_counts(self):
+        tags = self.B[self.B.index('<ul class="cor-tags">'):]
+        self.assertEqual(len(re.findall(r"<li>", tags[:tags.index("</ul>")])), 8)
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 4)
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), 3)  # the official PI card has no phone
+
+
 class Shared(unittest.TestCase):
     def test_photos_are_local(self):
         for name in centre.CENTRES:

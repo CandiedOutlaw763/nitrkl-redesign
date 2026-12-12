@@ -1136,3 +1136,4 @@
 /PAIR/Conclave2026/index.html/
 /Academic/BIC/
 /Academic/CVPR/
+/Academic/CETS/
