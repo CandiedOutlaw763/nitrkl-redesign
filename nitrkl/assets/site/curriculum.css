@@ -1213,3 +1213,9 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
   .ip-body .cat-c-p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .ip-body .cat-svc { transition: none; } }
+/* Centre for Extra Academic Activity: the two paragraphs as cards, with the activities and fields each one names */
+.ip-body .eaa-vm { margin-top: 0; }
+.ip-body .eaa-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ip-body .eaa-tags > li::before { content: none; }
+.ip-body .eaa-tag { margin: 0; padding: 4px 12px; border-radius: 999px; background: #fff; font-size: 14px; line-height: 1.5; color: #771D1D; font-weight: 600; }
+.ip-body .eaa-two { margin-top: 8px; }
