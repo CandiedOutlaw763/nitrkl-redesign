@@ -1104,3 +1104,8 @@
 /SM/Curriculum/
 /SM/Syllabus/
 /SM/ViewSeminar/
+/Student/ABC/
+/SAC/Management/
+/CDC/Brochure/
+/Hall/Management/
+/Hall/HallsofResidence/
