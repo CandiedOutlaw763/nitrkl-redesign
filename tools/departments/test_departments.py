@@ -220,6 +220,8 @@ class Data(unittest.TestCase):
             self.assertIn(n, b)
         self.assertIn("5 departments, from Chemistry to Physics and Astronomy.", page("/Academic/Science/"))
         self.assertIn("<title>Science | NIT Rourkela</title>", page("/Academic/Science/"))
+        self.assertIn("--ip-hero:url('/media/assets/images/b-science1.jpg.webp')", page("/Academic/Science/"))  # official banner
+        self.assertIn('src="/media/assets/images/science-about.jpg.webp"', b)
         self.assertIn('<li>Academic</li><li>Departments</li><li aria-current="page">Science</li>', page("/Academic/Science/"))
 
     def test_hub(self):

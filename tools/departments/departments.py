@@ -1154,7 +1154,9 @@ def hub_parts(name):
                         re.findall(r'<div class="item">\s*<h5>(.*?)</h5>\s*<div class="desc">(.*?)</div>', s, flags=re.S)]
     quote = re.search(r'<div class="message-content">(.*?)</div>\s*<h4>(.*?)</h4>', s, flags=re.S)
     img = re.search(r'<img src="(/assets/images/[a-z]+-about\.jpg)"', s)
+    banner = re.search(r'<div class="carousel-item active">\s*<img src="([^"]+)"', s)  # Science opens with a photo slider
     return {"intro": intro, "depts": depts, "glance": glance, "photo": pic(img.group(1)) if img else None,
+            "banner": pic(banner.group(1)) if banner else None,
             "quote": (words(quote.group(1)), words(quote.group(2)).lstrip("-– ").strip()) if quote else None}
 
 
@@ -1254,7 +1256,7 @@ def build_hub():
         body, intro, depts = hub_page(name)
         lede = "%d departments, from %s to %s." % (len(depts), NAME[depts[0][0]], NAME[depts[-1][0]])
         base = "/Academic/%s/" % name
-        out[base] = wrap(base, name, "%s at NIT Rourkela: %s" % (name, intro), lede, body, source=OFF + base, photo=hub_parts(name)["photo"],
+        out[base] = wrap(base, name, "%s at NIT Rourkela: %s" % (name, intro), lede, body, source=OFF + base, photo=hub_parts(name)["banner"] or hub_parts(name)["photo"],
                          crumb=None if "<li>Departments</li>" in base_page(base) else  # Science's old copy lacks Academic / Departments
                          '<li>Academic</li><li>Departments</li><li aria-current="page">%s</li>' % esc(name))
     return out
