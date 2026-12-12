@@ -41,3 +41,47 @@
   .pl-js .pl-rv { opacity: 1 !important; translate: none !important; }
   .ip-hero { min-height: 0; }
 }
+
+/* ---- DBIM v3 over the shared page frame (inner.css) on our pages; this stylesheet loads only on our pages ----
+   Tokens: DBIM values only. Links: the key colour (DBIM 2.2: hyperlink = key colour or blue), brown with a thicker
+   underline on hover. Text on white: brown. Print button: brown text, key-colour icon. Breadcrumbs wrap, never cut. */
+.ip.ip { --cin-d: #771D1D; --cin-6: #FCDADA; --ink-2: #150202; --grey-3: #150202; --muted: #150202; }
+.ip-body a { color: #771D1D; }
+.ip-body a:hover { color: #150202; text-decoration-thickness: 2px; }
+.ip-body a.cp-doc::after { color: #150202; }
+.ip-print { color: #150202; }
+.ip-print i.bi { color: #771D1D; }
+.ip-updated a { color: #771D1D; }
+.ip-updated a:hover { color: #150202; }
+.ip-side-title:focus-visible { outline: 3px solid #771D1D; outline-offset: 2px; }
+.ip-crumbs li { max-width: none; overflow: visible; white-space: normal; }
+.ip-crumbs li + li::before { color: #FFFFFF; }
+.ip-crumbs ol, .ip-crumbs [aria-current] { color: #FFFFFF; }
+.ip-body .cx-fmeta { display: inline-block; margin-left: 4px; font-weight: 400; color: #150202; text-decoration: none; white-space: nowrap; }
+/* Shared ix- components (inner-sections.css), held to DBIM Fig. 17 on our pages: brown or key-colour text on white
+   and the light shades, white text on #771D1D/#A72626, nothing below 12px. */
+.ip-body .ix-eyebrow, .ix-stage-n, .ix-req, .ix-fs-n, .ix-lookup .ix-or { color: #771D1D; }
+.ix-link-btn { color: #771D1D; }
+.ix-link-btn:hover { color: #150202; }
+.ix-stage-s { color: #150202; }
+.ix-stages .ix-stage-now .ix-stage-n, .ix-stages .ix-stage-now .ix-stage-s, .ix-total-n, .ix-flow-n, .ix-flow-t i.bi,
+.ip-body .ix-launch .ix-eyebrow { color: #FFFFFF; }
+.ip-body .cx-fmeta { color: inherit; }
+.ix-flow-d { color: #FFFFFF; }
+.ip-body sup, .ix-docs .ix-tag { font-size: 12px; }
+/* Remaining audit fixes (13 Dec 2026 full run): every colour a DBIM shade, white only on #771D1D/#A72626, 12px floor. */
+.ip-body .cp-person p a { color: #771D1D; }
+.ip-body .cp-person p a:hover { color: #150202; }
+.ix-cats-t, .ix-phases-t b, .ix-path-n, .ix-chips a b { color: #771D1D; }
+.ix-chips a:hover b, .ip-body .ix-units a:hover .ix-units-a, .ip-body .ix-units a:focus-visible .ix-units-a { color: #FFFFFF; }
+.ix-rack-name i.bi { color: #FFFFFF; }
+.ix-code { border-color: #771D1D; background: #771D1D; }
+.ix-code-h { background: #A72626; }
+.ix-code-h h3 small, .ix-code-h > span, .ix-code pre { color: #FFFFFF; }
+.ix-copy:hover { background: #771D1D; }
+.ix-code pre { font-size: 14px; }
+.ip-body code, .ip-body :not(pre) > code { font-size: max(1em, 12px); }
+.jb-tab[aria-pressed="true"] b { background: #FFFFFF; color: #771D1D; }
+.jb-soon .jb-when-k { color: #FFFFFF; }
+.ip-body .ix-btn:hover { background: #A72626; border-color: #A72626; color: #FFFFFF; }
+.ip-body .ix-btn--line:hover { background: #771D1D; border-color: #771D1D; }

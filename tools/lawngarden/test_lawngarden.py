@@ -90,7 +90,7 @@ class About(unittest.TestCase):
         self.assertIn("Associate Professor &amp; PIC", s)
         self.assertIn('href="tel:+916612462285"', s)
         self.assertIn('href="mailto:amitb79@nitrkl.ac.in"', s)
-        self.assertIn('src="/media/docs/Faculty/Photo/1070846.jpeg.webp"', s)
+        self.assertIn('src="/media/docs/Faculty/Photo/1070846.jpeg.thumb.webp"', s)
 
 
 class Activities(unittest.TestCase):

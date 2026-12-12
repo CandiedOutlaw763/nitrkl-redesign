@@ -89,8 +89,24 @@ def ext(url, text, cls="pr-ext"):
             % (cls, "" if own else " outside-link", esc(url), esc(text)))
 
 
+def thumb(src, size):
+    """DBIM checklist 31: thumbnails under 100 KB. A photo over that gets a copy at twice its display size beside it."""
+    path = os.path.join(SITE, src.lstrip("/"))
+    if os.path.getsize(path) <= 100 * 1024:
+        return src
+    small = src[:-len(".webp")] + ".thumb.webp"
+    out = os.path.join(SITE, small.lstrip("/"))
+    if not os.path.exists(out):
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((size * 2, size * 2 * im.height // im.width or size * 2))
+        im.save(out, "WEBP", quality=82, method=6)
+    return small
+
+
 def face(src, name, size=88, cls="pr-face"):
     if src:
+        src = thumb(src, size)
         return '<img class="%s" src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async"/>' % (cls, src, size, size)
     return '<span class="%s pr-face-i" aria-hidden="true">%s</span>' % (cls, initials(name))
 
@@ -187,7 +203,7 @@ def main_body():
     hero = m["hero"]
     out.append('<div class="pr-open"><p class="pr-open-k">%s</p><p class="pr-open-t">%s</p><p>%s</p>'
                '<p class="pr-btns"><a class="pr-btn" href="#prAbout">Explore Consortium</a>'
-               '<a class="pr-btn pr-btn--soft" href="%s">Research Impact Conclave 2026</a></p></div>'
+               '<a class="pr-btn pr-btn--soft" href="%s">View Conclave</a></p></div>'
                % ("ANRF - PAIR", esc(hero[0]), esc(hero[1]), CONC))
     out.append(figs(m["stats"]))
     a = m["about"]
