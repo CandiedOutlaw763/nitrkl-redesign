@@ -1192,3 +1192,24 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .cx-tw { position: relative; } /* hidden labels inside a table stay in its scroll box */
 .ip-body .dp-note { margin: 24px 0 0; padding: 12px 16px; border-left: 4px solid #A72626; border-radius: 0 8px 8px 0; background: #EBEAEA; font-size: 14px; color: #150202; }
 .ip-body .dp-about-g--solo { grid-template-columns: minmax(0, 1fr); }
+/* Centre for Automation Technology: milestones under About, What We Do cards, the contact line */
+.ip-body .cat-ms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ip-body .cat-ms > li { margin: 0; padding: 14px 16px; border-left: 4px solid #A72626; border-radius: 0 10px 10px 0; background: #EBEAEA; }
+.ip-body .cat-ms > li::before { content: none; }
+.ip-body .cat-ms b { display: block; font-size: 24px; line-height: 1.2; color: #771D1D; }
+.ip-body .cat-ms span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: #150202; }
+.ip-body .cat-svcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ip-body .cat-svcs > li::before { content: none; }
+.ip-body .cat-svc { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; gap: 4px 14px; margin: 0; padding: 18px; border: 2px solid #EBEAEA; border-radius: 12px; background: #fff; transition: border-color .25s, box-shadow .25s; }
+.ip-body .cat-svc:hover { border-color: #FAAAAA; box-shadow: 0 8px 20px rgba(21, 2, 2, .08); }
+.ip-body .cat-svc i.bi { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 50%; background: #FCDADA; color: #771D1D; }
+#main .ip-body h3.cat-svc-t { margin: 0 !important; font-size: 16px !important; line-height: 1.4; color: #150202; }
+.ip-body .cat-svc p { margin: 0; font-size: 14px; line-height: 1.6; color: #150202; }
+.ip-body .cat-c-p { margin: 0 0 12px; font-size: 16px; color: #150202; }
+.ip-body .cat-calls { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+@media (max-width: 900px) {
+  .ip-body .cat-ms, .ip-body .cat-svcs { grid-template-columns: minmax(0, 1fr); }
+  .ip-body .cat-ms b { font-size: 20px; }
+  .ip-body .cat-c-p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ip-body .cat-svc { transition: none; } }

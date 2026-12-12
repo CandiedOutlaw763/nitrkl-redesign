@@ -1109,3 +1109,4 @@
 /CDC/Brochure/
 /Hall/Management/
 /Hall/HallsofResidence/
+/CAT/
