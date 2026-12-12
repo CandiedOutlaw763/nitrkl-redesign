@@ -1131,3 +1131,4 @@
 /CIC/Laboratory/
 /CIC/FMS/
 /CIC/Team/
+/CDET/
