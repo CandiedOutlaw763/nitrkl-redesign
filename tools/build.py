@@ -257,8 +257,7 @@ TPL_TOP = TPL_TOP.replace('action="/Search"', 'action="/Search/"')
 TPL_TOP = TPL_TOP.replace(' aria-current="page" title="Screen Reader Access"', ' title="Screen Reader Access"')
 # Mega-menu column headings link nowhere (href=""): make them plain headings
 TPL_TOP = re.sub(r'<h2 class="mega-h"><a href="">(.*?)</a></h2>', r'<h2 class="mega-h">\1</h2>', TPL_TOP)
-# The official menu's Central Workshop entry goes nowhere and there is no such page: plain text, as there
-TPL_TOP = TPL_TOP.replace('<li><a href="javascript:void(0);">Central Workshop</a></li>', '<li><span class="mega-txt">Central Workshop</span></li>')
+# The official menu's Central Workshop entry is a link that opens nothing (there is no such page): kept as it is
 TPL_HEAD = TPL_HEAD.replace(
     '<link href="/assets/site/guidelines.css" rel="stylesheet"/>',
     '<link href="/assets/site/guidelines.css" rel="stylesheet"/>\n<link href="/assets/site/inner.css" rel="stylesheet"/>',
