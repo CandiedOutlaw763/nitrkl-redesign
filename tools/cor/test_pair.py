@@ -78,8 +78,8 @@ class Conclave(unittest.TestCase):
             ">Themes for impact</h2>", "AI-driven animal welfare", ">A joint initiative of two premier institutions</h2>",
             "Anusandhan National Research Foundation", ">Conclave Speakers</h2>", "Dr. Shivkumar Kalyanaraman",
             "Pradeep Kumar Behera", ">Two days of research and dialogue.</h2>", "Registration", "Closing Ceremony",
-            ">Be part of the conversation.</h2>", "Industry and sustainability stakeholders", ">Venue &amp; accommodation</h2>",
-            "769008", "first come first serve basis", ">Frequently asked questions.</h2>", "How can I register?",
+            ">Venue &amp; accommodation</h2>",
+            "769008", "first come first serve basis", ">Frequently asked questions.</h2>", "Who can participate?",
             ">Get in Touch</h2>", '"mailto:pair@nitrkl.ac.in"'])
 
     def test_schedule(self):
@@ -93,14 +93,23 @@ class Conclave(unittest.TestCase):
     def test_people_and_documents(self):
         self.assertEqual(CONC.count('<li class="pr-sp">'), 6)
         self.assertEqual(len(re.findall(r'href="https://www\.nitrkl\.ac\.in/PAIR/Conclave2026/assets/[^"]+\.pdf"', CONC)), 5)
-        self.assertIn('href="https://docs.google.com/forms/d/e/1FAIpQLSdTdTOCqjuNLW4vcIlhEyKBng2wRQ9sd8n6uaFzy8hhHINx3w/viewform', CONC)
         self.assertEqual(CONC.count("https://www.google.com/maps/search/?api=1&amp;query="), 4)
         # every download says its format and size (GIGW 5.1.6)
         self.assertEqual(re.findall(r'class="pr-doc-m">\(([^)]+)\)', CONC),
                          ["PDF, 48 KB"] * 4 + ["PDF, 832 KB", "JPG, 7.7 MB"])
         self.assertNotIn('href="https://guesthouse.nitrkl.ac.in/" class', CONC)
         self.assertIn('class="pr-inl" href="https://guesthouse.nitrkl.ac.in/"', CONC)
-        self.assertIn('class="pr-btn outside-link" href="https://docs.google.com/forms/', CONC)
+
+    def test_marked_as_a_past_event(self):
+        """GIGW 5.1.8: the Conclave (15-16 October 2026) is over, so the page is kept as a record, says so,
+        and no longer asks anyone to register."""
+        self.assertIn('<p class="pr-past">This event was held on 15–16 October 2026.</p>', CONC)
+        for gone in ("Register Now", "Open Registration Form", "docs.google.com/forms", 'id="prReg"', 'href="#prReg"',
+                     "Be part of the conversation.", "How can I register?", "Registration Form"):
+            self.assertNotIn(gone, CONC)
+        self.assertIn('href="#prProg">View Programme</a>', CONC)
+        self.assertIn('<span class="pr-eyebrow">Past Event</span>', MAIN)
+        self.assertNotIn("Featured Event", MAIN)
 
     def test_nothing_moves(self):
         for t in ("<video", "<iframe", "countdown", "autoplay"):

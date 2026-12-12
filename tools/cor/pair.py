@@ -258,7 +258,7 @@ def main_body():
     ek, et, es, ep, ea = m["event"]
     out.append('<aside class="pr-event" aria-labelledby="prEvent"><span class="pr-eyebrow">%s</span><h2 class="cx-h2" id="prEvent">%s</h2>'
                '<p class="pr-event-s">%s</p><p>%s</p><a class="pr-btn" href="%s">%s</a></aside>'
-               % (esc(ek), esc(et), esc(es), esc(ep), CONC, esc(ea)))
+               % ("Past Event", esc(et), esc(es), esc(ep), CONC, esc(ea)))  # GIGW 5.1.8: the Conclave was held 15-16 Oct 2026
     return "".join(out)
 
 
@@ -317,15 +317,14 @@ def sched_table(day_html, n):
 def conc_body():
     s, hero, about = conc_parts()
     off = OFF + "/PAIR/Conclave2026/"
-    form = href(section(s, 'class="section register"').split("REGISTRATION FORM")[-1])
     poster = media(re.search(r'poster="([^"]+)"', hero).group(1), "/PAIR/Conclave2026/")
     info = [T(x) for x in re.findall(r"<span>(.*?)</span>", hero.split('class="hero-info"')[1].split("</div>")[0], flags=re.S)]
     out = []
     # the event at a glance (the official page plays a looping video behind this; the site keeps still images only)
     out.append('<div class="pr-ev"><div class="pr-ev-t"><p class="pr-open-k">%s</p><p class="pr-open-t">%s</p><p>%s</p>'
                '<dl class="pr-ev-d"><div><dt>Dates</dt><dd>%s</dd></div><div><dt>Venue</dt><dd>%s</dd></div></dl>'
-               '<p class="pr-btns"><a class="pr-btn" href="#prReg">Register Now</a><a class="pr-btn pr-btn--soft" href="#prProg">'
-               'View Programme</a></p></div>%s</div>'
+               '<p class="pr-past">This event was held on 15–16 October 2026.</p>'
+               '<p class="pr-btns"><a class="pr-btn pr-btn--soft" href="#prProg">View Programme</a></p></div>%s</div>'
                % (esc(cap(first(r'class="eyebrow"[^>]*>(.*?)</div>', hero))), esc(first(r'class="script-title"[^>]*>(.*?)</div>', hero)),
                   esc(first(r'class="hero-subtitle"[^>]*>(.*?)</p>', hero)), esc(info[0]), esc(info[1]),
                   '<figure class="pr-poster"><img src="%s" alt="Research Impact Conclave 2026 poster" loading="lazy" decoding="async"/>'
@@ -398,14 +397,7 @@ def conc_body():
                    + ('<p><a class="pr-doc" href="%s"><i class="bi bi-file-earmark" aria-hidden="true"></i>Download Schedule'
                       ' <span class="pr-doc-m">(%s)</span></a></p>' % (esc(off + sched.group(1)), SIZES["schedule.jpg"])
                       if sched else "")))
-    rg = section(s, 'class="section register"')
-    who = [T(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", rg, flags=re.S)]
-    rp = [T(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", rg, flags=re.S)]
-    out.append(sec("prReg", first(r"<h2[^>]*>(.*?)</h2>", rg), head(first(r'class="eyebrow[^"]*"[^>]*>(.*?)</', rg), "")
-                   + '<div class="pr-reg"><div class="cx-txt"><p>%s</p><h3 class="pr-h3">Who can participate?</h3><ul class="dp-list">%s</ul></div>'
-                   '<div class="pr-reg-c"><span class="pr-eyebrow">Registration Form</span><h3 class="pr-h3">%s</h3>%s</div></div>'
-                   % (esc(rp[0]), "".join("<li>%s</li>" % esc(w) for w in who), esc(first(r"<h3[^>]*>(.*?)</h3>", rg)),
-                      ext(form, "Open Registration Form", "pr-btn"))))
+    # registration (and its form link) is left out: the event is over (GIGW 5.1.8)
     vn = section(s, 'class="section venue"')
     v_addr = first(r'class="venue-address"[^>]*>(.*?)</(?:p|div)>', vn)
     v_det = [T(x) for x in re.findall(r'class="detail-item"[^>]*>(.*?)</div>', vn, flags=re.S)]
@@ -430,7 +422,8 @@ def conc_body():
     qs = re.findall(r"<(?:summary|h3|button)[^>]*>(.*?)</(?:summary|h3|button)>\s*(?:<div[^>]*>\s*)?<p[^>]*>(.*?)</p>", fq, flags=re.S)
     out.append(sec("prFaq", first(r"<h2[^>]*>(.*?)</h2>", fq), head(first(r'class="eyebrow[^"]*"[^>]*>(.*?)</', fq), "")
                    + "".join('<details class="cx-tile pr-q"><summary>%s</summary><div class="cx-txt"><p>%s</p></div></details>'
-                             % (esc(T(q)), esc(T(a))) for q, a in qs)))
+                             % (esc(T(q)), esc(T(a))) for q, a in qs
+                             if "register" not in T(q).lower())))  # its answer points at the registration form, gone now
     ct = section(s, 'class="section contact"')
     mail = re.search(r'mailto:([^"]+)"', ct).group(1)
     out.append(sec("prContact", first(r"<h2[^>]*>(.*?)</h2>", ct),
@@ -451,7 +444,7 @@ def pages():
                    keywords="NIT Rourkela, ANRF, PAIR, SAHEE Consortium, hub and spoke, sustainable agriculture, health, energy, environment"),
         CONC: wrap(CONC, "Research Impact Conclave 2026",
                    "The ANRF + NIT Rourkela Research Impact Conclave 2026 on sustainable agriculture, health, energy and "
-                   "environment, 15 and 16 October 2026: programme, speakers, poster awards, venue and registration.",
+                   "environment, held on 15 and 16 October 2026: programme, speakers, poster awards and venue.",
                    "Synergy for Sustainability: on Sustainable Agriculture, Health, Energy and Environment.",
                    conc_body(), crumb=CRUMB_CONC, source=OFF + "/PAIR/Conclave2026/index.html", photo=HERO,
                    keywords="NIT Rourkela, ANRF, Research Impact Conclave 2026, SAHEE, conference, poster award"),
