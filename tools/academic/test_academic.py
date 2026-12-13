@@ -46,6 +46,14 @@ def pdfs(name):
     return [OFF + h for h in re.findall(r'href="(/docs/[^"]+\.pdf)"', official(name))]
 
 
+class Initials(unittest.TestCase):
+    def test_titles_are_not_initials(self):
+        for name, want in [("Mr. Tamal Reja", "TR"), ("Prof. Vikas Bhatia", "VB"), ("Dr. Soumen Ray", "SR"),
+                           ("Dr Priyanka Singh", "PS"), ("Mrs. A. K. Das", "AD"), ("Ms. Rita", "R"), ("Er. B. Sahu", "BS"),
+                           ("Shri Ram Prasad", "RP"), ("Jalandhar Pradhan", "JP"), ("Prasanna", "P")]:
+            self.assertEqual(academic.initials(name), want, name)
+
+
 class Shared(unittest.TestCase):
     def test_eight_pages(self):
         self.assertEqual(sorted(PAGES), sorted([

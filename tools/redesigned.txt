@@ -1137,3 +1137,8 @@
 /Academic/BIC/
 /Academic/CVPR/
 /Academic/CETS/
+/Academic/CEPH/
+/Academic/Academic_Collaboration/
+/Academic/Nutrition_Data/
+/Academic/CEPH_Gallery/
+/Academic/CEPH_Team/

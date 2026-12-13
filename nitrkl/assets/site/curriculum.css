@@ -1444,6 +1444,13 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .cor-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ip-body .cor-tags > li { margin: 0; max-width: none; padding: 8px 16px; border-radius: 999px; background: #FCDADA; font-size: 14px; font-weight: 600; line-height: 1.4; color: #771D1D; }
 .ip-body .cor-tags > li::before { content: none; }
+/* Public Health Nutrition: a two-column photo grid (one column on phones) and a data table whose long addresses wrap */
+.ip-body .cor-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ip-body .cor-gal > li { margin: 0; max-width: none; padding: 0; }
+.ip-body .cor-gal > li::before { content: none; }
+.ip-body .cor-gal img { display: block; width: 100%; height: auto; aspect-ratio: 624 / 376; object-fit: cover; border-radius: 14px; border: 1px solid #EBEAEA; }
+.ip-body .cor-data td a { white-space: normal; overflow-wrap: anywhere; }
+.ip-body .cor-data td:nth-child(2) { font-weight: 600; white-space: nowrap; }
 @media (max-width: 900px) {
   .ip-body .cor-intro { grid-template-columns: minmax(0, 1fr); }
   .ip-body .cor-fig { order: -1; max-width: 420px; }

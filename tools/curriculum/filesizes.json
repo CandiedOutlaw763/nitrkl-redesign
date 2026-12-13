@@ -1,4 +1,12 @@
 {
+"http://img.asercentre.org/docs/ASER%202018/Release%20Material/English%20files/odisha.pdf": 2345419,
+"http://mospi.nic.in/sites/default/files/publication_reports/Report_no558_rou68_30june14.pdf": "error: <urlopen error [Errno 11001] getaddrinfo failed>",
+"http://nnmbindia.org/1_NNMB_Third_Repeat_Rural_Survey___Technicl_Report_26.pdf": "no-length",
+"http://rchiips.org/pdf/rch3/report/OR.pdf": "error: HTTP Error 404: Not Found",
+"http://wcd.nic.in/sites/default/files/RSOC%20FACT%20SHEETS%20Final.pdf": "error: <urlopen error [Errno 11001] getaddrinfo failed>",
+"http://www.censusindia.gov.in/2011census/hh-series/HH-2/Odisha%20CAB%20Factsheet%202014.pdf": "error: <urlopen error timed out>",
+"http://www.censusindia.gov.in/vital_statistics/AHSBulletins/AHS_Factsheets_2012-13/FACTSHEET-Odisha.pdf": "error: <urlopen error timed out>",
+"http://www.censusindia.gov.in/vital_statistics/SRS_Bulletin_2015.pdf": "error: <urlopen error timed out>",
 "https://d21zja6o12zyp0.cloudfront.net/9781644904138.pdf": 11707628,
 "https://eapplication.nitrkl.ac.in/nitris/docs/DMS/52016.pdf": 6161514,
 "https://iitr.ac.in/Careers/static/SCSP/BSNL.pdf": 3557813,

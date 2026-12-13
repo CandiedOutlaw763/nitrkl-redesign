@@ -87,6 +87,77 @@ class TribalStudies(unittest.TestCase):
         self.assertEqual(len(re.findall(r'href="tel:', self.B)), 3)  # the official PI card has no phone
 
 
+def sub(rel):
+    s = centre.sub_page(rel)
+    return s[s.index('id="ipBody"'):s.index("ip-foot")]
+
+
+class PublicHealthNutrition(unittest.TestCase):
+    B = body("CEPH")
+
+    def test_about_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Centre of Excellence on Public Health Nutrition", "In collaboration with UNICEF",
+            "especially in Odisha.</p>", ">Focus Areas</h2>", "<li>To conduct periodic situational analysis",
+            "<li>Suggest and encourage research scholars", "<li>To facilitate regional and state level workshops",
+            "particular emphasis on tribal and PVTG areas.</li>", "<li>Addressing research gaps through knowledge management.</li>"])
+        self.assertNotIn("RELATED LINKS", self.B)  # the official side links are our side menu
+
+    def test_team(self):
+        b = sub("/Academic/CEPH_Team/")
+        in_order(self, b, [
+            ">Principal Investigator and Coordinator</h2>", "Jalandhar Pradhan", ">Members</h2>", "Tamal Reja",
+            "Niranjan Bariyar", "Priyanka Singh", ">Advisory Committee Members</h2>", "Vikas Bhatia", "AIIMS, Bhubaneswar",
+            "Virginius Xaxa", "Arvind Pandey", "Samir Narayan Chaudhuri", "Sayeed Unisa", "Sourav Bhattacharjee",
+            "Dr. Soumen Ray", "UNICEF, Odisha"])
+        self.assertEqual(b.count('<li class="cx-pp">'), 11)
+        self.assertEqual(b.count('<ul class="cx-people cx-people--lead">'), 1)
+        self.assertIn('src="/media/docs/Faculty/Photo/1090908.jpg.webp"', b)
+        self.assertEqual(len(re.findall(r'href="tel:', b)), 5)  # the PI's number twice, as official
+        self.assertIn('href="mailto:rejatamal@gmail.com"', b)
+
+    def test_gallery(self):
+        b = sub("/Academic/CEPH_Gallery/")
+        self.assertIn(">Some initial steps</h2>", b)
+        srcs = re.findall(r'<img[^>]+src="([^"]+)"', b)
+        self.assertEqual(srcs, ["/media/assets/images/Academic/ResearchCentre/coephn/%d.png.webp" % i for i in range(1, 5)])
+        alts = re.findall(r'<img[^>]+alt="([^"]*)"', b)
+        self.assertTrue(all(len(a) > 20 and "Gallery Photo" not in a for a in alts), alts)  # says what each photo shows
+        self.assertIn("Project Management for Public Health Nutrition", alts[1])
+
+    def test_nutrition_data(self):
+        b = sub("/Academic/Nutrition_Data/")
+        self.assertIn(">Links to various public health nutrition data</h2>", b)
+        self.assertIn("<caption", b)
+        self.assertEqual(re.findall(r'<th scope="col">([^<]+)</th>', b), ["Sl. No.", "PHN Data", "URL"])
+        rows = re.findall(r'<tr><td class="cx-n">(\d+)</td><td>([^<]+)</td><td><a [^>]*href="([^"]+)"', b)
+        self.assertEqual([r[0] for r in rows], [str(i) for i in range(1, 10)])
+        self.assertEqual(rows[0][1:], ("NFHS IV", "http://rchiips.org/nfhs/factsheet_NFHS-4.shtml"))  # no stray space
+        self.assertEqual(rows[-1][1], "ASER 2018")
+
+    def test_academic_collaboration(self):
+        b = sub("/Academic/Academic_Collaboration/")
+        in_order(self, b, ["<li>Doctoral fellowship programme", "<li>Postdoctoral fellowship programme",
+                           "<li>Conduct short term training programmes", "<li>Bidding for other projects",
+                           "<li>Offer nutrition related courses for undergraduate and post graduate courses.</li>"])
+
+    def test_sub_pages_name_the_centre(self):
+        for rel, (name, *_rest) in centre.SUBPAGES.items():
+            s = centre.sub_page(rel)
+            self.assertIn("<title>%s | Centre of Excellence on Public Health Nutrition | NIT Rourkela</title>" % centre.esc(name), s)
+            self.assertIn('<li><a href="/Academic/CEPH/">Centre of Excellence on Public Health Nutrition</a></li>'
+                          '<li aria-current="page">%s</li>' % centre.esc(name), s)
+            self.assertIn('href="%s" aria-current="page">' % rel, s[s.index('<aside class="ip-side"'):s.index("</aside>")])
+            self.assertEqual(s.count("<h1"), 1, rel)
+            ids = re.findall(r'\bid="([^"]+)"', s)
+            self.assertEqual(len(ids), len(set(ids)), rel)
+
+    def test_written_sub_pages_are_current(self):
+        for rel in centre.SUBPAGES:
+            with open(os.path.join(centre.SITE, rel.strip("/"), "index.html"), encoding="utf8") as f:
+                self.assertEqual(f.read(), centre.sub_page(rel), rel)
+
+
 class Shared(unittest.TestCase):
     def test_photos_are_local(self):
         for name in centre.CENTRES:

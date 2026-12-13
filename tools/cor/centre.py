@@ -32,14 +32,56 @@ CENTRES = {
              "The Centre of Excellence for Tribal Studies at NIT Rourkela, recognised by the Ministry of Tribal Affairs, "
              "researches tribal health, education, languages, livelihood, rights and development in Odisha and Jharkhand.",
              "NIT Rourkela, Centre of Excellence for Tribal Studies, CETS, Ministry of Tribal Affairs, tribal research, Odisha, Jharkhand"),
+    "CEPH": ("Centre of Excellence on Public Health Nutrition", "/assets/images/gallery3-hd.webp",
+             "Research and knowledge sharing on public health nutrition and food security in Odisha, with UNICEF.",
+             "The Centre of Excellence on Public Health Nutrition at NIT Rourkela, set up with UNICEF by the Department of "
+             "Humanities and Social Sciences, researches public health nutrition and food security in Odisha.",
+             "NIT Rourkela, Public Health Nutrition, CEPH, UNICEF, food security, Odisha State Food Commission, nutrition research"),
 }
+CEPH = "/Academic/CEPH/"
+CEPH_NAME = "Centre of Excellence on Public Health Nutrition"
+CEPH_KEYS = CENTRES["CEPH"][4]
+# the Public Health Nutrition centre's other official pages (its "Related links"): page -> (name, lede, description)
+SUBPAGES = {
+    "/Academic/Academic_Collaboration/": (
+        "Academic Collaboration", "Fellowships, training and courses in public health nutrition and food security.",
+        "Academic collaboration at the Centre of Excellence on Public Health Nutrition, NIT Rourkela: doctoral and "
+        "postdoctoral fellowships, short training programmes and nutrition courses."),
+    "/Academic/Nutrition_Data/": (
+        "Public Health Nutrition Data", "Links to national and state surveys on health, nutrition and food security.",
+        "Links to public health nutrition data collected by the Centre of Excellence on Public Health Nutrition, "
+        "NIT Rourkela: NFHS, RSOC, CAB, DLHS, AHS, SRS, NNMB, NSSO and ASER."),
+    "/Academic/CEPH_Gallery/": (
+        "Gallery", "Photographs of the centre's first activities: training, field visits and community meetings.",
+        "Photographs of the first activities of the Centre of Excellence on Public Health Nutrition, NIT Rourkela."),
+    "/Academic/CEPH_Team/": (
+        "Our Team", "The coordinator, research staff and advisory committee of the centre.",
+        "The team of the Centre of Excellence on Public Health Nutrition, NIT Rourkela: principal investigator, "
+        "research staff and advisory committee members."),
+}
+# what each gallery photo shows (the official alt text is only "Gallery Photo 1" to "4")
+GALLERY_ALT = [
+    "Participants and faculty standing together for a group photo in a seminar room",
+    "Guests on stage at the five-day capacity building programme on Project Management for Public Health Nutrition, "
+    "held with UNICEF",
+    "Women and children seated together on the floor at a community meeting",
+    "Adolescent girls holding strips of tablets, standing in front of a blackboard",
+]
 
 
 def official(name):
     with open(os.path.join(HERE, "official", name + ".html"), encoding="utf8") as f:
         s = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
     a = s.index('<div class="item-desc">')
-    return s[a:s.index('<div class="item-img">', a)]
+    ends = [i for i in (s.find('<div class="item-img">', a), s.find('<div class="item-right">', a)) if i != -1]
+    return s[a:min(ends)]
+
+
+def official_left(name):
+    """The main column of an official page that has no welcome block (the centre's team, gallery and data pages)."""
+    with open(os.path.join(HERE, "official", name + ".html"), encoding="utf8") as f:
+        s = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
+    return s[s.index('<div class="item-left">'):s.index('<div class="item-right">')]
 
 
 def rich(s):
@@ -127,6 +169,63 @@ def page(name):
     return wrap(rel, title, desc, lede, body(name), source=OFF + rel, photo=hero, keywords=keys)
 
 
+def ceph_team():
+    s = official_left("CEPH_Team")
+    have = tracked()
+    bits = re.split(r'<h4 class="heading">(.*?)</h4>', s, flags=re.S)
+    out = []
+    for i in range(1, len(bits), 2):
+        cards = [card(b) for b in re.split(r'<div class="testi-(?:wrap|item1)', bits[i + 1])[1:]]
+        cls = "cx-people cx-people--lead" if i == 1 and len(cards) == 1 else "cx-people"
+        out.append(sec("cephTeam%d" % (i // 2), words(bits[i]).strip(),
+                       '<ul class="%s">%s</ul>' % (cls, "".join(person(*c, have) for c in cards))))
+    return "".join(out)
+
+
+def ceph_gallery():
+    s = official_left("CEPH_Gallery")
+    head = words(re.search(r'<h4 class="heading">(.*?)</h4>', s, flags=re.S).group(1)).strip()
+    srcs = re.findall(r'<img src="([^"]+)"', s)
+    assert len(srcs) == len(GALLERY_ALT), srcs
+    figs = "".join('<li><img src="/media%s.webp" alt="%s" width="624" height="376" loading="lazy" decoding="async"/></li>'
+                   % (esc(src), esc(alt)) for src, alt in zip(srcs, GALLERY_ALT))
+    return sec("cephGal", head, '<ul class="cor-gal">%s</ul>' % figs)
+
+
+def ceph_data():
+    s = official_left("Nutrition_Data")
+    head = words(re.search(r'<h4 class="heading">(.*?)</h4>', s, flags=re.S).group(1)).strip()
+    rows = []
+    for tr in re.findall(r"<tr>(.*?)</tr>", s.split("<tbody>")[1], flags=re.S):
+        n, what, link = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)
+        href = re.search(r'href="\s*([^"]+?)\s*"', link).group(1)
+        rows.append('<tr><td class="cx-n">%s</td><td>%s</td><td><a href="%s">%s</a></td></tr>'
+                    % (esc(words(n).strip().rstrip(".")), esc(words(what).strip()), esc(href), esc(words(re.sub(r"<[^>]+>", "", link)).strip())))
+    return sec("cephData", head, '<div class="cx-tw"><table class="cx-t cx-t--text cor-data"><caption>%s</caption><thead><tr>'
+               '<th scope="col">Sl. No.</th><th scope="col">PHN Data</th><th scope="col">URL</th></tr></thead><tbody>%s</tbody>'
+               '</table></div>' % (esc(head), "".join(rows)))
+
+
+def ceph_collab():
+    s = official_left("Academic_Collaboration")
+    return '<div class="cx-txt">%s</div>' % rich(s.split("</h4>", 1)[1])
+
+
+SUB_BODY = {"/Academic/Academic_Collaboration/": ceph_collab, "/Academic/Nutrition_Data/": ceph_data,
+            "/Academic/CEPH_Gallery/": ceph_gallery, "/Academic/CEPH_Team/": ceph_team}
+
+
+def sub_page(rel):
+    name, lede, desc = SUBPAGES[rel]
+    crumb = ('<li>Academic</li><li>Centre of Research</li><li><a href="%s">%s</a></li><li aria-current="page">%s</li>'
+             % (CEPH, esc(CEPH_NAME), esc(name)))
+    s = wrap(rel, name, desc, lede, SUB_BODY[rel](), source=OFF + rel, photo=CENTRES["CEPH"][1], keywords=CEPH_KEYS)
+    s = s.replace('<li>Academic</li><li>Centre of Research</li><li aria-current="page">%s</li>' % esc(CEPH_NAME), crumb, 1)
+    assert crumb in s, rel
+    return s.replace("<title>%s | NIT Rourkela</title>" % esc(name),
+                     "<title>%s | %s | NIT Rourkela</title>" % (esc(name), esc(CEPH_NAME)), 1)
+
+
 def main(names):
     with open(LIST, encoding="utf8") as f:
         have = set(l.strip() for l in f)
@@ -138,6 +237,14 @@ def main(names):
             with open(LIST, "a", encoding="utf8", newline="\n") as f:
                 f.write(rel + "\n")
         print("wrote", rel)
+        if name == "CEPH":
+            for sub in SUBPAGES:
+                with open(os.path.join(SITE, sub.strip("/"), "index.html"), "w", encoding="utf8", newline="\n") as f:
+                    f.write(sub_page(sub))
+                if sub not in have:
+                    with open(LIST, "a", encoding="utf8", newline="\n") as f:
+                        f.write(sub + "\n")
+                print("wrote", sub)
 
 
 if __name__ == "__main__":

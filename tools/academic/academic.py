@@ -263,8 +263,14 @@ def tracked():
     return out
 
 
+TITLES = {"mr", "mrs", "ms", "miss", "dr", "prof", "er", "shri", "smt", "sri"}
+
+
 def initials(name):
-    w = [x for x in name.split() if x[0].isalpha()]
+    """First and last name initials; titles such as Mr., Dr. or Prof. are not part of the name."""
+    w = [x for x in name.split() if x[0].isalpha() and x.rstrip(".").lower() not in TITLES]
+    if not w:
+        return ""
     return (w[0][0] + (w[-1][0] if len(w) > 1 else "")).upper()
 
 
