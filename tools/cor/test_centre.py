@@ -87,6 +87,37 @@ class TribalStudies(unittest.TestCase):
         self.assertEqual(len(re.findall(r'href="tel:', self.B)), 3)  # the official PI card has no phone
 
 
+class IndustrialElectronics(unittest.TestCase):
+    B = body("CIER")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Center of Industrial and Electronics and Robotics", "has been established in 2008",
+            "University of Saskatchewan, Canada.</p>", ">Research Focus</h2>", "<li>Control of Flexible Robots</li>",
+            "<li>Active Power Filtering</li>", "<li>Wide-area control design for power systems</li>",
+            "<li>Control design algorithms for complex systems</li>", ">Major Research Facilities</h2>",
+            "<li>Flexible Manipulators</li>", "<li>PLC Control-Elevator and Dual Conveyor Systems</li>",
+            ">Ongoing Research Sponsors</h2>", "<li>DST</li>", "<li>DRDO, NRB</li>", "<li>CSIR</li>",
+            ">International Collaborators</h2>", "Center for Intelligent Systems, University of Saskatchewan, Canada",
+            ">Principal Investigator and Coordinator</h2>", "Asim Kumar Naskar",
+            ">Co-Principal Investigators &amp; Co-Coordinators</h2>", "Pravat Kumar Ray", "Somnath Maity",
+            "Dayal Ramakrushna Parhi", "Kishor Chandra Pati", "Susmita Das"])
+
+    def test_counts(self):
+        # the three official two-column lists of short items become rows of tags: 9, 9 and 7
+        rows = re.findall(r'<ul class="cor-tags">(.*?)</ul>', self.B)
+        self.assertEqual([r.count("<li>") for r in rows], [9, 9, 7])
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 12)  # the coordinator and 11 co-coordinators
+        self.assertEqual(self.B.count('<ul class="cx-people cx-people--lead">'), 1)
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), 11)  # Maity and Parhi list no phone
+        self.assertEqual(len(re.findall(r'<img class="cx-pp-p" src="/media/docs/Faculty/Photo/', self.B)), 12)
+        self.assertIn('href="mailto:rayp@nitrkl.ac.in"', self.B)
+
+    def test_title_is_the_menu_name(self):
+        s = centre.page("CIER")
+        self.assertIn('<h1 id="ipTitle">Industrial Electronics &amp; Robotics</h1>', s)
+
+
 def sub(rel):
     s = centre.sub_page(rel)
     return s[s.index('id="ipBody"'):s.index("ip-foot")]

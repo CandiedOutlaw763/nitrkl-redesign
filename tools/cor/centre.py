@@ -37,6 +37,11 @@ CENTRES = {
              "The Centre of Excellence on Public Health Nutrition at NIT Rourkela, set up with UNICEF by the Department of "
              "Humanities and Social Sciences, researches public health nutrition and food security in Odisha.",
              "NIT Rourkela, Public Health Nutrition, CEPH, UNICEF, food security, Odisha State Food Commission, nutrition research"),
+    "CIER": ("Industrial Electronics & Robotics", "/assets/images/gallery4-hd.webp",
+             "Research in robot control, power systems and renewable energy, hosted by Electrical Engineering since 2008.",
+             "The Centre for Industrial Electronics and Robotics at NIT Rourkela researches flexible and mobile robots, "
+             "networked control, power filtering and renewable energy control, with facilities from robots to solar simulators.",
+             "NIT Rourkela, Industrial Electronics, Robotics, CIER, control systems, mobile robots, power systems, renewable energy"),
 }
 CEPH = "/Academic/CEPH/"
 CEPH_NAME = "Centre of Excellence on Public Health Nutrition"

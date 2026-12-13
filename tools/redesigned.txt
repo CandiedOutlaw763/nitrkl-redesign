@@ -1142,3 +1142,4 @@
 /Academic/Nutrition_Data/
 /Academic/CEPH_Gallery/
 /Academic/CEPH_Team/
+/Academic/CIER/
