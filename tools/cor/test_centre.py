@@ -118,6 +118,44 @@ class IndustrialElectronics(unittest.TestCase):
         self.assertIn('<h1 id="ipTitle">Industrial Electronics &amp; Robotics</h1>', s)
 
 
+class Nanomaterials(unittest.TestCase):
+    B = body("CDNM")
+    GROUPS = ["Modelling and Process Optimization", "Environmental and Chemical Technology", "Energy and Storage Technology",
+              "Biomaterials and Biotechnology", "Bulked Nanostructured Materials", "Device and Product Development"]
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Centre for Nanomaterials", "was established in 2008",
+            "Synthesis and characterization of functional nanomaterials.</p>", ">Objectives of CNM</h2>",
+            "<li>To facilitate cutting edge research", "<li>To promote international and national collaborations",
+            ">Principal Investigator and Coordinator</h2>", "Sasmita Mohapatra",
+            ">Co-Principal Investigators &amp; Co-Coordinators</h2>",
+            ">Modelling and Process Optimization</h3>", "Snehashish Chakraverty", "Mahendra Gattu",
+            ">Environmental and Chemical Technology</h3>", "Priyabrat Dash", "Adhidesh S Kumawat",
+            ">Energy and Storage Technology</h3>", "Supratim Giri", "Partha Saha",
+            ">Biomaterials and Biotechnology</h3>", "Sudip Dasgupta", "Monalisa Mishra",
+            ">Bulked Nanostructured Materials</h3>", "Manoj Masanta", "Sumit Kumar",
+            ">Device and Product Development</h3>", "Jyoti Prakash Kar", "Mithun Biswas", "Sudip Kundu"])
+
+    def test_groups_sit_under_the_co_coordinators(self):
+        self.assertEqual(re.findall(r'<h3 class="cx-h3" id="[^"]+">([^<]+)</h3>', self.B), self.GROUPS)
+        for g in self.GROUPS:
+            self.assertNotIn(">%s</h2>" % g, self.B)
+        self.assertEqual(self.B.count("<h2"), 3)  # Objectives, coordinator, co-coordinators
+
+    def test_people(self):
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 38)  # 1 + 4 + 6 + 7 + 6 + 7 + 7, as official
+        self.assertEqual(self.B.count('<ul class="cx-people cx-people--lead">'), 1)
+        self.assertEqual(len(re.findall(r'<img class="cx-pp-p" src="/media/docs/Faculty/Photo/', self.B)), 38)
+        off = centre.official("CDNM")
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), len(re.findall(r"0661[ -]", off)))
+
+    def test_photo_under_another_file_type(self):
+        # the official page names 1181291.png; our site has the same faculty photo as 1181291.jpg (Mithun Biswas)
+        self.assertRegex(self.B, r'src="/media/docs/Faculty/Photo/1181291\.jpg\.webp"[^>]*/></span>|'
+                                 r'src="/media/docs/Faculty/Photo/1181291\.jpg\.webp"[^>]*/><div class="cx-pp-b"><b class="cx-pp-n">Mithun Biswas')
+
+
 def sub(rel):
     s = centre.sub_page(rel)
     return s[s.index('id="ipBody"'):s.index("ip-foot")]

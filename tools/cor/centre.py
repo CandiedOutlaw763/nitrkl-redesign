@@ -42,6 +42,11 @@ CENTRES = {
              "The Centre for Industrial Electronics and Robotics at NIT Rourkela researches flexible and mobile robots, "
              "networked control, power filtering and renewable energy control, with facilities from robots to solar simulators.",
              "NIT Rourkela, Industrial Electronics, Robotics, CIER, control systems, mobile robots, power systems, renewable energy"),
+    "CDNM": ("Centre for Nanomaterials", "/assets/images/gallery5-hd.webp",
+             "Interdisciplinary research in nanoscience and technology, from catalysis and sensors to energy and medicine.",
+             "The Centre for Nanomaterials at NIT Rourkela, set up in 2008, brings faculty from many departments together for "
+             "research in environmental nanotechnology, catalysis, sensors, nanomedicine and energy materials.",
+             "NIT Rourkela, Centre for Nanomaterials, CNM, nanoscience, nanotechnology, catalysis, sensors, nanomedicine, energy materials"),
 }
 CEPH = "/Academic/CEPH/"
 CEPH_NAME = "Centre of Excellence on Public Health Nutrition"
@@ -134,17 +139,30 @@ def parts(name):
     h2 = re.search(r"<h2>(.*?)</h2>", s, flags=re.S)
     title = words(re.sub(r"<small>.*?</small>", "", h2.group(1), flags=re.S)).strip()
     rest = s[h2.end():]
-    bits = re.split(r'<h4 class="heading">(.*?)</h4>', rest, flags=re.S)
+    # a centred heading with no people under it (Nanomaterials' co-coordinators) heads the groups that follow it
+    bits = re.split(r'<h4 class="heading( text-center)?">(.*?)</h4>', rest, flags=re.S)
     intro = rich(bits[0])
     sections = []
-    for i in range(1, len(bits), 2):
-        head, html = words(bits[i]).strip(), bits[i + 1]
+    for i in range(1, len(bits), 3):
+        centred, head, html = bits[i], words(bits[i + 1]).strip(), bits[i + 2]
         blocks = re.split(r'<div class="testi-(?:wrap|item1)', html)
         if len(blocks) > 1:
             sections.append((head, "people", [card(b) for b in blocks[1:]]))
+        elif centred and not words(re.sub(r"<[^>]+>", " ", html)).strip():
+            sections.append((head, "group", None))
         else:
             sections.append((head, "text", rich(html)))
     return title, intro, sections
+
+
+def local_photo(src, have):
+    """The official photo, or the same faculty photo kept on our site under another file type
+    (Nanomaterials names 1181291.png; our site has 1181291.jpg, the same person)."""
+    if not src or "media" + src + ".webp" in have:
+        return src
+    stem = re.sub(r"\.[A-Za-z]+$", "", src)
+    same = sorted(h for h in have if re.fullmatch(re.escape("media" + stem) + r"\.[A-Za-z]+\.webp", h))
+    return same[0][len("media"):-len(".webp")] if same else src
 
 
 def body(name):
@@ -154,17 +172,31 @@ def body(name):
            '<figure class="dp-fig cor-fig"><img src="%s" alt="" width="500" height="500" loading="lazy" decoding="async"/>'
            '</figure></div>' % (esc(title), intro, FIG)]
     first_people = True
+    group = None  # (id, heading, html of its sub-groups) while inside a centred group heading
+
+    def people(cards):
+        return "".join(person(local_photo(c[0], have), *c[1:], have) for c in cards)
+
     for i, (head, kind, payload) in enumerate(sections):
         sid = "cor%d" % i
-        if kind == "people":
+        if group and kind != "people":  # a group ends where the next section that is not people starts
+            out.append(sec(group[0], group[1], group[2]))
+            group = None
+        if kind == "group":
+            group = [sid, head, ""]
+        elif kind == "people" and group:
+            group[2] += '<h3 class="cx-h3" id="%s">%s</h3><ul class="cx-people">%s</ul>' % (sid, esc(head), people(payload))
+        elif kind == "people":
             cls = "cx-people cx-people--lead" if first_people and len(payload) == 1 else "cx-people"
             first_people = False
-            out.append(sec(sid, head, '<ul class="%s">%s</ul>' % (cls, "".join(person(*c, have) for c in payload))))
+            out.append(sec(sid, head, '<ul class="%s">%s</ul>' % (cls, people(payload))))
         elif re.fullmatch(r'(<ul class="dp-list">(<li>[^<]{1,60}</li>)+</ul>)+', payload):
             # plain lists of short topics (some pages split one list into two columns): one row of tags
             out.append(sec(sid, head, '<ul class="cor-tags">%s</ul>' % "".join(re.findall(r"<li>[^<]*</li>", payload))))
         else:
             out.append(sec(sid, head, '<div class="cx-txt">%s</div>' % payload))
+    if group:
+        out.append(sec(group[0], group[1], group[2]))
     return "".join(out)
 
 
