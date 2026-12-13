@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "cdc"))
 import cdc  # noqa: E402
 from cdc import esc, person, sec, tracked, words, wrap  # noqa: E402
 import filesizes  # noqa: E402  (tools/curriculum, on the path through cdc)
+from PIL import Image  # noqa: E402
 
 SITE = cdc.SITE
 LIST = cdc.LIST
@@ -58,33 +59,64 @@ CENTRES = {
              "The ISRO Space Technology Incubation Center at NIT Rourkela supports students, researchers and start-ups in "
              "space technology for the eastern region, under an MoU with ISRO signed in March 2021.",
              "NIT Rourkela, Space Technology Incubation Center, S-TIC, ISRO, space technology, start-ups, incubation, YUKTI"),
+    "SRC": ("Steel Research Centre", "/assets/images/gallery1-hd.webp",
+            "Research and technical support for the steel industry, from process modelling to environment and quality.",
+            "The Steel Research Centre at NIT Rourkela works with the steel industry on process improvement, modelling and "
+            "simulation, environment and quality, and trains engineers through the M.Tech. in steel technology.",
+            "NIT Rourkela, Steel Research Centre, SRC, steel technology, steel industry, metallurgy, process modelling, Rourkela"),
     "CRES": ("Centre of Excellence on Renewable Energy Systems", "/assets/images/gallery9-hd.webp",
              "Research on solar and wind power: modelling, grid integration and maximum power point control.",
              "The Centre of Excellence on Renewable Energy Systems at NIT Rourkela, funded by NPIU and hosted by Electrical "
              "Engineering, researches photovoltaic and wind energy systems, grid integration and power point control.",
              "NIT Rourkela, Renewable Energy Systems, CRES, solar photovoltaic, wind energy, grid integration, MPPT, NPIU, TEQIP"),
 }
-CEPH = "/Academic/CEPH/"
-CEPH_NAME = "Centre of Excellence on Public Health Nutrition"
-CEPH_KEYS = CENTRES["CEPH"][4]
-# the Public Health Nutrition centre's other official pages (its "Related links"): page -> (name, lede, description)
+# the centres' own official pages (their side menus): page -> (name, lede, description, parent centre)
 SUBPAGES = {
     "/Academic/Academic_Collaboration/": (
         "Academic Collaboration", "Fellowships, training and courses in public health nutrition and food security.",
         "Academic collaboration at the Centre of Excellence on Public Health Nutrition, NIT Rourkela: doctoral and "
-        "postdoctoral fellowships, short training programmes and nutrition courses."),
+        "postdoctoral fellowships, short training programmes and nutrition courses.", "CEPH"),
     "/Academic/Nutrition_Data/": (
         "Public Health Nutrition Data", "Links to national and state surveys on health, nutrition and food security.",
         "Links to public health nutrition data collected by the Centre of Excellence on Public Health Nutrition, "
-        "NIT Rourkela: NFHS, RSOC, CAB, DLHS, AHS, SRS, NNMB, NSSO and ASER."),
+        "NIT Rourkela: NFHS, RSOC, CAB, DLHS, AHS, SRS, NNMB, NSSO and ASER.", "CEPH"),
     "/Academic/CEPH_Gallery/": (
         "Gallery", "Photographs of the centre's first activities: training, field visits and community meetings.",
-        "Photographs of the first activities of the Centre of Excellence on Public Health Nutrition, NIT Rourkela."),
+        "Photographs of the first activities of the Centre of Excellence on Public Health Nutrition, NIT Rourkela.", "CEPH"),
     "/Academic/CEPH_Team/": (
         "Our Team", "The coordinator, research staff and advisory committee of the centre.",
         "The team of the Centre of Excellence on Public Health Nutrition, NIT Rourkela: principal investigator, "
-        "research staff and advisory committee members."),
+        "research staff and advisory committee members.", "CEPH"),
+    "/Academic/SRC_AboutUs/": (
+        "About Us", "Why India's steel industry needs research, and why Rourkela is the place for it.",
+        "About the Steel Research Centre, NIT Rourkela: the challenges of the Indian steel industry and the centre's "
+        "research on process improvement, modelling, environment and the M.Tech. in steel technology.", "SRC"),
+    "/Academic/SRC_Visions/": (
+        "Visions", "The centre's micro visions and the missions behind its broader vision.",
+        "The visions of the Steel Research Centre, NIT Rourkela: technical support for the steel industry, research on "
+        "quality, productivity and safety, and training for the steel sector.", "SRC"),
+    "/Academic/SRC_Groups/": (
+        "Groups Formed", "The ten working groups of the centre, from instrumentation to data management.",
+        "The working groups of the Steel Research Centre, NIT Rourkela: instrumentation, modelling, refractories, "
+        "energy, environment, mechanical processing, resources and quality data.", "SRC"),
+    "/Academic/SRC_Equipments/": (
+        "Equipments", "Photographs of the testing and characterisation equipment at the centre.",
+        "Equipment at the Steel Research Centre, NIT Rourkela, including a universal testing machine and a scanning "
+        "electron microscope.", "SRC"),
 }
+# what each Steel Research Centre equipment photo shows (the official alt text is only "Gallery Photo 1" to "10")
+SRC_ALT = [
+    "Universal testing machine with its control unit",
+    "Instrument on a vertical stand beside a computer and control units",
+    "Optical instruments mounted along a bench rail",
+    "Scanning electron microscope with its computer workstation",
+    "Black cabinet instrument beside a computer desk",
+    "Enclosed instrument cabinet with glass doors and a control panel",
+    "Compact instrument on an optical table",
+    "Large cylindrical instrument on a laboratory bench",
+    "Upright instrument with a cylindrical column on a stand",
+    "Nova NanoSEM 450 scanning electron microscope",
+]
 # what each gallery photo shows (the official alt text is only "Gallery Photo 1" to "4")
 GALLERY_ALT = [
     "Participants and faculty standing together for a group photo in a seminar room",
@@ -153,7 +185,7 @@ def parts(name):
     """Title, welcome paragraphs and the sections in official order: (heading, "people", cards) or (heading, "text", html)."""
     s = official(name)
     h2 = re.search(r"<h2>(.*?)</h2>", s, flags=re.S)
-    title = words(re.sub(r"<small>.*?</small>", "", h2.group(1), flags=re.S)).strip()
+    title = words(re.sub(r"<small[^>]*>.*?</small>", "", h2.group(1), flags=re.S)).strip()
     rest = s[h2.end():]
     # a centred heading with no people under it (Nanomaterials' co-coordinators) heads the groups that follow it
     bits = re.split(r'<h4 class="heading( text-center)?">(.*?)</h4>', rest, flags=re.S)
@@ -167,8 +199,11 @@ def parts(name):
         if not head and not words(re.sub(r"<[^>]+>", " ", html)).strip():
             continue  # an empty official heading with nothing under it (Poverty Alleviation)
         blocks = re.split(r'<div class="testi-(?:wrap|item1)', html)
-        if len(blocks) > 1:
-            sections.append((head, "people", [card(b) for b in blocks[1:]]))
+        cards = [c for c in (card(b) for b in blocks[1:]) if c[1].strip()]  # an empty official card has no name
+        if len(blocks) > 1 and not cards:
+            continue  # a heading over empty cards only (Steel Research Centre's coordinator)
+        if cards:
+            sections.append((head, "people", cards))
         elif centred and not words(re.sub(r"<[^>]+>", " ", html)).strip():
             sections.append((head, "group", None))
         else:
@@ -282,19 +317,46 @@ def ceph_collab():
     return '<div class="cx-txt">%s</div>' % rich(s.split("</h4>", 1)[1])
 
 
+def src_text(name):
+    """A page whose official heading is the page title: its text without that heading."""
+    return '<div class="cx-txt">%s</div>' % rich(official_left(name).split("</h4>", 1)[1])
+
+
+def src_visions():
+    # the centred "Visions" heading is the page title; the two headings under it are its sections
+    bits = re.split(r'<h4 class="heading">(.*?)</h4>', official_left("SRC_Visions"), flags=re.S)
+    return "".join(sec("srcVis%d" % (i // 2), words(bits[i]).strip(), '<div class="cx-txt">%s</div>' % rich(bits[i + 1]))
+                   for i in range(1, len(bits), 2))
+
+
+def src_equipments():
+    s = official_left("SRC_Equipments")
+    srcs = re.findall(r'<img src="([^"]+)"', s)
+    assert len(srcs) == len(SRC_ALT), srcs
+    figs = ""
+    for src, alt in zip(srcs, SRC_ALT):
+        local = "/media%s.webp" % src
+        with Image.open(os.path.join(SITE, local.lstrip("/"))) as im:
+            w, h = im.size
+        figs += ('<li><img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"/></li>'
+                 % (esc(local), esc(alt), w, h))
+    return '<ul class="cor-gal cor-gal--fit">%s</ul>' % figs
+
+
 SUB_BODY = {"/Academic/Academic_Collaboration/": ceph_collab, "/Academic/Nutrition_Data/": ceph_data,
-            "/Academic/CEPH_Gallery/": ceph_gallery, "/Academic/CEPH_Team/": ceph_team}
+            "/Academic/CEPH_Gallery/": ceph_gallery, "/Academic/CEPH_Team/": ceph_team,
+            "/Academic/SRC_AboutUs/": lambda: src_text("SRC_AboutUs"), "/Academic/SRC_Visions/": src_visions,
+            "/Academic/SRC_Groups/": lambda: src_text("SRC_Groups"), "/Academic/SRC_Equipments/": src_equipments}
 
 
 def sub_page(rel):
-    name, lede, desc = SUBPAGES[rel]
-    crumb = ('<li>Academic</li><li>Centre of Research</li><li><a href="%s">%s</a></li><li aria-current="page">%s</li>'
-             % (CEPH, esc(CEPH_NAME), esc(name)))
-    s = wrap(rel, name, desc, lede, SUB_BODY[rel](), source=OFF + rel, photo=CENTRES["CEPH"][1], keywords=CEPH_KEYS)
-    s = s.replace('<li>Academic</li><li>Centre of Research</li><li aria-current="page">%s</li>' % esc(CEPH_NAME), crumb, 1)
+    name, lede, desc, parent = SUBPAGES[rel]
+    top, hero, _lede, _desc, keys = CENTRES[parent]
+    crumb = '<li><a href="/Academic/%s/">%s</a></li><li aria-current="page">%s</li>' % (parent, esc(top), esc(name))
+    s = wrap(rel, name, desc, lede, SUB_BODY[rel](), crumb=crumb, source=OFF + rel, photo=hero, keywords=keys)
     assert crumb in s, rel
     return s.replace("<title>%s | NIT Rourkela</title>" % esc(name),
-                     "<title>%s | %s | NIT Rourkela</title>" % (esc(name), esc(CEPH_NAME)), 1)
+                     "<title>%s | %s | NIT Rourkela</title>" % (esc(name), esc(top)), 1)
 
 
 def main(names):
@@ -308,14 +370,13 @@ def main(names):
             with open(LIST, "a", encoding="utf8", newline="\n") as f:
                 f.write(rel + "\n")
         print("wrote", rel)
-        if name == "CEPH":
-            for sub in SUBPAGES:
-                with open(os.path.join(SITE, sub.strip("/"), "index.html"), "w", encoding="utf8", newline="\n") as f:
-                    f.write(sub_page(sub))
-                if sub not in have:
-                    with open(LIST, "a", encoding="utf8", newline="\n") as f:
-                        f.write(sub + "\n")
-                print("wrote", sub)
+        for sub in [r for r, v in SUBPAGES.items() if v[3] == name]:
+            with open(os.path.join(SITE, sub.strip("/"), "index.html"), "w", encoding="utf8", newline="\n") as f:
+                f.write(sub_page(sub))
+            if sub not in have:
+                with open(LIST, "a", encoding="utf8", newline="\n") as f:
+                    f.write(sub + "\n")
+            print("wrote", sub)
 
 
 if __name__ == "__main__":

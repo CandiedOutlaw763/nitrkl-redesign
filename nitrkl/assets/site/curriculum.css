@@ -1450,6 +1450,9 @@ a.cx-num:hover { transform: translateY(-4px); box-shadow: 0 14px 26px -18px rgba
 .ip-body .cor-gal > li::before { content: none; }
 .ip-body .cor-gal img { display: block; width: 100%; height: auto; aspect-ratio: 624 / 376; object-fit: cover; border-radius: 14px; border: 1px solid #EBEAEA; }
 .ip-body .cor-data td a { white-space: normal; overflow-wrap: anywhere; }
+/* Steel Research Centre equipment: small photos (about 300 px) shown whole in square tiles, never enlarged past their size */
+.ip-body .cor-gal--fit { grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
+.ip-body .cor-gal--fit img { aspect-ratio: 1 / 1; max-width: 320px; margin: 0 auto; padding: 8px; object-fit: contain; background: #FFFFFF; }
 .ip-body .cor-data td:nth-child(2) { font-weight: 600; white-space: nowrap; }
 @media (max-width: 900px) {
   .ip-body .cor-intro { grid-template-columns: minmax(0, 1fr); }

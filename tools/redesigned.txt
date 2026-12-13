@@ -1147,3 +1147,8 @@
 /Academic/PARC/
 /Academic/CRES/
 /Academic/STIC/
+/Academic/SRC/
+/Academic/SRC_AboutUs/
+/Academic/SRC_Visions/
+/Academic/SRC_Groups/
+/Academic/SRC_Equipments/

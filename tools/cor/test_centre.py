@@ -299,11 +299,13 @@ class PublicHealthNutrition(unittest.TestCase):
                            "<li>Offer nutrition related courses for undergraduate and post graduate courses.</li>"])
 
     def test_sub_pages_name_the_centre(self):
-        for rel, (name, *_rest) in centre.SUBPAGES.items():
+        # every centre's own pages (Public Health Nutrition, Steel Research): title and breadcrumb name the centre
+        for rel, (name, _lede, _desc, parent) in centre.SUBPAGES.items():
             s = centre.sub_page(rel)
-            self.assertIn("<title>%s | Centre of Excellence on Public Health Nutrition | NIT Rourkela</title>" % centre.esc(name), s)
-            self.assertIn('<li><a href="/Academic/CEPH/">Centre of Excellence on Public Health Nutrition</a></li>'
-                          '<li aria-current="page">%s</li>' % centre.esc(name), s)
+            top = centre.esc(centre.CENTRES[parent][0])
+            self.assertIn("<title>%s | %s | NIT Rourkela</title>" % (centre.esc(name), top), s)
+            self.assertIn('<li><a href="/Academic/%s/">%s</a></li><li aria-current="page">%s</li>'
+                          % (parent, top, centre.esc(name)), s)
             self.assertIn('href="%s" aria-current="page">' % rel, s[s.index('<aside class="ip-side"'):s.index("</aside>")])
             self.assertEqual(s.count("<h1"), 1, rel)
             ids = re.findall(r'\bid="([^"]+)"', s)
@@ -313,6 +315,56 @@ class PublicHealthNutrition(unittest.TestCase):
         for rel in centre.SUBPAGES:
             with open(os.path.join(centre.SITE, rel.strip("/"), "index.html"), encoding="utf8") as f:
                 self.assertEqual(f.read(), centre.sub_page(rel), rel)
+
+
+class SteelResearch(unittest.TestCase):
+    B = body("SRC")
+    EQUIP = "/media/assets/images/Academic/ResearchCentre/src/%d.jpg.webp"
+
+    def test_home(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Steel Research Centre</p>", "Over several decades, steel plays an important role",
+            "prices reduction not only globally but in India also.</p>"])
+        # the official coordinator card is empty (no name, photo, phone or email), so there is no coordinator section
+        self.assertNotIn("Coordinator", self.B)
+        self.assertNotIn("cx-pp", self.B)
+        self.assertNotIn("<h2", self.B)
+
+    def test_about_us(self):
+        b = sub("/Academic/SRC_AboutUs/")
+        in_order(self, b, [
+            "<p>Over several decades, steel plays an important role", "<p>Amidst this competitive scenario",
+            "<p>Maximum steel makers of India do not possess", "Rourkela is one of the significant steel cities in India.",
+            "\u201cCoupled CFD-thermodynamic-kinetic simulation and physical modeling of basic oxygen steel making process\u201d",
+            "Steel Development Fund, Ministry of Steel, Govt. of India.</p>"])
+        self.assertNotIn("<h2", b)  # the official heading "About Us" is the page title
+
+    def test_visions(self):
+        b = sub("/Academic/SRC_Visions/")
+        in_order(self, b, [
+            ">Micro visions</h2>", "This broad vision of the centre includes following micro visions;",
+            "<li>Nurture talent, foster team work", "<li>Work for developing leading edge solutions",
+            ">Broader visions</h2>", "follows certain missions for materializing its broad vision",
+            "<li>To carry out research and solve problems", "<li>To perform pioneering research"])
+        self.assertEqual(re.findall(r"<h2[^>]*>([^<]+)</h2>", b), ["Micro visions", "Broader visions"])
+        self.assertEqual(b.count("<li>"), 6)
+
+    def test_groups(self):
+        b = sub("/Academic/SRC_Groups/")
+        items = re.findall(r"<li>([^<]+)</li>", b[b.index("<ol"):b.index("</ol>")])
+        self.assertEqual(len(items), 10)
+        self.assertEqual(items[0], "Syllabi structure, list of R &amp; D Labs and PG programme of steel tech.")
+        self.assertEqual(items[-1], "Data management for quality")
+        self.assertNotIn("<h2", b)
+
+    def test_equipments(self):
+        b = sub("/Academic/SRC_Equipments/")
+        self.assertEqual(re.findall(r'<img[^>]+src="([^"]+)"', b), [self.EQUIP % i for i in range(1, 11)])
+        alts = re.findall(r'<img[^>]+alt="([^"]*)"', b)
+        self.assertEqual(len(set(alts)), 10)
+        self.assertTrue(all(len(a) > 15 and "Gallery Photo" not in a for a in alts), alts)
+        self.assertIn("Nova NanoSEM 450 scanning electron microscope", alts[9])
+        self.assertNotIn("<h2", b)
 
 
 class Shared(unittest.TestCase):
