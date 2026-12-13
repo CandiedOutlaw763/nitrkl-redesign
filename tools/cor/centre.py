@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "cdc"))
 import cdc  # noqa: E402
 from cdc import esc, person, sec, tracked, words, wrap  # noqa: E402
+import filesizes  # noqa: E402  (tools/curriculum, on the path through cdc)
 
 SITE = cdc.SITE
 LIST = cdc.LIST
@@ -52,6 +53,11 @@ CENTRES = {
              "The Poverty Alleviation Research Centre at NIT Rourkela brings development economics, mathematics, computer science "
              "and public policy together to understand, detect early and address poverty.",
              "NIT Rourkela, Poverty Alleviation Research Centre, PARC, poverty, development economics, artificial intelligence, public policy, Koraput"),
+    "STIC": ("Space Technology Incubation Center", "/assets/images/gallery2-hd.webp",
+             "ISRO's incubation centre for space technology research and start-ups in eastern India.",
+             "The ISRO Space Technology Incubation Center at NIT Rourkela supports students, researchers and start-ups in "
+             "space technology for the eastern region, under an MoU with ISRO signed in March 2021.",
+             "NIT Rourkela, Space Technology Incubation Center, S-TIC, ISRO, space technology, start-ups, incubation, YUKTI"),
     "CRES": ("Centre of Excellence on Renewable Energy Systems", "/assets/images/gallery9-hd.webp",
              "Research on solar and wind power: modelling, grid integration and maximum power point control.",
              "The Centre of Excellence on Renewable Energy Systems at NIT Rourkela, funded by NPIU and hosted by Electrical "
@@ -151,8 +157,11 @@ def parts(name):
     rest = s[h2.end():]
     # a centred heading with no people under it (Nanomaterials' co-coordinators) heads the groups that follow it
     bits = re.split(r'<h4 class="heading( text-center)?">(.*?)</h4>', rest, flags=re.S)
-    intro = rich(bits[0])
-    sections = []
+    # link cards after the welcome text (Space Technology): their own block, not headings inside the welcome text
+    card_re = r'<a class="categories-item" href="([^"]*)"[^>]*>(?:(?!</a>).)*?<h4 class="title">(.*?)</h4>(?:(?!</a>).)*</a>'
+    links = [(h.strip(), words(t).strip()) for h, t in re.findall(card_re, bits[0], flags=re.S)]
+    intro = rich(re.sub(card_re, "", bits[0], flags=re.S))
+    sections = [(None, "links", links)] if links else []
     for i in range(1, len(bits), 3):
         centred, head, html = bits[i], words(bits[i + 1]).strip(), bits[i + 2]
         if not head and not words(re.sub(r"<[^>]+>", " ", html)).strip():
@@ -177,6 +186,17 @@ def local_photo(src, have):
     return same[0][len("media"):-len(".webp")] if same else src
 
 
+def link_card(href, text):
+    """An official link card: a document card with its format and size, or plain text when it links nowhere ("#")."""
+    if not href or href == "#":
+        return "<p>%s</p>" % esc(text)
+    url = href if href.startswith("http") else OFF + href
+    info = filesizes.meta(url)
+    return ('<ul class="cx-docs"><li><a class="cx-doc" href="%s"><span class="cx-doc-i" aria-hidden="true">%s</span>'
+            '<span class="cx-doc-t">%s</span><span class="cx-doc-m">Open the document%s</span></a></li></ul>'
+            % (esc(url), esc(info.split(",")[0] if info else "Link"), esc(text), " (%s)" % esc(info) if info else ""))
+
+
 def body(name):
     title, intro, sections = parts(name)
     have = tracked()
@@ -194,7 +214,9 @@ def body(name):
         if group and kind != "people":  # a group ends where the next section that is not people starts
             out.append(sec(group[0], group[1], group[2]))
             group = None
-        if kind == "group":
+        if kind == "links":
+            out.append('<div class="cx-sec cor-links">%s</div>' % "".join(link_card(h, t) for h, t in payload))
+        elif kind == "group":
             group = [sid, head, ""]
         elif kind == "people" and group:
             group[2] += '<h3 class="cx-h3" id="%s">%s</h3><ul class="cx-people">%s</ul>' % (sid, esc(head), people(payload))

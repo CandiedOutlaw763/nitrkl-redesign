@@ -1146,3 +1146,4 @@
 /Academic/CDNM/
 /Academic/PARC/
 /Academic/CRES/
+/Academic/STIC/

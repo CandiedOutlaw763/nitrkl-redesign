@@ -215,6 +215,35 @@ class RenewableEnergy(unittest.TestCase):
         self.assertIn('<h1 id="ipTitle">Centre of Excellence on Renewable Energy Systems</h1>', centre.page("CRES"))
 
 
+class SpaceTechnology(unittest.TestCase):
+    B = body("STIC")
+    PROPOSALS = "List of Approved Space Technology Development Proposals: Finalization stage (to be announced soon)"
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Space Technology Incubation Center", "‘ISRO-Space Technology Incubation Center’ (S-TIC)",
+            "signed on 18th March 2021.</p>", "‘Aatmanirbhar Bharat Abhiyan’",
+            "could be used in future space missions.</p>", self.PROPOSALS, "YUKTI Sanchita 2021",
+            ">ISRO-STIC Coordinator / Nodal Officer</h2>", "Ananta Charan Pradhan"])
+
+    def test_proposals_line_is_text_not_a_dead_link(self):
+        # the official card links to "#", which opens nothing
+        self.assertIn("<p>%s</p>" % self.PROPOSALS, self.B)
+        self.assertNotIn('href="#"', self.B)
+
+    def test_yukti_is_a_sized_document_card(self):
+        self.assertIn('<a class="cx-doc" href="https://www.nitrkl.ac.in/docs/ResearchCentre/STIC/YUKTI_Sanchita_2021.pdf">'
+                      '<span class="cx-doc-i" aria-hidden="true">PDF</span><span class="cx-doc-t">YUKTI Sanchita 2021</span>'
+                      '<span class="cx-doc-m">Open the document (PDF, 3.6 MB)</span></a>', self.B)
+        self.assertEqual(self.B.count("cx-fmeta"), 0)  # the size is given once, inside the card
+        self.assertNotIn("<h4", self.B)
+
+    def test_people(self):
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 1)
+        self.assertEqual(self.B.count('<ul class="cx-people cx-people--lead">'), 1)
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), 2)  # the same number twice, as official
+
+
 def sub(rel):
     s = centre.sub_page(rel)
     return s[s.index('id="ipBody"'):s.index("ip-foot")]
