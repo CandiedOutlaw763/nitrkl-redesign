@@ -52,6 +52,11 @@ CENTRES = {
              "The Poverty Alleviation Research Centre at NIT Rourkela brings development economics, mathematics, computer science "
              "and public policy together to understand, detect early and address poverty.",
              "NIT Rourkela, Poverty Alleviation Research Centre, PARC, poverty, development economics, artificial intelligence, public policy, Koraput"),
+    "CRES": ("Centre of Excellence on Renewable Energy Systems", "/assets/images/gallery9-hd.webp",
+             "Research on solar and wind power: modelling, grid integration and maximum power point control.",
+             "The Centre of Excellence on Renewable Energy Systems at NIT Rourkela, funded by NPIU and hosted by Electrical "
+             "Engineering, researches photovoltaic and wind energy systems, grid integration and power point control.",
+             "NIT Rourkela, Renewable Energy Systems, CRES, solar photovoltaic, wind energy, grid integration, MPPT, NPIU, TEQIP"),
 }
 CEPH = "/Academic/CEPH/"
 CEPH_NAME = "Centre of Excellence on Public Health Nutrition"

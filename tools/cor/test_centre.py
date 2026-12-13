@@ -183,6 +183,38 @@ class PovertyAlleviation(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<img class="cx-pp-p" src="/media/docs/Faculty/Photo/', self.B)), 2)
 
 
+class RenewableEnergy(unittest.TestCase):
+    B = body("CRES")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Centre Of Excellence On Renewable Energy Systems", "NPIU has funded Rs. 5 Crore",
+            "Queen Mary University of London.</p>", ">Research Focus</h2>", "<li>Modeling of Photovoltaic Panel</li>",
+            "<li>Development of Maximum Power Point Controllers for PV System</li>", ">Short Term Courses</h2>",
+            "<li>Control of Renewable Power System, 28-29 Sep 2016</li>",
+            "<li>Modelling and Control of Renewable Energy Sources, 3-8 June 2012</li>", ">Seminars/Conferences</h2>",
+            "Recent Advances in Power Energy &amp; Control, 23-24 Nov 2013, Rourkela", ">Major Research Facilities</h2>",
+            "<li>Wind Energy Control System Setup</li>", ">Ongoing Research Sponsors</h2>", "<li>DST</li>", "<li>AICTE</li>",
+            ">International Collaborators</h2>", "<li>Queen Mary University of London</li>",
+            ">Principal Investigator and Coordinator</h2>", "Dipti Patra", ">Investigators</h2>", "Monalisa Pattnaik",
+            "Somnath Maity", "Anup Kumar Panda", ">Nodal Officer Finance</h2>", "Pravat Kumar Ray",
+            ">Nodal Officer Procurement</h2>", "Susovon Samanta", ">Nodal Officer Academic</h2>", "Monalisa Pattnaik"])
+
+    def test_counts(self):
+        # short topic lists become tags; the dated courses and the seminar stay lists
+        rows = re.findall(r'<ul class="cor-tags">(.*?)</ul>', self.B)
+        self.assertEqual([r.count("<li>") for r in rows], [5, 3, 8, 1])
+        courses = self.B[self.B.index(">Short Term Courses</h2>"):self.B.index(">Seminars/Conferences</h2>")]
+        self.assertEqual(courses.count("<li>"), 5)
+        self.assertNotIn("cor-tags", courses)
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 15)  # 1 + 11 + three nodal officers, as official
+        self.assertEqual(len(re.findall(r'<img class="cx-pp-p" src="/media/docs/Faculty/Photo/', self.B)), 15)
+        self.assertEqual(len(re.findall(r'href="tel:', self.B)), 15)  # the PI's number twice; Maity lists none
+
+    def test_title(self):
+        self.assertIn('<h1 id="ipTitle">Centre of Excellence on Renewable Energy Systems</h1>', centre.page("CRES"))
+
+
 def sub(rel):
     s = centre.sub_page(rel)
     return s[s.index('id="ipBody"'):s.index("ip-foot")]
