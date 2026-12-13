@@ -47,6 +47,11 @@ CENTRES = {
              "The Centre for Nanomaterials at NIT Rourkela, set up in 2008, brings faculty from many departments together for "
              "research in environmental nanotechnology, catalysis, sensors, nanomedicine and energy materials.",
              "NIT Rourkela, Centre for Nanomaterials, CNM, nanoscience, nanotechnology, catalysis, sensors, nanomedicine, energy materials"),
+    "PARC": ("Poverty Alleviation Research Centre", "/assets/images/gallery8-hd.webp",
+             "Economics, mathematics and computer science together, to understand poverty and detect it early.",
+             "The Poverty Alleviation Research Centre at NIT Rourkela brings development economics, mathematics, computer science "
+             "and public policy together to understand, detect early and address poverty.",
+             "NIT Rourkela, Poverty Alleviation Research Centre, PARC, poverty, development economics, artificial intelligence, public policy, Koraput"),
 }
 CEPH = "/Academic/CEPH/"
 CEPH_NAME = "Centre of Excellence on Public Health Nutrition"
@@ -145,6 +150,8 @@ def parts(name):
     sections = []
     for i in range(1, len(bits), 3):
         centred, head, html = bits[i], words(bits[i + 1]).strip(), bits[i + 2]
+        if not head and not words(re.sub(r"<[^>]+>", " ", html)).strip():
+            continue  # an empty official heading with nothing under it (Poverty Alleviation)
         blocks = re.split(r'<div class="testi-(?:wrap|item1)', html)
         if len(blocks) > 1:
             sections.append((head, "people", [card(b) for b in blocks[1:]]))

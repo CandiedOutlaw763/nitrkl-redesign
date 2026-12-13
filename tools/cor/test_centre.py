@@ -156,6 +156,33 @@ class Nanomaterials(unittest.TestCase):
                                  r'src="/media/docs/Faculty/Photo/1181291\.jpg\.webp"[^>]*/><div class="cx-pp-b"><b class="cx-pp-n">Mithun Biswas')
 
 
+class PovertyAlleviation(unittest.TestCase):
+    B = body("PARC")
+
+    def test_official_text_in_official_order(self):
+        in_order(self, self.B, [
+            "Welcome to</span> Poverty Alleviation Research Centre", "inter-disciplinary subjects – development economics",
+            ">Mission</h2>", "<li>Play an instrumental role in identifying and eradicating poverty</li>",
+            ">What we do</h2>", "We believe that poverty is the enemy of humanity.", "to understand poverty and inequality.",
+            "This challenging research is of first of its kind", "to detect very granular behaviours.",
+            "As an example, sample problems we may decide to identify can be:", "higher school drop-out rates",
+            "than it does on others etc.", ">Patron</h2>", "(MCA, ’91)", "with focus on research and policy intervention.",
+            ">Chairman</h2>", "Snehashish Chakraverty", ">Chief Patron</h2>", "Shri Venkata N. Peri",
+            "LPCADS Principal, PricewaterhouseCoopers Advisory", ">Members</h2>", "Narayan Sethi"])
+
+    def test_no_empty_heading(self):
+        # the official page has an empty heading between Patron and Chairman; it is not a section
+        self.assertNotRegex(self.B, r'<h2 class="cx-h2" id="[^"]+">\s*</h2>')
+        self.assertEqual(self.B.count("<h2"), 6)
+
+    def test_people(self):
+        self.assertEqual(self.B.count('<li class="cx-pp">'), 3)
+        self.assertEqual(self.B.count('<ul class="cx-people cx-people--lead">'), 1)
+        self.assertIn('href="tel:+916612462713"', self.B)  # "0661 246-0661-246-2713" on the official card
+        self.assertIn('<span class="cx-pp-p cx-pp-i" aria-hidden="true">VP</span>', self.B)  # no photo on our site
+        self.assertEqual(len(re.findall(r'<img class="cx-pp-p" src="/media/docs/Faculty/Photo/', self.B)), 2)
+
+
 def sub(rel):
     s = centre.sub_page(rel)
     return s[s.index('id="ipBody"'):s.index("ip-foot")]
